@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Tajweed Practice</title>
+<meta name="description" content="Learn tajweed by building letter combinations, hearing the recorded voice, playing rule games, and reading surahs with highlighted rules.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -53,9 +54,9 @@
     background:color-mix(in srgb,var(--bg) 88%,transparent);
     backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
   }
-  nav.top .inner{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  nav.top .inner{max-width:1280px;margin:0 auto;padding:10px 18px;display:flex;gap:3px;align-items:center;flex-wrap:wrap}
   nav.top .inner::-webkit-scrollbar{display:none}
-  nav.top a{white-space:nowrap;padding:8px 13px;border-radius:999px;color:var(--muted);font-size:.92rem}
+  nav.top a{white-space:nowrap;padding:8px 10px;border-radius:999px;color:var(--muted);font-size:.9rem}
   nav.top a:hover{background:var(--green-soft);color:var(--ink)}
   nav.top .mark{font-weight:800;color:var(--ink);padding-left:0}
   nav.top .mark span{color:var(--gold)}
@@ -576,37 +577,312 @@
     .reveal{opacity:1;transform:none}
     .hero-demo .box,.hero-demo .plus,footer .ar{animation:none}
   }
+
+  /* ============================================================
+     1000x upgrade layer — pages, dashboard, game center, surah
+     ============================================================ */
+  :root{--blue:#2563eb;--blue-soft:#e2ebfd;--teal:#0e7490;--teal-soft:#dcf2f7}
+  @media (prefers-color-scheme:dark){:root{--blue:#7aa8ff;--blue-soft:#16294d;--teal:#4cc3dd;--teal-soft:#0d2f3a}}
+  /* manual theme toggle (session only) */
+  html[data-theme="light"]{color-scheme:light;--bg:#eef4ef;--bg2:#e2ede4;--card:#ffffff;--card2:#f6faf6;--ink:#12241d;--muted:#557065;--line:#cfded2;--green:#0b5d4e;--green2:#0e7a64;--green-soft:#dff0e6;--gold:#b8860b;--gold2:#c9a227;--gold-soft:#f7ecd0;--red:#b3402e;--red-soft:#f9e3de;--blue:#2563eb;--blue-soft:#e2ebfd;--teal:#0e7490;--teal-soft:#dcf2f7}
+  html[data-theme="dark"]{color-scheme:dark;--bg:#081310;--bg2:#0c1d17;--card:#10231c;--card2:#0d1f18;--ink:#e8f2ec;--muted:#9db8ab;--line:#224034;--green:#2fbf9a;--green2:#35d3ab;--green-soft:#14352a;--gold:#e3c15c;--gold2:#e3c15c;--gold-soft:#332a12;--red:#f08a76;--red-soft:#3a1e18;--blue:#7aa8ff;--blue-soft:#16294d;--teal:#4cc3dd;--teal-soft:#0d2f3a}
+  html[data-theme="dark"] .btn.primary,html[data-theme="dark"] .play-btn:not(.ghost),
+  html[data-theme="dark"] .mode-tabs button[aria-selected="true"],html[data-theme="dark"] .filter-chips button[aria-pressed="true"],
+  html[data-theme="dark"] nav.top a.active,html[data-theme="dark"] .count-dots span.on,
+  html[data-theme="dark"] .voice-toast,html[data-theme="dark"] .road .num{color:#06231b}
+  html[data-theme="light"] .btn.primary,html[data-theme="light"] .play-btn:not(.ghost),
+  html[data-theme="light"] .mode-tabs button[aria-selected="true"],html[data-theme="light"] .filter-chips button[aria-pressed="true"],
+  html[data-theme="light"] nav.top a.active,html[data-theme="light"] .count-dots span.on,
+  html[data-theme="light"] .voice-toast,html[data-theme="light"] .road .num{color:#fff}
+
+  .page{display:none}
+  .page.active{display:block;animation:pageIn .55s var(--ease-out) backwards}
+  @keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .page>section:first-child,.page>header:first-child{padding-top:34px}
+  .topic-head{padding-top:34px}
+  .topic-head h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 8px;line-height:1.15}
+  .topic-head h2 .ar{color:var(--green);font-size:.92em;margin-left:8px}
+  .topic-head p{color:var(--muted);max-width:46rem;margin:0 0 16px;font-size:1.04rem}
+  .topic-head p b{color:var(--ink)}
+  .topic-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+  .topic-nav button{border:1.5px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:8px 15px;font-weight:700;transition:transform .28s var(--ease-spring),background .25s,color .25s,border-color .25s}
+  .topic-nav button:hover{transform:translateY(-2px);border-color:var(--green2);color:var(--ink)}
+  .topic-nav button[aria-current="true"]{background:linear-gradient(135deg,var(--green2),var(--green));border-color:var(--green);color:#fff;box-shadow:0 10px 22px rgba(11,93,78,.24)}
+  html[data-theme="dark"] .topic-nav button[aria-current="true"]{color:#06231b}
+  @media (prefers-color-scheme:dark){.topic-nav button[aria-current="true"]{color:#06231b}}
+  html[data-theme="light"] .topic-nav button[aria-current="true"]{color:#fff}
+  .cheat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:18px 0 4px}
+  .cheat{padding:18px;transition:transform .35s var(--ease-out),border-color .3s,box-shadow .35s}
+  .cheat:hover{transform:translateY(-4px);border-color:var(--green2);box-shadow:0 20px 40px rgba(11,60,48,.13)}
+  .cheat h3{margin:0 0 4px;font-size:1.05rem}
+  .cheat h3 .ar{color:var(--green);margin-left:5px}
+  .cheat .letters{font-size:1.65rem;color:var(--gold);letter-spacing:.1em;line-height:1.7}
+  .cheat p{margin:4px 0 0;color:var(--muted);font-size:.94rem}
+  .cheat p b{color:var(--ink)}
+  .cheat .count-tag{display:inline-block;margin-top:10px;background:var(--gold-soft);border:1px solid var(--gold2);border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:800}
+  .topic-foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+  /* nav extras */
+  .xp-pill{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--gold2);background:var(--gold-soft);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:800;font-size:.88rem;transition:transform .28s var(--ease-spring)}
+  .xp-pill:hover{transform:translateY(-1px) scale(1.03)}
+  .xp-pill svg{width:16px;height:16px;color:var(--gold)}
+  .xp-pill.pop{animation:popIn .5s var(--ease-spring)}
+  .theme-btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:40px;height:40px;min-height:40px;border-radius:50%;display:grid;place-items:center;transition:transform .3s var(--ease-spring),border-color .25s}
+  .theme-btn:hover{transform:rotate(18deg) scale(1.07);border-color:var(--gold2)}
+  .theme-btn svg{width:19px;height:19px}
+  nav.top .spacer{flex:1}
+
+  /* home dashboard */
+  .dash{padding:24px;margin-top:30px;position:relative;overflow:hidden}
+  .dash::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 220px at 92% -60px,var(--gold-soft),transparent 60%),radial-gradient(420px 200px at -40px 110%,var(--green-soft),transparent 60%)}
+  .dash>*{position:relative}
+  .dash-grid{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center}
+  .level-ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;text-align:center;background:conic-gradient(var(--gold2) calc(var(--p,0)*1%),var(--card2) 0);position:relative}
+  .level-ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--card)}
+  .level-ring div{position:relative}
+  .level-ring b{display:block;font-size:1.9rem;line-height:1;color:var(--green)}
+  .level-ring span{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .dash h2{margin:0 0 2px;font-size:1.45rem}
+  .dash .lvl-title{color:var(--gold);font-weight:800}
+  .dash p{margin:0;color:var(--muted)}
+  .xp-bar{height:14px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:14px 0 6px}
+  .xp-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--green2),var(--gold2));transition:width .9s var(--ease-out)}
+  .dash-stats{display:flex;gap:10px;flex-wrap:wrap}
+  .dash-stat{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 16px;min-width:104px;text-align:center}
+  .dash-stat b{display:block;font-size:1.35rem;color:var(--ink)}
+  .dash-stat span{font-size:.78rem;color:var(--muted);font-weight:700}
+  .session-note{font-size:.82rem;color:var(--muted);margin-top:14px}
+  .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .badge{display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);background:var(--card2);border-radius:999px;padding:7px 14px 7px 8px;font-weight:700;font-size:.88rem;color:var(--muted);opacity:.62;filter:grayscale(.7)}
+  .badge .medal{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--muted);flex:none}
+  .badge .medal svg{width:16px;height:16px}
+  .badge.unlocked{opacity:1;filter:none;color:var(--ink);border-color:var(--gold2);background:var(--gold-soft)}
+  .badge.unlocked .medal{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#fff}
+  .badge.just{animation:badgePop .7s var(--ease-spring)}
+
+  .home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .topic-card{padding:22px;text-align:left;width:100%;color:var(--ink);transition:transform .38s var(--ease-out),border-color .3s,box-shadow .38s;position:relative;overflow:hidden}
+  .topic-card:hover{transform:translateY(-5px);border-color:var(--green2);box-shadow:0 22px 44px rgba(11,60,48,.14)}
+  .topic-card .ar-big{font-size:2.1rem;color:var(--green);line-height:1.6}
+  .topic-card h3{margin:2px 0 6px;font-size:1.16rem}
+  .topic-card p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+  .topic-card .go{color:var(--green);font-weight:800}
+  .topic-card .pill{position:absolute;top:16px;right:16px;background:var(--green-soft);border:1px solid var(--green2);border-radius:999px;padding:2px 10px;font-size:.74rem;font-weight:800}
+  .daily-banner{margin-top:26px;padding:24px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;border:none}
+  html[data-theme="dark"] .daily-banner{color:#06231b}
+  @media (prefers-color-scheme:dark){.daily-banner{color:#06231b}}
+  html[data-theme="light"] .daily-banner{color:#fff}
+  .daily-banner h2{margin:0 0 4px;font-size:1.4rem}
+  .daily-banner p{margin:0;opacity:.92;max-width:34rem}
+  .daily-banner .btn{background:var(--card);color:var(--ink);border-color:transparent}
+  .game-card{padding:22px;text-align:left;width:100%;color:var(--ink);transition:transform .38s var(--ease-out),border-color .3s,box-shadow .38s}
+  .game-card:hover{transform:translateY(-5px);border-color:var(--gold2);box-shadow:0 22px 44px rgba(11,60,48,.14)}
+  .game-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--green-soft);color:var(--green);margin-bottom:14px}
+  .game-ico.gold{background:var(--gold-soft);color:var(--gold)}
+  .game-ico.blue{background:var(--blue-soft);color:var(--blue)}
+  .game-ico.teal{background:var(--teal-soft);color:var(--teal)}
+  .game-ico.red{background:var(--red-soft);color:var(--red)}
+  .game-ico svg{width:27px;height:27px}
+  .game-card h3{margin:0 0 6px;font-size:1.14rem}
+  .game-card p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+  .game-card .meta{display:flex;gap:7px;flex-wrap:wrap}
+  .game-card .meta span{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.76rem;font-weight:800;color:var(--muted)}
+
+  /* game center */
+  .game-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .game-tabs button{border:1.5px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:9px 16px;font-weight:700;transition:transform .28s var(--ease-spring),background .25s,color .25s,border-color .25s}
+  .game-tabs button:hover{transform:translateY(-2px);border-color:var(--gold2);color:var(--ink)}
+  .game-tabs button[aria-selected="true"]{background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:var(--gold);color:#fff;box-shadow:0 10px 22px rgba(184,134,11,.28)}
+  .game-panel{display:none}
+  .game-panel.active{display:block;animation:pageIn .5s var(--ease-out) backwards}
+  .game-box{padding:24px}
+  .game-box h3{margin:0 0 6px;font-size:1.3rem}
+  .game-box .sub{color:var(--muted);margin:0 0 18px;max-width:42rem}
+  .hud{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .hud .score-pill{font-variant-numeric:tabular-nums}
+  .timer-bar{height:12px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:18px}
+  .timer-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red),var(--gold2),var(--green2));transition:width .2s linear}
+  .big-q{text-align:center;padding:10px 0}
+  .big-q .ar{font-size:clamp(2.3rem,7vw,3.6rem);line-height:1.8}
+  .big-q p{color:var(--muted);margin:4px 0 0}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .opts button{border:1.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:14px;padding:16px;font-weight:700;font-size:1.02rem;text-align:left;transition:transform .28s var(--ease-spring),border-color .25s,background .25s,box-shadow .28s;animation:chipIn .5s var(--ease-out) backwards;animation-delay:calc(var(--i,0)*65ms)}
+  .opts button:not(:disabled):hover{transform:translateY(-3px);border-color:var(--green2);box-shadow:0 12px 24px rgba(11,60,48,.13)}
+  .opts button.correct{border-color:var(--green2);background:var(--green-soft);animation:popIn .5s var(--ease-spring)}
+  .opts button.wrong{border-color:var(--red);background:var(--red-soft);animation:shake .45s ease}
+  .game-feedback{margin-top:16px;border-radius:14px;padding:15px 18px;display:none}
+  .game-feedback.show{display:block;animation:feedbackIn .5s var(--ease-spring) backwards}
+  .game-feedback.good{background:var(--green-soft);border:1px solid var(--green2)}
+  .game-feedback.bad{background:var(--red-soft);border:1px solid var(--red)}
+  .game-feedback p{margin:4px 0 0}
+  .result{text-align:center;padding:16px 0 4px}
+  .result .ar{font-size:2.6rem;color:var(--green)}
+  .result h4{margin:6px 0 4px;font-size:1.35rem}
+  .result p{color:var(--muted);margin:0 0 16px}
+  .best-board{padding:22px;margin-top:18px}
+  .best-board h3{margin:0 0 12px}
+  .best-row{display:flex;justify-content:space-between;gap:14px;padding:10px 2px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .best-row:first-of-type{border-top:none}
+  .best-row b{font-variant-numeric:tabular-nums}
+  .best-row span{color:var(--muted)}
+
+  /* memory match */
+  .match-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:640px;margin:0 auto}
+  .match-card{aspect-ratio:4/3;border-radius:16px;border:1.5px solid var(--line);background:linear-gradient(150deg,var(--green),var(--green2));color:#fff;font-weight:800;position:relative;transition:transform .35s var(--ease-spring),background .3s,border-color .3s;padding:8px}
+  html[data-theme="dark"] .match-card{color:#06231b}
+  @media (prefers-color-scheme:dark){.match-card{color:#06231b}}
+  html[data-theme="light"] .match-card{color:#fff}
+  .match-card .face{display:none}
+  .match-card.flipped,.match-card.matched{background:var(--card2);color:var(--ink);border-color:var(--gold2)}
+  .match-card.flipped .face,.match-card.matched .face{display:block;animation:popIn .4s var(--ease-spring)}
+  .match-card.flipped .back,.match-card.matched .back{display:none}
+  .match-card.matched{border-color:var(--green2);background:var(--green-soft);opacity:.85}
+  .match-card .ar{font-size:2.2rem;line-height:1.5}
+  .match-card .nm{font-size:1rem}
+  .match-card .back{font-size:1.5rem;opacity:.85}
+  .match-card:not(:disabled):hover{transform:translateY(-3px) rotate(-1deg)}
+
+  /* flashcards */
+  .flash-wrap{max-width:520px;margin:0 auto;text-align:center}
+  .flash-card{width:100%;min-height:250px;border-radius:22px;border:1.5px solid var(--line);background:linear-gradient(160deg,var(--card),var(--green-soft));color:var(--ink);padding:28px;display:grid;place-items:center;transition:transform .4s var(--ease-spring),border-color .3s}
+  .flash-card:hover{transform:translateY(-3px) rotate(-.5deg);border-color:var(--gold2)}
+  .flash-card .ar{font-size:5rem;color:var(--green);line-height:1.5}
+  .flash-card h4{margin:0 0 6px;font-size:1.5rem}
+  .flash-card p{margin:0;color:var(--muted)}
+  .flash-card .hint{font-size:.85rem;color:var(--muted);font-weight:700;margin-top:10px}
+  .flash-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+
+  /* surah practice */
+  .surah-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .surah-tabs button{border:1.5px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:9px 16px;font-weight:700;transition:transform .28s var(--ease-spring),background .25s,color .25s}
+  .surah-tabs button:hover{transform:translateY(-2px);color:var(--ink)}
+  .surah-tabs button[aria-selected="true"]{background:linear-gradient(135deg,var(--green2),var(--green));border-color:var(--green);color:#fff}
+  html[data-theme="dark"] .surah-tabs button[aria-selected="true"]{color:#06231b}
+  @media (prefers-color-scheme:dark){.surah-tabs button[aria-selected="true"]{color:#06231b}}
+  html[data-theme="light"] .surah-tabs button[aria-selected="true"]{color:#fff}
+  .legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .legend span{border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:800;border:1.5px solid}
+  .legend .lg-noon{background:var(--green-soft);border-color:var(--green2)}
+  .legend .lg-madd{background:var(--gold-soft);border-color:var(--gold2)}
+  .legend .lg-qalqalah{background:var(--red-soft);border-color:var(--red)}
+  .legend .lg-laam{background:var(--blue-soft);border-color:var(--blue)}
+  .ayah{padding:22px;margin-bottom:14px;transition:border-color .3s,box-shadow .35s}
+  .ayah.done{border-color:var(--green2)}
+  .ayah-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .ayah-num{width:36px;height:36px;border-radius:50%;background:var(--green-soft);border:1.5px solid var(--green2);display:grid;place-items:center;font-weight:800;color:var(--green)}
+  .ayah .ar-line{font-size:clamp(1.8rem,5.4vw,2.6rem);line-height:2.1;text-align:right}
+  .ayah .translit{color:var(--ink);font-weight:600;margin:8px 0 2px}
+  .ayah .meaning{color:var(--muted);margin:0}
+  .hl-word{border:none;background:none;font:inherit;color:inherit;padding:0 .1em;border-radius:10px;cursor:pointer;min-height:0;transition:transform .25s var(--ease-spring),box-shadow .25s}
+  .hl-word:hover{transform:translateY(-2px)}
+  .hl-noon{background:var(--green-soft);box-shadow:inset 0 -3px 0 var(--green2)}
+  .hl-madd{background:var(--gold-soft);box-shadow:inset 0 -3px 0 var(--gold2)}
+  .hl-qalqalah{background:var(--red-soft);box-shadow:inset 0 -3px 0 var(--red)}
+  .hl-laam{background:var(--blue-soft);box-shadow:inset 0 -3px 0 var(--blue)}
+  .hl-word.selected{outline:2.5px solid var(--gold2);outline-offset:2px}
+  .read-btn{border:1.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:800;transition:transform .28s var(--ease-spring),background .25s,border-color .25s}
+  .read-btn:hover{transform:translateY(-2px)}
+  .read-btn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-theme="dark"] .read-btn[aria-pressed="true"]{color:#06231b}
+  @media (prefers-color-scheme:dark){.read-btn[aria-pressed="true"]{color:#06231b}}
+  html[data-theme="light"] .read-btn[aria-pressed="true"]{color:#fff}
+  .rule-explain{padding:20px 22px;margin:4px 0 18px;border-color:var(--gold2);background:linear-gradient(150deg,var(--gold-soft),var(--card))}
+  .rule-explain h3{margin:0 0 4px}
+  .rule-explain h3 .ar{color:var(--green);margin-left:6px;font-size:1.3rem}
+  .rule-explain p{margin:0;color:var(--muted)}
+  .rule-explain p b{color:var(--ink)}
+  .rule-explain.show{animation:feedbackIn .5s var(--ease-spring) backwards}
+
+  /* self-check score */
+  .self-check{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+  .self-check h4{margin:0 0 4px}
+  .self-check p{margin:0 0 12px}
+  .check-row{display:flex;gap:8px;flex-wrap:wrap}
+  .check-row button{border:1.5px solid var(--line);background:var(--card2);color:var(--muted);border-radius:999px;padding:8px 14px;font-weight:700;transition:transform .28s var(--ease-spring),background .25s,color .25s,border-color .25s}
+  .check-row button[aria-pressed="true"]{background:var(--green-soft);border-color:var(--green2);color:var(--ink)}
+  .self-score{font-weight:800;margin-top:12px;color:var(--green)}
+
+  /* mobile bottom tab bar */
+  .tabbar{display:none}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:120}
+  .xp-float{position:fixed;z-index:121;pointer-events:none;font-weight:800;color:var(--gold);text-shadow:0 2px 10px rgba(0,0,0,.18);animation:xpFloat 1.15s var(--ease-out) forwards}
+  @keyframes xpFloat{from{opacity:0;transform:translateY(8px) scale(.85)}25%{opacity:1}to{opacity:0;transform:translateY(-46px) scale(1.08)}}
+
+  @media (max-width:820px){
+    .dash-grid{grid-template-columns:1fr;text-align:center;justify-items:center}
+    .dash-stats{justify-content:center}
+    .badge-row{justify-content:center}
+    .opts{grid-template-columns:1fr}
+    .match-grid{grid-template-columns:repeat(3,1fr);gap:9px}
+    .match-card .ar{font-size:1.8rem}
+    .game-box,.dash,.ayah{padding:18px}
+    nav.top .inner{flex-wrap:nowrap}
+    nav.top a[data-nav]{display:none}
+    nav.top .spacer{display:none}
+    .xp-pill{flex:none}
+    body{padding-bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .tabbar{
+      display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:95;
+      background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);
+      border-top:1px solid var(--line);
+      padding:6px 6px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    }
+    .tabbar button{border:none;background:none;color:var(--muted);font-size:.72rem;font-weight:800;display:grid;place-items:center;gap:2px;padding:6px 2px;border-radius:14px;min-height:52px;transition:background .25s,color .25s,transform .25s var(--ease-spring)}
+    .tabbar button svg{width:22px;height:22px}
+    .tabbar button.active{background:var(--green-soft);color:var(--green)}
+    .tabbar button:active{transform:scale(.93)}
+    .voice-toast{bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .hero{padding-top:16px;gap:18px}
+    .hero h1{font-size:1.72rem}
+    .hero p.lead{font-size:1rem;margin-bottom:14px}
+    .stats{margin-top:14px;gap:16px}
+    .hero-demo{padding:16px}
+    .hero-demo .box{font-size:2rem;min-width:92px;padding:4px 14px 8px}
+    .hero-demo .verdict{margin-top:10px}
+  }
 </style>
+<noscript><style>.page{display:block}.tabbar{display:none}</style></noscript>
 </head>
 <body>
 <div id="scrollProgress" aria-hidden="true"></div>
 
-<nav class="top" aria-label="Sections">
+<nav class="top" aria-label="Pages">
   <div class="inner">
-    <a class="mark" href="#top">Tajweed<span>.</span></a>
-    <a href="#lab">Practice Lab</a>
-    <a href="#quiz">Quiz</a>
-    <a href="#rules">All Rules</a>
-    <a href="#letters">Letters</a>
-    <a href="#makharij">Makharij</a>
-    <a href="#roadmap">Learning Path</a>
+    <a class="mark" href="#/home">Tajweed<span>.</span></a>
+    <a href="#/home" data-nav="home">Home</a>
+    <a href="#/noon" data-nav="learn">Learn</a>
+    <a href="#/games" data-nav="games">Game Center</a>
+    <a href="#/surah" data-nav="surah">Surah Practice</a>
+    <a href="#/rules" data-nav="rules">All Rules</a>
+    <a href="#/letters" data-nav="letters">Letters</a>
+    <a href="#/makharij" data-nav="makharij">Makharij</a>
+    <a href="#/path" data-nav="path">Learning Path</a>
+    <span class="spacer"></span>
+    <button class="xp-pill" id="xpPill" type="button" aria-label="Your level and XP — open your dashboard">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+      <span id="xpPillText">Level 1 · 0 XP</span>
+    </button>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+    </button>
   </div>
 </nav>
 
 <div class="wrap" id="top">
 
+  <div class="page active" data-page="home">
   <header class="hero">
     <div>
       <h1 class="rise">What happens when <em>this letter</em> comes next?</h1>
-      <p class="lead rise" style="--d:110ms">Pick a word in the first box, pick the next letter in the second — and instantly see what happens. <b>The rule, how to pronounce it, and the sound — all in one place.</b></p>
+      <p class="lead rise" style="--d:110ms">Pick a word in the first box, pick the next letter in the second — and instantly see what happens. <b>The rule, how to pronounce it, and the sound — then games, quizzes and surahs to lock it in.</b></p>
       <div class="hero-cta rise" style="--d:220ms">
-        <a class="btn primary" href="#lab">Start practicing</a>
-        <a class="btn" href="#quiz">Take the quiz</a>
+        <a class="btn primary" href="#/noon">Start learning</a>
+        <a class="btn" href="#/games">Play the games</a>
       </div>
       <div class="stats rise" style="--d:330ms">
-        <div><b data-count="6">6</b>practice labs</div>
-        <div><b data-count="28">28</b>letters to explore</div>
-        <div><b data-count="17">17</b>makharij points</div>
+        <div><b data-count="6">6</b>topic pages</div>
+        <div><b data-count="7">7</b>games to play</div>
+        <div><b data-count="3">3</b>surahs to read</div>
         <div><b data-count="25" data-suffix="+">25+</b>rules explained</div>
       </div>
     </div>
@@ -628,7 +904,64 @@
     </div>
   </header>
 
-  <!-- PRACTICE LAB -->
+  <!-- HOME DASHBOARD -->
+  <div class="card dash" id="dashboard">
+    <div class="dash-grid">
+      <div class="level-ring" id="levelRing" style="--p:0" aria-hidden="true"><div><b id="levelNum">1</b><span>Level</span></div></div>
+      <div>
+        <h2>Your progress <span class="lvl-title" id="levelTitle">— Noor Novice</span></h2>
+        <p id="xpLine">Earn XP by answering quizzes, winning games and reading surahs. Level up, keep your streak alive, unlock every badge.</p>
+        <div class="xp-bar" role="progressbar" aria-label="XP progress to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="xpBarWrap"><i id="xpBar"></i></div>
+        <p class="session-note" id="xpNext">0 XP — 100 XP to Level 2. Progress counts for this visit.</p>
+      </div>
+      <div class="dash-stats">
+        <div class="dash-stat"><b id="statXp">0</b><span>Total XP</span></div>
+        <div class="dash-stat"><b id="statStreak">0</b><span>Best streak</span></div>
+        <div class="dash-stat"><b id="statCorrect">0</b><span>Correct answers</span></div>
+        <div class="dash-stat"><b id="statBadges">0/8</b><span>Badges</span></div>
+      </div>
+    </div>
+    <div class="badge-row" id="badgeRow" aria-label="Badges"></div>
+  </div>
+
+  <div class="card daily-banner">
+    <div>
+      <h2>Daily Challenge</h2>
+      <p id="dailyBannerText">Five questions, same for everyone today. Finish it to earn bonus XP and the Daily Champion badge.</p>
+    </div>
+    <button class="btn" type="button" data-game="daily">Play today’s challenge</button>
+  </div>
+
+  <section aria-labelledby="topicPagesTitle">
+    <div class="sec-head">
+      <h2 id="topicPagesTitle">Pick your page</h2>
+      <p>Every topic has its own page — cheat sheet first, then the practice lab where you build combinations and hear the recorded voice. <span class="accent">One topic at a time, no overwhelm.</span></p>
+    </div>
+    <div class="home-grid" id="topicCards"></div>
+  </section>
+
+  <section aria-labelledby="gameCenterTitle">
+    <div class="sec-head">
+      <h2 id="gameCenterTitle">Game Center</h2>
+      <p>Seven ways to train your ear and memory. Every correct answer earns XP. <span class="accent">Beat your own best scores, then challenge a friend.</span></p>
+    </div>
+    <div class="home-grid" id="gameCards"></div>
+  </section>
+
+  <section aria-labelledby="surahTeaserTitle">
+    <div class="sec-head">
+      <h2 id="surahTeaserTitle">Read a surah, spot the rules</h2>
+      <p>Al-Fatihah, Al-Ikhlas and Al-Falaq with the tajweed rules highlighted in color. Tap any highlighted word and see exactly why it sounds that way.</p>
+    </div>
+    <button class="btn primary" type="button" data-go="surah">Open Surah Practice</button>
+    <button class="btn" type="button" data-go="path">See the learning path</button>
+  </section>
+
+  </div><!-- /home page -->
+
+  <div id="topicPages"></div>
+
+  <!-- PRACTICE LAB (moved into the active topic page) -->
   <section id="lab">
     <div class="sec-head">
       <h2>Practice Lab</h2>
@@ -730,7 +1063,178 @@
     </div>
   </section>
 
-  <!-- QUIZ -->
+
+  <!-- GAME CENTER -->
+  <div class="page" data-page="games">
+  <section id="games">
+    <div class="sec-head">
+      <h2>Game Center</h2>
+      <p>Seven games, one goal: recognise every rule instantly. <span class="accent">Correct answers earn XP and build your streak.</span></p>
+    </div>
+    <div class="game-tabs" role="tablist" aria-label="Choose a game" id="gameTabs"></div>
+
+    <div class="game-panel" data-panel="rush">
+      <div class="card game-box">
+        <h3>Rule Rush — 60 seconds</h3>
+        <p class="sub">How many rules can you name before the clock runs out? Streaks of 5 or more earn bonus XP. Fast eyes, faster tongue.</p>
+        <div class="hud">
+          <span class="score-pill" id="rushScore">Score 0</span>
+          <span class="score-pill" id="rushStreak">Streak 0</span>
+          <span class="score-pill" id="rushTime">60s</span>
+          <button class="btn primary" id="rushStart" type="button">Start the rush</button>
+        </div>
+        <div class="timer-bar" aria-hidden="true"><i id="rushBar"></i></div>
+        <div id="rushPlay" hidden>
+          <div class="big-q"><div class="ar" lang="ar" id="rushAr"></div><p id="rushPrompt"></p></div>
+          <div class="opts" id="rushOpts"></div>
+        </div>
+        <div class="result" id="rushResult" hidden></div>
+      </div>
+    </div>
+
+    <div class="game-panel" data-panel="daily">
+      <div class="card game-box">
+        <h3>Daily Challenge</h3>
+        <p class="sub" id="dailySub">Five questions picked for today — the same five for everyone. Finish all five for bonus XP and the Daily Champion badge.</p>
+        <div class="hud">
+          <span class="score-pill" id="dailyScore">Question 1 of 5 · Score 0</span>
+          <button class="btn primary" id="dailyStart" type="button">Start today’s 5</button>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="dailyBar"></i></div>
+        <div id="dailyPlay" hidden>
+          <div class="big-q"><div class="ar" lang="ar" id="dailyAr"></div><p id="dailyPrompt"></p></div>
+          <div class="opts" id="dailyOpts"></div>
+          <div class="game-feedback" id="dailyFeedback" aria-live="polite"></div>
+          <div class="sound-row"><button class="btn primary" id="dailyNext" type="button" hidden>Next question</button></div>
+        </div>
+        <div class="result" id="dailyResult" hidden></div>
+      </div>
+    </div>
+
+    <div class="game-panel" data-panel="listen">
+      <div class="card game-box">
+        <h3>Listen &amp; Choose</h3>
+        <p class="sub">No Arabic text to help you — just your ears. Listen to the recorded voice, hear what happens to the letter, then name the rule. 8 rounds, 15 XP each.</p>
+        <div class="hud">
+          <span class="score-pill" id="listenScore">Round 1 of 8 · Score 0</span>
+          <button class="btn primary" id="listenStart" type="button">Start listening</button>
+        </div>
+        <div id="listenPlay" hidden>
+          <div class="big-q">
+            <button class="play-btn" id="listenPlayBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              Play the sound
+            </button>
+            <p id="listenPrompt">Which rule did you just hear?</p>
+          </div>
+          <div class="opts" id="listenOpts"></div>
+          <div class="game-feedback" id="listenFeedback" aria-live="polite"></div>
+          <div class="sound-row"><button class="btn primary" id="listenNext" type="button" hidden>Next sound</button></div>
+        </div>
+        <div class="result" id="listenResult" hidden></div>
+      </div>
+    </div>
+
+    <div class="game-panel" data-panel="match">
+      <div class="card game-box">
+        <h3>Letter Match</h3>
+        <p class="sub">Memory game: match each Arabic letter with its name. Fewer moves, more glory. Clear the board for 30 XP.</p>
+        <div class="hud">
+          <span class="score-pill" id="matchScore">Moves 0 · Pairs 0/6</span>
+          <button class="btn primary" id="matchStart" type="button">Shuffle &amp; play</button>
+        </div>
+        <div class="match-grid" id="matchGrid"></div>
+        <div class="result" id="matchResult" hidden></div>
+      </div>
+    </div>
+
+    <div class="game-panel" data-panel="makhraj">
+      <div class="card game-box">
+        <h3>Makhraj Master</h3>
+        <p class="sub">Where is this letter born — throat, tongue, lips or the empty space (jawf)? 10 rounds. Knowing the exit point fixes half of all pronunciation mistakes.</p>
+        <div class="hud">
+          <span class="score-pill" id="makhrajScore">Round 1 of 10 · Score 0</span>
+          <button class="btn primary" id="makhrajStart" type="button">Start</button>
+        </div>
+        <div id="makhrajPlay" hidden>
+          <div class="big-q"><div class="ar" lang="ar" id="makhrajAr"></div><p id="makhrajPrompt"></p></div>
+          <div class="opts" id="makhrajOpts"></div>
+          <div class="game-feedback" id="makhrajFeedback" aria-live="polite"></div>
+          <div class="sound-row"><button class="btn primary" id="makhrajNext" type="button" hidden>Next letter</button></div>
+        </div>
+        <div class="result" id="makhrajResult" hidden></div>
+      </div>
+    </div>
+
+    <div class="game-panel" data-panel="flash">
+      <div class="card game-box">
+        <h3>Letter Flashcards</h3>
+        <p class="sub">Tap the card to flip it. Mark “I know this” to earn 5 XP per letter — “Still learning” sends it to the back of the deck.</p>
+        <div class="hud">
+          <span class="score-pill" id="flashScore">Known 0 of 29</span>
+          <button class="btn" id="flashShuffle" type="button">Shuffle deck</button>
+        </div>
+        <div class="flash-wrap">
+          <button class="flash-card" id="flashCard" type="button" aria-label="Flashcard — tap to flip"></button>
+          <div class="flash-actions">
+            <button class="btn" id="flashAgain" type="button">Still learning</button>
+            <button class="btn primary" id="flashKnow" type="button">I know this</button>
+            <button class="btn" id="flashHear" type="button">Hear the example word</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-panel" data-panel="classic">
+      <div id="classicSlot"></div>
+    </div>
+
+    <div class="card best-board">
+      <h3>Your best scores <span style="color:var(--muted);font-weight:600;font-size:.9rem">(this visit)</span></h3>
+      <div id="bestRows"></div>
+      <div class="sound-row">
+        <button class="btn primary" id="challengeBtn" type="button">Copy a challenge for a friend</button>
+        <span class="sound-note" id="challengeNote">Copies your scores as a message you can paste anywhere.</span>
+      </div>
+      <div class="self-check" style="margin-top:20px">
+        <h4>Friends leaderboard</h4>
+        <p>Got a challenge message from a friend? Paste it here and see who is winning — ranked by XP. Add as many friends as you like.</p>
+        <div class="search-row" style="margin-bottom:10px">
+          <div class="search-box" style="min-width:180px;flex:0 1 220px">
+            <input id="friendName" type="text" placeholder="Friend’s name" aria-label="Friend name" style="padding-left:16px">
+          </div>
+          <div class="search-box">
+            <input id="friendPaste" type="text" placeholder="Paste their challenge message here…" aria-label="Paste a friend challenge message" style="padding-left:16px">
+          </div>
+          <button class="btn primary" id="friendAdd" type="button">Add to leaderboard</button>
+        </div>
+        <div id="leaderRows"></div>
+        <p class="sound-note" id="leaderNote">No accounts needed — scores travel inside the challenge message itself.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- SURAH PRACTICE -->
+  <div class="page" data-page="surah">
+  <section id="surah">
+    <div class="sec-head">
+      <h2>Surah Practice</h2>
+      <p>Read each ayah out loud, tap the highlighted words to see the rule hiding inside, then mark the ayah read to earn XP. <span class="accent">This is where the rules become real recitation.</span></p>
+    </div>
+    <div class="surah-tabs" role="tablist" aria-label="Choose a surah" id="surahTabs"></div>
+    <div class="legend" aria-label="Highlight colours">
+      <span class="lg-noon">Noon / Meem rules</span>
+      <span class="lg-madd">Madd (stretch)</span>
+      <span class="lg-qalqalah">Qalqalah (echo)</span>
+      <span class="lg-laam">Laam rules</span>
+    </div>
+    <div class="card rule-explain" id="ruleExplain" hidden aria-live="polite"></div>
+    <div id="surahBody"></div>
+  </section>
+  </div>
+
+  <!-- QUIZ (classic game, moved into Game Center) -->
   <section id="quiz">
     <div class="sec-head">
       <h2>Quiz — guess the rule</h2>
@@ -756,6 +1260,7 @@
     </div>
   </section>
 
+  <div class="page" data-page="rules">
   <!-- RULES LIBRARY -->
   <section id="rules">
     <div class="sec-head">
@@ -773,6 +1278,9 @@
     <div class="card empty" id="ruleEmpty" hidden>No rule matches that search yet. Try “noon”, “madd” or “waqf”.</div>
   </section>
 
+  </div>
+
+  <div class="page" data-page="letters">
   <!-- LETTERS -->
   <section id="letters">
     <div class="sec-head">
@@ -783,6 +1291,9 @@
     <div class="card letter-detail" id="letterDetail"></div>
   </section>
 
+  </div>
+
+  <div class="page" data-page="makharij">
   <!-- MAKHARIJ -->
   <section id="makharij">
     <div class="sec-head">
@@ -793,6 +1304,9 @@
     <div class="card zone-detail" id="zoneDetail"></div>
   </section>
 
+  </div>
+
+  <div class="page" data-page="path">
   <!-- ROADMAP -->
   <section id="roadmap">
     <div class="sec-head">
@@ -802,11 +1316,21 @@
     <div class="road" id="roadGrid"></div>
   </section>
 
+  </div>
+
   <footer>
     <div class="ar" lang="ar">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div>
     <p>“…and recite the Qur’an with measured recitation.” (73:4) — Practice a few combinations every day; tajweed is built by the tongue, not only by reading rules. For perfection, also recite to a qualified teacher who can hear and correct you.</p>
   </footer>
 </div>
+<nav class="tabbar" aria-label="Quick pages">
+  <button type="button" data-go="home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
+  <button type="button" data-go="noon" data-nav="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Learn</button>
+  <button type="button" data-go="games" data-nav="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4"/><circle cx="15" cy="13" r="1" fill="currentColor"/><circle cx="18" cy="10" r="1" fill="currentColor"/><path d="M17.3 5H6.7a4.7 4.7 0 0 0-4.6 5.6l.9 4.6A3 3 0 0 0 5.9 17.6c.7 0 1.4-.3 1.9-.8L9.5 15h5l1.7 1.8c.5.5 1.2.8 1.9.8a3 3 0 0 0 2.9-2.4l.9-4.6A4.7 4.7 0 0 0 17.3 5z"/></svg>Games</button>
+  <button type="button" data-go="surah" data-nav="surah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2 2.5-6 3-8 3v15c2 0 6-.5 8-3 2 2.5 6 3 8 3V6c-2 0-6-.5-8-3z"/><path d="M12 3v15"/></svg>Surah</button>
+  <button type="button" data-go="rules" data-nav="rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Rules</button>
+</nav>
+<canvas id="confetti" aria-hidden="true"></canvas>
 <div class="voice-toast" id="voiceToast" aria-live="polite"></div>
 
 <script>
@@ -1414,7 +1938,7 @@ function renderModes(modeChanged){
     b.setAttribute("aria-selected", state.mode===m.id ? "true":"false");
     if(modeChanged && state.mode===m.id) b.className="tab-pop";
     b.textContent=m.label;
-    b.onclick=function(){ setMode(m.id); };
+    b.onclick=function(){ goTopic(m.id); };
     box.appendChild(b);
   });
 }
@@ -1568,7 +2092,7 @@ document.getElementById("todayBtn").onclick=function(){
       b.innerHTML='<span class="ar" lang="ar"></span><small></small>';
       b.querySelector(".ar").textContent=label;
       b.querySelector("small").textContent=MODES.filter(function(m){return m.id===mode;})[0].label;
-      b.onclick=function(){ state.mode=mode; state.left=left.id; state.right=right; renderLab(); document.getElementById("lab").scrollIntoView({behavior:"smooth"}); };
+      b.onclick=function(){ state.mode=mode; state.left=left.id; state.right=right; renderLab(); goTopic(state.mode); };
       list.appendChild(b);
     })(i);
   }
@@ -1592,6 +2116,7 @@ document.getElementById("recBtn").onclick=function(){
     mediaRecorder.onstop=function(){
       dot.classList.remove("live"); label.textContent="Record again";
       status.textContent="Now play it back and compare with Listen.";
+      voiceRecorded();
       var blob=new Blob(recChunks,{type:mediaRecorder.mimeType||"audio/webm"});
       var audio=document.getElementById("recAudio");
       audio.src=URL.createObjectURL(blob); audio.hidden=false;
@@ -1703,6 +2228,8 @@ function answerQuiz(btn,opt){
     else if(buttons[i]===btn) buttons[i].classList.add("wrong");
   }
   if(correct){ quiz.score++; quiz.streak++; } else { quiz.streak=0; }
+  noteAnswer(correct);
+  if(correct) awardXP(quiz.streak>=5?15:10);
   var pill=document.getElementById("quizScore");
   pill.textContent="Score "+quiz.score+" · Streak "+quiz.streak;
   pill.classList.remove("pop");
@@ -1731,6 +2258,7 @@ document.getElementById("quizNext").onclick=function(){
     qEl.classList.remove("q-anim");
     void qEl.offsetWidth;
     qEl.classList.add("q-anim");
+    noteQuizComplete();
     this.hidden=true;
     return;
   }
@@ -1879,7 +2407,7 @@ function renderLetters(){
   detail.querySelector("#letterPractice").onclick=function(){
     if(letter.ar==="ا"){ setMode("madd"); }
     else { state.mode="noon"; state.left="min"; state.right=letter.ar; renderLab(); }
-    document.getElementById("lab").scrollIntoView({behavior:"smooth"});
+    goTopic(state.mode);
   };
 }
 
@@ -1950,7 +2478,7 @@ var ROAD=[
  {t:"Madd — elongation",d:"2, 4, 5, 6 counts. From natural madd to lazim, with the count trainer.",go:"lab",mode:"madd",label:"Practice Madd"},
  {t:"Qalqalah, Laam & Raa",d:"Echo letters, shamsi/qamari, heavy/light raa — clarity of sound.",go:"lab",mode:"qalqalah",label:"Practice Qalqalah"},
  {t:"Waqf — stopping",d:"Where to stop, how to stop, and what the mushaf signs mean.",go:"rules",label:"Read stopping rules"},
- {t:"Fluency & quiz",d:"Random combinations and quizzes build both speed and recognition.",go:"quiz",label:"Take the quiz"}
+ {t:"Fluency & games",d:"Rule Rush, Daily Challenge, Listen & Choose and the classic quiz build speed and recognition.",go:"quiz",label:"Open Game Center"}
 ];
 function renderRoad(){
   var grid=document.getElementById("roadGrid"); grid.innerHTML="";
@@ -1965,8 +2493,9 @@ function renderRoad(){
     var b=card.querySelector("button");
     b.textContent=step.label+" →";
     b.onclick=function(){
-      if(step.mode) setMode(step.mode);
-      document.getElementById(step.go).scrollIntoView({behavior:"smooth"});
+      if(step.go==="lab") goTopic(step.mode||"noon");
+      else if(step.go==="quiz") openGame("classic");
+      else go(step.go);
     };
     grid.appendChild(card);
   });
@@ -2102,12 +2631,10 @@ function setupCountUp(){
   }, 380);
 }
 
-/* scroll progress + nav shadow + scrollspy */
+/* scroll progress + nav shadow (page router owns nav active state) */
 function setupScroll(){
   var bar = document.getElementById("scrollProgress");
   var nav = document.querySelector("nav.top");
-  var links = nav.querySelectorAll("a[href^='#']");
-  var ids = ["lab","quiz","rules","letters","makharij","roadmap"];
   var ticking = false;
   function update(){
     ticking = false;
@@ -2115,14 +2642,6 @@ function setupScroll(){
     var max = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.transform = "scaleX(" + (max>0 ? Math.min(y/max,1) : 0) + ")";
     nav.classList.toggle("scrolled", y>8);
-    var current = "";
-    ids.forEach(function(id){
-      var sec = document.getElementById(id);
-      if(sec && sec.getBoundingClientRect().top + y <= y+150) current = id;
-    });
-    links.forEach(function(a){
-      a.classList.toggle("active", a.getAttribute("href") === "#"+current);
-    });
   }
   window.addEventListener("scroll", function(){
     if(!ticking){ ticking = true; requestAnimationFrame(update); }
@@ -2132,7 +2651,7 @@ function setupScroll(){
 
 function setupMotion(){
   var revealTargets = document.querySelectorAll(
-    ".sec-head,.mode-tabs,.lab,.duo .tool,.quiz,.search-row,.filter-chips,#letterDetail,#zoneDetail,footer"
+    ".sec-head,.mode-tabs,.lab,.duo .tool,.quiz,.search-row,.filter-chips,#letterDetail,#zoneDetail,footer,.dash,.daily-banner,.game-box,.best-board"
   );
   revealTargets.forEach(function(el){ el.classList.add("reveal"); });
   var tools = document.querySelectorAll(".duo .tool");
@@ -2141,6 +2660,1097 @@ function setupMotion(){
   setupHero();
   setupCountUp();
   setupScroll();
+}
+
+
+/* ============================================================
+   1000x upgrade — XP, levels, badges, pages, topic pages
+   Progress lives in memory for this visit (no accounts, no
+   tracking): XP rewards practice, it never gates content.
+   ============================================================ */
+var LEVELS=[
+  {xp:0,title:"Noor Novice"},{xp:60,title:"Letter Explorer"},{xp:150,title:"Rule Spotter"},
+  {xp:280,title:"Ghunnah Pro"},{xp:450,title:"Madd Master"},{xp:700,title:"Tajweed Star"},
+  {xp:1000,title:"Recitation Champion"}
+];
+var BADGES=[
+  {id:"first",name:"First Steps",desc:"Answer your first question correctly"},
+  {id:"fire",name:"On Fire",desc:"Reach a streak of 5 correct answers"},
+  {id:"master",name:"Rule Master",desc:"Answer 25 questions correctly"},
+  {id:"speed",name:"Speedster",desc:"Score 12 or more in Rule Rush"},
+  {id:"memory",name:"Memory Master",desc:"Clear a Letter Match board"},
+  {id:"daily",name:"Daily Champion",desc:"Finish today’s Daily Challenge"},
+  {id:"surah",name:"Surah Reader",desc:"Read every ayah of a surah"},
+  {id:"voice",name:"Voice Star",desc:"Record yourself and self-check your reading"}
+];
+var xpState={xp:0,correct:0,curStreak:0,bestStreak:0,badges:{},dailyDone:false,recorded:false};
+var bests={rush:null,classic:null,listen:null,makhraj:null,matchMoves:null,daily:null};
+function levelInfo(){
+  var lvl=1;
+  for(var i=0;i<LEVELS.length;i++) if(xpState.xp>=LEVELS[i].xp) lvl=i+1;
+  var cur=LEVELS[lvl-1], next=LEVELS[lvl]||null;
+  return {level:lvl,title:cur.title,next:next,
+    pct:next?Math.round((xpState.xp-cur.xp)/(next.xp-cur.xp)*100):100};
+}
+function medalSvg(){
+  return '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>';
+}
+function renderProgress(justBadge){
+  var info=levelInfo();
+  document.getElementById("xpPillText").textContent="Level "+info.level+" · "+xpState.xp+" XP";
+  document.getElementById("levelNum").textContent=info.level;
+  document.getElementById("levelRing").style.setProperty("--p",info.pct);
+  document.getElementById("levelTitle").textContent="— "+info.title;
+  document.getElementById("xpBar").style.width=info.pct+"%";
+  document.getElementById("xpBarWrap").setAttribute("aria-valuenow",info.pct);
+  document.getElementById("xpNext").textContent=info.next
+    ? xpState.xp+" XP — "+(info.next.xp-xpState.xp)+" XP to Level "+(info.level+1)+" ("+info.next.title+"). Progress counts for this visit."
+    : xpState.xp+" XP — highest level reached. Progress counts for this visit.";
+  document.getElementById("statXp").textContent=xpState.xp;
+  document.getElementById("statStreak").textContent=xpState.bestStreak;
+  document.getElementById("statCorrect").textContent=xpState.correct;
+  if(typeof renderLeaderboard==="function"&&document.getElementById("leaderRows")) renderLeaderboard();
+  var got=Object.keys(xpState.badges).length;
+  document.getElementById("statBadges").textContent=got+"/"+BADGES.length;
+  var row=document.getElementById("badgeRow"); row.innerHTML="";
+  BADGES.forEach(function(b){
+    var s=document.createElement("span");
+    s.className="badge"+(xpState.badges[b.id]?" unlocked":"")+(justBadge===b.id?" just":"");
+    s.title=b.desc+(xpState.badges[b.id]?" — unlocked":" — locked");
+    s.innerHTML='<span class="medal">'+medalSvg()+'</span><span></span>';
+    s.querySelector("span:last-child").textContent=b.name;
+    row.appendChild(s);
+  });
+}
+function unlockBadge(id){
+  if(xpState.badges[id]) return;
+  xpState.badges[id]=true;
+  var b=BADGES.filter(function(x){return x.id===id;})[0];
+  renderProgress(id);
+  voiceToast("Badge unlocked: <b>"+b.name+"</b> — "+b.desc);
+  confettiBurst();
+}
+function checkBadges(){
+  if(xpState.correct>=1) unlockBadge("first");
+  if(xpState.bestStreak>=5) unlockBadge("fire");
+  if(xpState.correct>=25) unlockBadge("master");
+}
+function noteAnswer(correct){
+  if(correct){
+    xpState.correct++; xpState.curStreak++;
+    if(xpState.curStreak>xpState.bestStreak) xpState.bestStreak=xpState.curStreak;
+  } else xpState.curStreak=0;
+  renderProgress(); checkBadges();
+}
+function awardXP(n){
+  if(!n) return;
+  var before=levelInfo().level;
+  xpState.xp+=n;
+  renderProgress();
+  var pill=document.getElementById("xpPill");
+  pill.classList.remove("pop"); void pill.offsetWidth; pill.classList.add("pop");
+  var f=document.createElement("div");
+  f.className="xp-float"; f.textContent="+"+n+" XP";
+  var anchor=(lastClickedBtn&&document.contains(lastClickedBtn))?lastClickedBtn:pill;
+  var r=anchor.getBoundingClientRect();
+  f.style.left=Math.min(r.left+r.width/2,window.innerWidth-70)+"px";
+  f.style.top=Math.max(r.top-6,10)+"px";
+  document.body.appendChild(f);
+  setTimeout(function(){ f.remove(); },1200);
+  var after=levelInfo();
+  if(after.level>before){
+    voiceToast("Level up! You are now <b>Level "+after.level+" — "+after.title+"</b>");
+    confettiBurst();
+  }
+}
+function confettiBurst(){
+  if(reducedMotion) return;
+  var c=document.getElementById("confetti"); if(!c) return;
+  var ctx=c.getContext("2d");
+  c.width=window.innerWidth; c.height=window.innerHeight;
+  var colors=["#0e7a64","#c9a227","#2fbf9a","#e3c15c","#2563eb"];
+  var parts=[];
+  for(var i=0;i<90;i++) parts.push({
+    x:window.innerWidth/2+(Math.random()-.5)*220,y:window.innerHeight*0.32,
+    vx:(Math.random()-.5)*11,vy:-Math.random()*9-3,
+    s:Math.random()*7+4,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.3,
+    col:colors[i%colors.length]
+  });
+  var t0=null;
+  function frame(ts){
+    if(!t0)t0=ts;
+    var p=(ts-t0)/1600;
+    ctx.clearRect(0,0,c.width,c.height);
+    if(p>=1) return;
+    parts.forEach(function(pt){
+      pt.x+=pt.vx; pt.y+=pt.vy; pt.vy+=0.32; pt.r+=pt.vr;
+      ctx.save(); ctx.translate(pt.x,pt.y); ctx.rotate(pt.r);
+      ctx.globalAlpha=1-p; ctx.fillStyle=pt.col;
+      ctx.fillRect(-pt.s/2,-pt.s/2,pt.s,pt.s*0.62);
+      ctx.restore();
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- topic pages ---------- */
+var TOPICS=[
+ {id:"noon",label:"Noon Sakinah & Tanween",ar:"النُّون السَّاكِنَة",pill:"Start here",
+  tag:"The most-used rules in the whole Qur’an. A noon sakinah (نْ) or tanween (ً ٍ ٌ) meets the next letter — and one of four rules applies. <b>Master these four and you can already read most lines correctly.</b>",
+  cheat:[
+   {t:"Izhar Halqi",ar:"إِظْهَار",letters:"ء ه ع ح غ خ",body:"Before a <b>throat letter</b>, pronounce the noon <b>clearly</b>. Nothing hidden, no hum.",count:"No ghunnah"},
+   {t:"Idgham with Ghunnah",ar:"إِدْغَام بِغُنَّة",letters:"ي ن م و",body:"The noon <b>melts into</b> the next letter, keeping the nasal hum. Letters of “yanmū”.",count:"Ghunnah · 2 counts"},
+   {t:"Idgham without Ghunnah",ar:"إِدْغَام بِلَا غُنَّة",letters:"ل ر",body:"Before <b>lam and ra</b> the noon disappears completely — silent nose, clean merge.",count:"No ghunnah"},
+   {t:"Iqlab",ar:"إِقْلَاب",letters:"ب",body:"Before <b>ba only</b>: noon becomes a <b>hidden meem</b>, lips lightly together.",count:"Ghunnah · 2 counts"},
+   {t:"Ikhfa Haqiqi",ar:"إِخْفَاء",letters:"ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك",body:"Before the other <b>15 letters</b> the noon hides — tongue hovers, ghunnah hums.",count:"Ghunnah · 2 counts"}]},
+ {id:"meem",label:"Meem Sakinah",ar:"الْمِيم السَّاكِنَة",pill:"Only 3 rules",
+  tag:"Good news: meem sakinah (مْ) has <b>only three rules</b>, and they all happen at the lips. Learn to spot the next letter and you are done.",
+  cheat:[
+   {t:"Ikhfa Shafawi",ar:"إِخْفَاء شَفَوِي",letters:"ب",body:"Meem before <b>ba</b>: hide the meem, lips light, ghunnah hums. Like تَرْمِيهِم بِحِجَارَةٍ.",count:"Ghunnah · 2 counts"},
+   {t:"Idgham Shafawi",ar:"إِدْغَام شَفَوِي",letters:"م",body:"Meem before <b>meem</b>: merge into one doubled meem with ghunnah. Like لَهُم مَّا.",count:"Ghunnah · 2 counts"},
+   {t:"Izhar Shafawi",ar:"إِظْهَار شَفَوِي",letters:"every other letter",body:"Before <b>everything else</b> the meem is clear — extra clear before waw and fa, its lip neighbours.",count:"No ghunnah"}]},
+ {id:"madd",label:"Madd — Elongation",ar:"الْمَدّ",pill:"Counts matter",
+  tag:"Madd letters (ا و ي) stretch a vowel. <b>How long you stretch depends on what comes next</b> — 2, 4, 5 or 6 counts. Use the count trainer under the lab to feel each length.",
+  cheat:[
+   {t:"Madd Tabee‘i",ar:"طَبِيعِي",letters:"قَالَ يَقُولُ قِيلَ",body:"Natural madd with nothing special after it. The everyday stretch.",count:"2 counts"},
+   {t:"Muttasil & Munfasil",ar:"مُتَّصِل · مُنْفَصِل",letters:"جَاءَ · بِمَا أُنزِلَ",body:"A <b>hamzah</b> after the madd, in the same word or the next word, makes it longer.",count:"4–5 counts"},
+   {t:"Madd Lazim",ar:"لَازِم",letters:"الضَّالِّينَ",body:"Madd before a <b>permanent sukoon or shaddah</b>. Always the longest — never shorten it.",count:"6 counts"},
+   {t:"‘Arid & Leen at a stop",ar:"عَارِض · لِين",letters:"الْعَالَمِينَ ۝",body:"When you <b>stop</b> on the word you may choose the length — then stay consistent.",count:"2, 4 or 6 counts"}]},
+ {id:"qalqalah",label:"Qalqalah — The Echo",ar:"الْقَلْقَلَة",pill:"5 letters",
+  tag:"Five letters bounce with a light echo when they carry sukoon: <b>ق ط ب ج د — “quṭbu jadd”</b>. It is an echo, never a full extra vowel.",
+  cheat:[
+   {t:"The 5 letters",ar:"قُطْبُ جَدّ",letters:"ق ط ب ج د",body:"Memorise the phrase <b>quṭbu jadd</b> and you own the set forever.",count:"Echo, no vowel"},
+   {t:"Sughra — small",ar:"صُغْرَى",letters:"يَقْطَعُونَ",body:"Qalqalah letter sakinah <b>in the middle</b> of a word: a light bounce, keep reading.",count:"Light echo"},
+   {t:"Kubra — big",ar:"كُبْرَى",letters:"الْفَلَقْ ۝",body:"You <b>stop</b> on the letter: the echo becomes stronger and clearer.",count:"Strong echo"},
+   {t:"Akbar — biggest",ar:"أَكْبَر",letters:"تَبَّ ۝",body:"Shaddah letter and you stop on it: the <b>strongest</b> echo of all.",count:"Strongest echo"}]},
+ {id:"laam",label:"Laam — Shamsi / Qamari",ar:"اللَّام",pill:"14 + 14",
+  tag:"The laam of ال (al-) either <b>disappears</b> into the next letter (shamsi, “sun”) or stays <b>clear</b> (qamari, “moon”). Fourteen letters each — الشَّمْس vs الْقَمَر.",
+  cheat:[
+   {t:"Shamsiyyah",ar:"شَمْسِيَّة",letters:"ت ث د ذ ر ز س ش ص ض ط ظ ل ن",body:"Laam is <b>silent</b> and the next letter doubles: ash-shams, ar-rahman.",count:"Laam disappears"},
+   {t:"Qamariyyah",ar:"قَمَرِيَّة",letters:"ء ب ج ح خ ع غ ف ق ك م ه و ي",body:"Laam is <b>pronounced clearly</b>: al-qamar, al-hamdu, al-falaq.",count:"Laam is clear"},
+   {t:"Laam of Allah",ar:"لَفْظ الْجَلَالَة",letters:"اللَّه",body:"<b>Heavy</b> after fatha/damma (qāla Allāh), <b>light</b> after kasra (bismi Allāh).",count:"Depends on vowel before"}]},
+ {id:"raa",label:"Raa — Heavy / Light",ar:"أَحْكَام الرَّاء",pill:"Feel the difference",
+  tag:"Raa is the shape-shifter: sometimes <b>heavy</b> (mouth full, back of tongue raised), sometimes <b>light</b> (thin). The vowel on it — or before it — decides.",
+  cheat:[
+   {t:"Heavy raa",ar:"تَفْخِيم",letters:"رَ رُ",body:"Raa with <b>fatha or damma</b> is heavy: rabbi, ruziqū. Fill the mouth.",count:"Heavy"},
+   {t:"Light raa",ar:"تَرْقِيق",letters:"رِ",body:"Raa with <b>kasra</b> is light: rizqan. Thin and smiling.",count:"Light"},
+   {t:"Sakinah raa",ar:"رْ",letters:"الْأَرْض · فِرْعَوْن",body:"Sakinah raa <b>follows the vowel before it</b> — fatha/damma heavy, kasra light (unless a heavy letter follows in the same word).",count:"Follows the vowel"}]}
+];
+var GAME_CARDS=[
+ {id:"rush",name:"Rule Rush",desc:"60 seconds, as many rules as you can name. Streaks earn bonus XP.",meta:["60 seconds","+10 XP each"],ico:"bolt",cls:"gold"},
+ {id:"daily",name:"Daily Challenge",desc:"Five questions picked for today — same for everyone. Finish for the badge.",meta:["5 questions","Badge"],ico:"cal",cls:""},
+ {id:"listen",name:"Listen & Choose",desc:"Ears only. Hear the recorded voice and name the rule you heard.",meta:["8 rounds","+15 XP each"],ico:"ear",cls:"blue"},
+ {id:"match",name:"Letter Match",desc:"Memory pairs: match each Arabic letter with its name.",meta:["6 pairs","+30 XP"],ico:"grid",cls:"teal"},
+ {id:"makhraj",name:"Makhraj Master",desc:"Throat, tongue, lips or jawf — where is each letter born?",meta:["10 rounds","+10 XP each"],ico:"pin",cls:"red"},
+ {id:"flash",name:"Letter Flashcards",desc:"Flip, learn, mark what you know. Every known letter earns XP.",meta:["29 letters","+5 XP each"],ico:"card",cls:"gold"},
+ {id:"classic",name:"Classic Quiz",desc:"The original 10-question quiz across Noon, Meem and Laam.",meta:["10 questions","+10 XP each"],ico:"quiz",cls:""}
+];
+function gameIcon(kind){
+  var paths={
+    bolt:'<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',
+    cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    ear:'<path d="M6 10a6 6 0 1 1 12 0c0 3-2 4-3.5 5.5S13 18 12 20a2.5 2.5 0 0 1-5 .5"/><path d="M9.5 10a2.5 2.5 0 1 1 5 0c0 1.5-1 2-2 3"/>',
+    grid:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+    pin:'<path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+    card:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/>',
+    quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12v2"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>'
+  };
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(paths[kind]||paths.quiz)+'</svg>';
+}
+function buildTopicPages(){
+  var host=document.getElementById("topicPages");
+  TOPICS.forEach(function(topic,ti){
+    var page=document.createElement("div");
+    page.className="page"; page.setAttribute("data-page","topic-"+topic.id);
+    var navBtns=TOPICS.map(function(t){
+      return '<button type="button" data-topic="'+t.id+'"'+(t.id===topic.id?' aria-current="true"':'')+'>'+t.label+'</button>';
+    }).join("");
+    var cheat=topic.cheat.map(function(c){
+      return '<div class="card cheat"><h3>'+c.t+'<span class="ar" lang="ar">'+c.ar+'</span></h3>'+
+        '<div class="letters ar" lang="ar">'+c.letters+'</div><p>'+c.body+'</p>'+
+        '<span class="count-tag">'+c.count+'</span></div>';
+    }).join("");
+    var next=TOPICS[(ti+1)%TOPICS.length];
+    page.innerHTML=
+      '<div class="topic-head"><div class="topic-nav" aria-label="Topic pages">'+navBtns+'</div>'+
+      '<h2>'+topic.label+'<span class="ar" lang="ar">'+topic.ar+'</span></h2><p>'+topic.tag+'</p></div>'+
+      '<div class="cheat-grid">'+cheat+'</div>'+
+      '<div class="lab-slot" data-slot="'+topic.id+'"></div>'+
+      '<div class="topic-foot">'+
+      '<button class="btn primary" type="button" data-topic="'+next.id+'">Next page: '+next.label+'</button>'+
+      '<button class="btn" type="button" data-game="rush">Test it in Rule Rush</button>'+
+      '<button class="btn" type="button" data-go="surah">Spot it in a surah</button></div>';
+    host.appendChild(page);
+  });
+  var tc=document.getElementById("topicCards");
+  TOPICS.forEach(function(topic){
+    var b=document.createElement("button");
+    b.type="button"; b.className="card topic-card";
+    b.setAttribute("data-topic",topic.id);
+    b.innerHTML='<span class="pill"></span><div class="ar-big ar" lang="ar"></div><h3></h3><p></p><span class="go">Open this page →</span>';
+    b.querySelector(".pill").textContent=topic.pill;
+    b.querySelector(".ar-big").textContent=topic.ar;
+    b.querySelector("h3").textContent=topic.label;
+    b.querySelector("p").innerHTML=topic.tag.replace(/<b>|<\/b>/g,"").split(". ")[0]+".";
+    tc.appendChild(b);
+  });
+  var gc=document.getElementById("gameCards");
+  GAME_CARDS.forEach(function(g){
+    var b=document.createElement("button");
+    b.type="button"; b.className="card game-card";
+    b.setAttribute("data-game",g.id);
+    b.innerHTML='<div class="game-ico '+g.cls+'">'+gameIcon(g.ico)+'</div><h3></h3><p></p><div class="meta">'+
+      g.meta.map(function(m){return "<span>"+m+"</span>";}).join("")+'</div>';
+    b.querySelector("h3").textContent=g.name;
+    b.querySelector("p").textContent=g.desc;
+    gc.appendChild(b);
+  });
+}
+
+/* ---------- page router ---------- */
+var currentPage="home";
+var PAGE_NAV={home:"home",games:"games",surah:"surah",rules:"rules",letters:"letters",makharij:"makharij",path:"path"};
+function moveLab(topicId){
+  var slot=document.querySelector('[data-slot="'+topicId+'"]');
+  var lab=document.getElementById("lab");
+  if(slot&&lab&&lab.parentNode!==slot) slot.appendChild(lab);
+  var topic=TOPICS.filter(function(t){return t.id===topicId;})[0];
+  var head=lab?lab.querySelector(".sec-head h2"):null;
+  if(head&&topic) head.textContent="Practice Lab — "+topic.label;
+}
+function showPage(name){
+  var pages=document.querySelectorAll(".page");
+  var found=false;
+  pages.forEach(function(p){
+    var on=p.getAttribute("data-page")===name;
+    p.classList.toggle("active",on);
+    if(on) found=true;
+  });
+  if(!found){ showPage("home"); return; }
+  if(currentPage==="games"&&name!=="games"&&typeof stopRush==="function") stopRush();
+  currentPage=name;
+  if(name.indexOf("topic-")===0){
+    var topicId=name.slice(6);
+    moveLab(topicId);
+    if(state.mode!==topicId) setMode(topicId); else renderLab();
+  }
+  var navKey=name.indexOf("topic-")===0?"learn":(PAGE_NAV[name]||"");
+  document.querySelectorAll("[data-nav]").forEach(function(el){
+    el.classList.toggle("active",el.getAttribute("data-nav")===navKey);
+  });
+  window.scrollTo({top:0,behavior:reducedMotion?"auto":"smooth"});
+}
+function go(name){
+  var page=name;
+  if(TOPICS.some(function(t){return t.id===name;})) page="topic-"+name;
+  if(name==="lab") page="topic-"+state.mode;
+  if(name==="quiz"){ openGame("classic"); return; }
+  if(name==="roadmap") page="path";
+  if(name==="top") page="home";
+  var hash="#/"+page.replace("topic-","");
+  if(location.hash===hash) showPage(page);
+  else location.hash=hash;
+}
+function goTopic(id){ go(id); }
+function routeFromHash(){
+  var h=(location.hash||"").replace(/^#\/?/,"");
+  if(!h){ showPage("home"); return; }
+  if(TOPICS.some(function(t){return t.id===h;})){ showPage("topic-"+h); return; }
+  if(h==="lab"){ showPage("topic-"+state.mode); return; }
+  if(h==="quiz"){ showPage("games"); openGame("classic",true); return; }
+  if(h==="roadmap"){ showPage("path"); return; }
+  showPage(h);
+}
+function setupRouter(){
+  document.addEventListener("click",function(e){
+    var t=e.target.closest?e.target:null;
+    if(!t) return;
+    var gameBtn=t.closest("[data-game]");
+    if(gameBtn){ openGame(gameBtn.getAttribute("data-game")); return; }
+    var topicBtn=t.closest("[data-topic]");
+    if(topicBtn){ goTopic(topicBtn.getAttribute("data-topic")); return; }
+    var goBtn=t.closest("[data-go]");
+    if(goBtn){ go(goBtn.getAttribute("data-go")); return; }
+    var a=t.closest("a[href^='#']");
+    if(a){
+      e.preventDefault();
+      go(a.getAttribute("href").replace(/^#\/?/,"")||"home");
+    }
+  });
+  window.addEventListener("hashchange",routeFromHash);
+  document.getElementById("xpPill").onclick=function(){
+    go("home");
+    setTimeout(function(){
+      document.getElementById("dashboard").scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"center"});
+    },60);
+  };
+  var themeBtn=document.getElementById("themeBtn");
+  themeBtn.onclick=function(){
+    var root=document.documentElement;
+    var sysDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var now=root.getAttribute("data-theme")||(sysDark?"dark":"light");
+    var next=now==="dark"?"light":"dark";
+    root.setAttribute("data-theme",next);
+    themeBtn.innerHTML=next==="dark"
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>';
+    voiceToast(next==="dark"?"Dark theme on":"Light theme on");
+  };
+}
+
+
+/* ---------- game center ---------- */
+var currentGame="rush";
+function openGame(id,stay){
+  currentGame=id;
+  document.querySelectorAll("#gameTabs button").forEach(function(b){
+    b.setAttribute("aria-selected",b.getAttribute("data-game-tab")===id?"true":"false");
+  });
+  document.querySelectorAll(".game-panel").forEach(function(p){
+    p.classList.toggle("active",p.getAttribute("data-panel")===id);
+  });
+  if(!stay) go("games");
+  if(id==="flash") renderFlash();
+}
+function buildGameTabs(){
+  var box=document.getElementById("gameTabs");
+  GAME_CARDS.forEach(function(g){
+    var b=document.createElement("button");
+    b.type="button"; b.setAttribute("role","tab");
+    b.setAttribute("data-game-tab",g.id);
+    b.setAttribute("aria-selected",g.id===currentGame?"true":"false");
+    b.textContent=g.name;
+    b.onclick=function(){ openGame(g.id,true); };
+    box.appendChild(b);
+  });
+  var slot=document.getElementById("classicSlot");
+  var quizSec=document.getElementById("quiz");
+  if(slot&&quizSec) slot.appendChild(quizSec);
+}
+function genQuestion(rand){
+  rand=rand||Math.random;
+  var families=["noon","noon","noon","meem","laam"];
+  var fam=families[Math.floor(rand()*families.length)];
+  var lefts=LEFT[fam];
+  var left=lefts[Math.floor(rand()*lefts.length)];
+  var pool=LETTERS.filter(function(x){return x.ar!=="ا";});
+  var letter=pool[Math.floor(rand()*pool.length)];
+  var saved={mode:state.mode,left:state.left,right:state.right};
+  state.mode=fam; state.left=left.id; state.right=letter.ar;
+  var ans=computeAnswer();
+  state.mode=saved.mode; state.left=saved.left; state.right=saved.right;
+  var opts=QUIZ_POOLS[fam].slice();
+  for(var i=opts.length-1;i>0;i--){ var j=Math.floor(rand()*(i+1)); var t=opts[i];opts[i]=opts[j];opts[j]=t; }
+  opts=opts.slice(0,4);
+  if(opts.indexOf(ans.rule)===-1){ opts[0]=ans.rule;
+    for(var k=opts.length-1;k>0;k--){ var m=Math.floor(rand()*(k+1)); var u=opts[k];opts[k]=opts[m];opts[m]=u; } }
+  var prompt=fam==="noon" ? "Noon sakinah / tanween is followed by "+letter.name+" ("+letter.ar+"). Which rule?"
+    : fam==="meem" ? "Meem sakinah is followed by "+letter.name+" ("+letter.ar+"). Which rule?"
+    : "The laam of ال comes before "+letter.name+" ("+letter.ar+"). Shamsi or qamari?";
+  return {fam:fam,left:left,letter:letter,ans:ans,opts:opts,prompt:prompt};
+}
+function renderOpts(box,q,onPick){
+  box.innerHTML="";
+  q.opts.forEach(function(opt,idx){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=opt;
+    b.style.setProperty("--i",idx);
+    b.onclick=function(){ onPick(b,opt); };
+    box.appendChild(b);
+  });
+}
+function markOpts(box,btn,correctText){
+  Array.prototype.forEach.call(box.children,function(b){
+    b.disabled=true;
+    if(b.textContent===correctText) b.classList.add("correct");
+    else if(b===btn) b.classList.add("wrong");
+  });
+}
+function showFeedback(el,good,title,body){
+  el.className="game-feedback show "+(good?"good":"bad");
+  el.innerHTML="<strong></strong><p></p>";
+  el.querySelector("strong").textContent=title;
+  el.querySelector("p").textContent=body;
+}
+function resultHtml(score,total,msg){
+  return '<div class="ar" lang="ar">أَحْسَنْتَ</div><h4>'+score+" / "+total+'</h4><p>'+msg+"</p>";
+}
+function renderBests(){
+  var rows=[
+    ["Rule Rush (60s)",bests.rush===null?"Not played yet":bests.rush+" correct"],
+    ["Daily Challenge",bests.daily===null?"Not finished yet":bests.daily+" / 5 today"],
+    ["Listen & Choose",bests.listen===null?"Not played yet":bests.listen+" / 8"],
+    ["Letter Match",bests.matchMoves===null?"Not cleared yet":"Cleared in "+bests.matchMoves+" moves"],
+    ["Makhraj Master",bests.makhraj===null?"Not played yet":bests.makhraj+" / 10"],
+    ["Classic Quiz",bests.classic===null?"Not finished yet":bests.classic+" / 10"]
+  ];
+  document.getElementById("bestRows").innerHTML=rows.map(function(r){
+    return '<div class="best-row"><span>'+r[0]+"</span><b>"+r[1]+"</b></div>";
+  }).join("");
+}
+function noteQuizComplete(){
+  if(bests.classic===null||quiz.score>bests.classic) bests.classic=quiz.score;
+  renderBests();
+  if(quiz.score>=8) confettiBurst();
+}
+
+/* Rule Rush */
+var rush={playing:false,score:0,streak:0,left:60,timer:null,current:null,lock:false};
+function rushHud(){
+  document.getElementById("rushScore").textContent="Score "+rush.score;
+  document.getElementById("rushStreak").textContent="Streak "+rush.streak;
+  document.getElementById("rushTime").textContent=Math.max(0,Math.ceil(rush.left))+"s";
+  document.getElementById("rushBar").style.width=Math.max(0,rush.left/60*100)+"%";
+}
+function rushQuestion(){
+  rush.lock=false;
+  rush.current=genQuestion();
+  document.getElementById("rushAr").textContent=rush.current.ans.combined;
+  document.getElementById("rushPrompt").textContent=rush.current.prompt;
+  renderOpts(document.getElementById("rushOpts"),rush.current,function(btn,opt){
+    if(rush.lock||!rush.playing) return;
+    rush.lock=true;
+    var correct=opt===rush.current.ans.rule;
+    markOpts(document.getElementById("rushOpts"),btn,rush.current.ans.rule);
+    noteAnswer(correct);
+    if(correct){
+      rush.score++; rush.streak++;
+      awardXP(rush.streak>=5?15:10);
+    } else rush.streak=0;
+    rushHud();
+    setTimeout(function(){ if(rush.playing) rushQuestion(); },correct?420:950);
+  });
+}
+function endRush(){
+  rush.playing=false;
+  clearInterval(rush.timer);
+  document.getElementById("rushPlay").hidden=true;
+  var res=document.getElementById("rushResult");
+  res.hidden=false;
+  var msg=rush.score>=16?"Blazing fast — your eyes spot rules before your tongue even moves."
+    : rush.score>=12?"Speedster level. Now try Listen & Choose with ears only."
+    : rush.score>=7?"Solid rush. A few more rounds and these rules become reflex."
+    : "Good start — revisit the Noon Sakinah page, then rush again.";
+  res.innerHTML=resultHtml(rush.score,"in 60 seconds",msg)+
+    '<button class="btn primary" type="button" id="rushAgain">Rush again</button>';
+  document.getElementById("rushAgain").onclick=startRush;
+  document.getElementById("rushStart").textContent="Start the rush";
+  if(bests.rush===null||rush.score>bests.rush) bests.rush=rush.score;
+  renderBests();
+  if(rush.score>=12) unlockBadge("speed");
+  if(rush.score>=10) confettiBurst();
+}
+function stopRush(){
+  if(!rush.playing) return;
+  rush.playing=false;
+  clearInterval(rush.timer);
+  document.getElementById("rushPlay").hidden=true;
+  document.getElementById("rushStart").textContent="Start the rush";
+  rush.left=60; rushHud();
+}
+function startRush(){
+  rush.playing=true; rush.score=0; rush.streak=0; rush.left=60;
+  document.getElementById("rushResult").hidden=true;
+  document.getElementById("rushPlay").hidden=false;
+  document.getElementById("rushStart").textContent="Restart";
+  rushHud(); rushQuestion();
+  clearInterval(rush.timer);
+  var last=Date.now();
+  rush.timer=setInterval(function(){
+    var now=Date.now();
+    rush.left-=(now-last)/1000; last=now;
+    rushHud();
+    if(rush.left<=0) endRush();
+  },120);
+}
+
+/* Daily Challenge — seeded by the date, same five for everyone */
+function dailySeed(){
+  var d=new Date();
+  return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+}
+function seededRand(seed){
+  var a=seed>>>0;
+  return function(){
+    a|=0; a=(a+0x6D2B79F5)|0;
+    var t=Math.imul(a^(a>>>15),1|a);
+    t=(t+Math.imul(t^(t>>>7),61|t))^t;
+    return ((t^(t>>>14))>>>0)/4294967296;
+  };
+}
+var daily={qs:[],i:0,score:0,answered:false};
+function dailyHud(){
+  document.getElementById("dailyScore").textContent=
+    "Question "+Math.min(daily.i+1,5)+" of 5 · Score "+daily.score;
+  document.getElementById("dailyBar").style.width=(daily.i/5*100)+"%";
+}
+function dailyQuestion(){
+  daily.answered=false;
+  var q=daily.qs[daily.i];
+  document.getElementById("dailyAr").textContent=q.ans.combined;
+  document.getElementById("dailyPrompt").textContent=q.prompt;
+  document.getElementById("dailyFeedback").className="game-feedback";
+  document.getElementById("dailyNext").hidden=true;
+  dailyHud();
+  renderOpts(document.getElementById("dailyOpts"),q,function(btn,opt){
+    if(daily.answered) return;
+    daily.answered=true;
+    var correct=opt===q.ans.rule;
+    markOpts(document.getElementById("dailyOpts"),btn,q.ans.rule);
+    noteAnswer(correct);
+    if(correct){ daily.score++; if(!xpState.dailyDone) awardXP(10); }
+    showFeedback(document.getElementById("dailyFeedback"),correct,
+      correct?"Correct — exactly right!":"Not quite — it is "+q.ans.rule,
+      q.ans.guide+" · "+q.ans.count+". "+q.ans.steps[0]);
+    var next=document.getElementById("dailyNext");
+    next.hidden=false;
+    next.textContent=daily.i+1>=5?"See today’s result":"Next question";
+    dailyHud();
+  });
+}
+function startDaily(){
+  var rand=seededRand(dailySeed());
+  daily.qs=[]; daily.i=0; daily.score=0;
+  for(var i=0;i<5;i++) daily.qs.push(genQuestion(rand));
+  document.getElementById("dailyResult").hidden=true;
+  document.getElementById("dailyPlay").hidden=false;
+  document.getElementById("dailyStart").textContent=xpState.dailyDone?"Replay today’s 5 (practice)":"Restart today’s 5";
+  dailyQuestion();
+}
+function finishDaily(){
+  document.getElementById("dailyPlay").hidden=true;
+  document.getElementById("dailyBar").style.width="100%";
+  var res=document.getElementById("dailyResult");
+  res.hidden=false;
+  var first=!xpState.dailyDone;
+  res.innerHTML=resultHtml(daily.score,5,
+    daily.score===5?"Perfect day. Come back tomorrow for a fresh five."
+    : daily.score>=3?"Strong day. Tomorrow brings five new ones."
+    : "Done for today — check the topic pages for the ones you missed, then replay for practice.")+
+    '<button class="btn" type="button" data-game="rush">Keep going: Rule Rush</button>';
+  if(bests.daily===null||daily.score>bests.daily) bests.daily=daily.score;
+  renderBests();
+  if(first){
+    xpState.dailyDone=true;
+    awardXP(25);
+    unlockBadge("daily");
+    document.getElementById("dailyBannerText").textContent=
+      "Today’s challenge is complete ("+daily.score+"/5). Replay it for practice, or come back tomorrow for five new questions.";
+    document.getElementById("dailyStart").textContent="Replay today’s 5 (practice)";
+  }
+  confettiBurst();
+}
+
+/* Listen & Choose */
+var listen={i:0,score:0,total:8,current:null,answered:false};
+function listenHud(){
+  document.getElementById("listenScore").textContent=
+    "Round "+Math.min(listen.i+1,listen.total)+" of "+listen.total+" · Score "+listen.score;
+}
+function listenQuestion(autoplay){
+  listen.answered=false;
+  listen.current=genQuestion();
+  document.getElementById("listenFeedback").className="game-feedback";
+  document.getElementById("listenNext").hidden=true;
+  document.getElementById("listenPrompt").textContent="Which rule did you just hear?";
+  listenHud();
+  renderOpts(document.getElementById("listenOpts"),listen.current,function(btn,opt){
+    if(listen.answered) return;
+    listen.answered=true;
+    var q=listen.current, correct=opt===q.ans.rule;
+    markOpts(document.getElementById("listenOpts"),btn,q.ans.rule);
+    noteAnswer(correct);
+    if(correct){ listen.score++; awardXP(15); }
+    showFeedback(document.getElementById("listenFeedback"),correct,
+      correct?"Your ears nailed it — "+q.ans.rule:"It was "+q.ans.rule,
+      "You heard: "+q.ans.combined+" — read like "+q.ans.guide+". "+q.ans.count+".");
+    var next=document.getElementById("listenNext");
+    next.hidden=false;
+    next.textContent=listen.i+1>=listen.total?"See result":"Next sound";
+    listenHud();
+  });
+  if(autoplay) speak(listen.current.ans.speak,1);
+}
+function startListen(){
+  listen.i=0; listen.score=0;
+  document.getElementById("listenResult").hidden=true;
+  document.getElementById("listenPlay").hidden=false;
+  document.getElementById("listenStart").textContent="Restart";
+  listenQuestion(true);
+}
+function finishListen(){
+  document.getElementById("listenPlay").hidden=true;
+  var res=document.getElementById("listenResult");
+  res.hidden=false;
+  res.innerHTML=resultHtml(listen.score,listen.total,
+    listen.score>=7?"Qari-level ears. The rules are in your hearing now."
+    : listen.score>=4?"Your ear is training well — replay and listen for the ghunnah hum."
+    : "Hard mode, respect for trying. Practice in the lab with Listen, then return.")+
+    '<button class="btn primary" type="button" id="listenAgain">Play again</button>';
+  document.getElementById("listenAgain").onclick=startListen;
+  if(bests.listen===null||listen.score>bests.listen) bests.listen=listen.score;
+  renderBests();
+  if(listen.score>=7) confettiBurst();
+}
+
+/* Letter Match */
+var match={open:[],moves:0,pairs:0,lock:false};
+function startMatch(){
+  match.open=[]; match.moves=0; match.pairs=0; match.lock=false;
+  document.getElementById("matchResult").hidden=true;
+  var picks=shuffle(LETTERS.filter(function(x){return x.ar!=="ا";})).slice(0,6);
+  var cards=[];
+  picks.forEach(function(l){
+    cards.push({key:l.ar,html:'<span class="ar" lang="ar">'+l.ar+"</span>"});
+    cards.push({key:l.ar,html:'<span class="nm">'+l.name.replace(/ \(.*\)/,"")+"</span>"});
+  });
+  cards=shuffle(cards);
+  var grid=document.getElementById("matchGrid"); grid.innerHTML="";
+  cards.forEach(function(card){
+    var b=document.createElement("button");
+    b.type="button"; b.className="match-card";
+    b.setAttribute("data-key",card.key);
+    b.setAttribute("aria-label","Hidden card");
+    b.innerHTML='<span class="back" aria-hidden="true">۞</span><span class="face">'+card.html+"</span>";
+    b.onclick=function(){ flipMatch(b); };
+    grid.appendChild(b);
+  });
+  matchHud();
+}
+function matchHud(){
+  document.getElementById("matchScore").textContent="Moves "+match.moves+" · Pairs "+match.pairs+"/6";
+}
+function flipMatch(btn){
+  if(match.lock||btn.classList.contains("flipped")||btn.classList.contains("matched")) return;
+  btn.classList.add("flipped");
+  match.open.push(btn);
+  if(match.open.length<2) return;
+  match.moves++;
+  var a=match.open[0], b=match.open[1];
+  match.open=[];
+  if(a.getAttribute("data-key")===b.getAttribute("data-key")){
+    a.classList.add("matched"); b.classList.add("matched");
+    a.disabled=true; b.disabled=true;
+    match.pairs++;
+    noteAnswer(true);
+    if(match.pairs>=6){
+      awardXP(30);
+      unlockBadge("memory");
+      if(bests.matchMoves===null||match.moves<bests.matchMoves) bests.matchMoves=match.moves;
+      renderBests();
+      var res=document.getElementById("matchResult");
+      res.hidden=false;
+      res.innerHTML=resultHtml(match.moves,"moves",
+        match.moves<=9?"Sharp memory — near-perfect board."
+        : match.moves<=13?"Board cleared. Shuffle and beat your moves."
+        : "Cleared! The letters are sticking now.")+
+        '<button class="btn primary" type="button" id="matchAgain">Shuffle &amp; play again</button>';
+      document.getElementById("matchAgain").onclick=startMatch;
+      confettiBurst();
+    }
+  } else {
+    match.lock=true;
+    noteAnswer(false);
+    setTimeout(function(){
+      a.classList.remove("flipped"); b.classList.remove("flipped");
+      match.lock=false;
+    },780);
+  }
+  matchHud();
+}
+
+/* Makhraj Master */
+var makhrajGame={i:0,score:0,total:10,letter:null,answered:false};
+function makhrajHud(){
+  document.getElementById("makhrajScore").textContent=
+    "Round "+Math.min(makhrajGame.i+1,makhrajGame.total)+" of "+makhrajGame.total+" · Score "+makhrajGame.score;
+}
+function makhrajQuestion(){
+  makhrajGame.answered=false;
+  var pool=LETTERS.slice();
+  makhrajGame.letter=pool[Math.floor(Math.random()*pool.length)];
+  var letter=makhrajGame.letter;
+  document.getElementById("makhrajAr").textContent=letter.ar;
+  document.getElementById("makhrajPrompt").textContent=
+    "Where does "+letter.name+" ("+letter.ar+") come from?";
+  document.getElementById("makhrajFeedback").className="game-feedback";
+  document.getElementById("makhrajNext").hidden=true;
+  makhrajHud();
+  var zones=shuffle(["Throat","Tongue","Lips","Jawf"]);
+  var box=document.getElementById("makhrajOpts"); box.innerHTML="";
+  zones.forEach(function(z,idx){
+    var b=document.createElement("button");
+    b.type="button";
+    b.textContent=z==="Jawf"?"Jawf — empty space":z;
+    b.style.setProperty("--i",idx);
+    b.onclick=function(){
+      if(makhrajGame.answered) return;
+      makhrajGame.answered=true;
+      var correct=z===letter.zone;
+      Array.prototype.forEach.call(box.children,function(x){
+        x.disabled=true;
+        if(x.textContent.indexOf(letter.zone)===0) x.classList.add("correct");
+        else if(x===b) x.classList.add("wrong");
+      });
+      noteAnswer(correct);
+      if(correct){ makhrajGame.score++; awardXP(10); }
+      showFeedback(document.getElementById("makhrajFeedback"),correct,
+        correct?"Exactly — "+letter.zone:"It is the "+letter.zone,
+        letter.name+": "+letter.makhraj+". Example: "+letter.word+" ("+letter.wordT+").");
+      var next=document.getElementById("makhrajNext");
+      next.hidden=false;
+      next.textContent=makhrajGame.i+1>=makhrajGame.total?"See result":"Next letter";
+      makhrajHud();
+    };
+    box.appendChild(b);
+  });
+}
+function startMakhraj(){
+  makhrajGame.i=0; makhrajGame.score=0;
+  document.getElementById("makhrajResult").hidden=true;
+  document.getElementById("makhrajPlay").hidden=false;
+  document.getElementById("makhrajStart").textContent="Restart";
+  makhrajQuestion();
+}
+function finishMakhraj(){
+  document.getElementById("makhrajPlay").hidden=true;
+  var res=document.getElementById("makhrajResult");
+  res.hidden=false;
+  res.innerHTML=resultHtml(makhrajGame.score,makhrajGame.total,
+    makhrajGame.score>=8?"You know the map of the mouth. Makharij page next for the 17 points."
+    : makhrajGame.score>=5?"Good map forming — the tongue does most of the work."
+    : "Visit the Makharij page, then come back and master it.")+
+    '<button class="btn primary" type="button" id="makhrajAgain">Play again</button> '+
+    '<button class="btn" type="button" data-go="makharij">Open Makharij</button>';
+  document.getElementById("makhrajAgain").onclick=startMakhraj;
+  if(bests.makhraj===null||makhrajGame.score>bests.makhraj) bests.makhraj=makhrajGame.score;
+  renderBests();
+  if(makhrajGame.score>=8) confettiBurst();
+}
+
+/* Flashcards */
+var flash={deck:[],i:0,known:{},flipped:false};
+function flashReset(shuffleDeck){
+  flash.deck=LETTERS.slice();
+  if(shuffleDeck) flash.deck=shuffle(flash.deck);
+  flash.i=0; flash.flipped=false;
+  renderFlash();
+}
+function renderFlash(){
+  var card=document.getElementById("flashCard");
+  if(!card) return;
+  if(!flash.deck.length) flash.deck=LETTERS.slice();
+  var letter=flash.deck[flash.i%flash.deck.length];
+  var knownCount=Object.keys(flash.known).length;
+  document.getElementById("flashScore").textContent="Known "+knownCount+" of "+LETTERS.length;
+  if(!flash.flipped){
+    card.innerHTML='<div><div class="ar" lang="ar"></div><div class="hint">Tap to flip — name, makhraj and example inside</div></div>';
+    card.querySelector(".ar").textContent=letter.ar;
+  } else {
+    card.innerHTML='<div><h4></h4><p class="m"></p><p class="e"></p><div class="hint">Tap to flip back</div></div>';
+    card.querySelector("h4").textContent=letter.name+" — “"+letter.sound+"”";
+    card.querySelector(".m").textContent="Makhraj: "+letter.makhraj+" ("+letter.zone+")";
+    card.querySelector(".e").innerHTML='Example: <span class="ar" lang="ar" style="font-size:1.6rem"></span> ';
+    card.querySelector(".e .ar").textContent=letter.word;
+    card.querySelector(".e").appendChild(document.createTextNode("("+letter.wordT+")"));
+  }
+}
+function flashAdvance(){
+  flash.flipped=false;
+  flash.i=(flash.i+1)%flash.deck.length;
+  renderFlash();
+}
+function setupGames(){
+  buildGameTabs();
+  openGame(currentGame,true);
+  document.getElementById("rushStart").onclick=startRush;
+  document.getElementById("dailyStart").onclick=startDaily;
+  document.getElementById("dailyNext").onclick=function(){
+    daily.i++;
+    if(daily.i>=5) finishDaily(); else dailyQuestion();
+  };
+  var d=new Date();
+  document.getElementById("dailySub").textContent=
+    "Five questions picked for "+d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})+
+    " — the same five for everyone today. Finish all five for bonus XP and the Daily Champion badge.";
+  document.getElementById("listenStart").onclick=startListen;
+  document.getElementById("listenPlayBtn").onclick=function(){
+    if(listen.current) speak(listen.current.ans.speak,1);
+  };
+  document.getElementById("listenNext").onclick=function(){
+    listen.i++;
+    if(listen.i>=listen.total) finishListen(); else listenQuestion(true);
+  };
+  document.getElementById("matchStart").onclick=startMatch;
+  startMatch();
+  document.getElementById("makhrajStart").onclick=startMakhraj;
+  document.getElementById("makhrajNext").onclick=function(){
+    makhrajGame.i++;
+    if(makhrajGame.i>=makhrajGame.total) finishMakhraj(); else makhrajQuestion();
+  };
+  flashReset(true);
+  document.getElementById("flashCard").onclick=function(){
+    flash.flipped=!flash.flipped; renderFlash();
+  };
+  document.getElementById("flashShuffle").onclick=function(){ flashReset(true); };
+  document.getElementById("flashAgain").onclick=function(){
+    var letter=flash.deck.splice(flash.i%flash.deck.length,1)[0];
+    flash.deck.push(letter);
+    flash.flipped=false;
+    if(flash.i>=flash.deck.length) flash.i=0;
+    renderFlash();
+  };
+  document.getElementById("flashKnow").onclick=function(){
+    var letter=flash.deck[flash.i%flash.deck.length];
+    if(!flash.known[letter.ar]){
+      flash.known[letter.ar]=true;
+      awardXP(5);
+      if(Object.keys(flash.known).length>=LETTERS.length){
+        voiceToast("Whole deck known — every letter, mastered for today.");
+        confettiBurst();
+      }
+    }
+    flashAdvance();
+  };
+  document.getElementById("flashHear").onclick=function(){
+    var letter=flash.deck[flash.i%flash.deck.length];
+    speak(letter.word,1);
+  };
+  document.getElementById("challengeBtn").onclick=function(){
+    var info=levelInfo();
+    var lines=["Tajweed challenge — beat my scores!","Level "+info.level+" ("+info.title+") · "+xpState.xp+" XP · best streak "+xpState.bestStreak];
+    if(bests.rush!==null) lines.push("Rule Rush: "+bests.rush+" correct in 60 seconds");
+    if(bests.daily!==null) lines.push("Daily Challenge: "+bests.daily+"/5");
+    if(bests.listen!==null) lines.push("Listen & Choose: "+bests.listen+"/8");
+    if(bests.classic!==null) lines.push("Classic Quiz: "+bests.classic+"/10");
+    lines.push("Your turn — open Tajweed Practice, hit the Game Center, and try to beat me.");
+    var text=lines.join("\n");
+    var note=document.getElementById("challengeNote");
+    function done(){ note.textContent="Challenge copied — paste it to a friend anywhere."; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  };
+  document.getElementById("friendAdd").onclick=addFriendScore;
+  renderLeaderboard();
+  renderBests();
+}
+var friendsBoard=[];
+function renderLeaderboard(){
+  var box=document.getElementById("leaderRows");
+  if(!box) return;
+  var rows=[{name:"You",xp:xpState.xp,level:levelInfo().level,you:true}].concat(friendsBoard);
+  rows.sort(function(a,b){return b.xp-a.xp;});
+  box.innerHTML=rows.map(function(r,i){
+    return '<div class="best-row"><span>'+(i+1)+". "+r.name+(r.you?" (you)":"")+
+      '</span><b>Level '+r.level+" · "+r.xp+" XP</b></div>";
+  }).join("");
+}
+function addFriendScore(){
+  var name=(document.getElementById("friendName").value||"").trim()||"Friend";
+  var text=document.getElementById("friendPaste").value||"";
+  var note=document.getElementById("leaderNote");
+  var xpMatch=text.match(/(\d+)\s*XP/i);
+  var lvlMatch=text.match(/Level\s*(\d+)/i);
+  if(!xpMatch){
+    note.textContent="That message has no XP score in it — ask your friend to copy their challenge from this page and send it again.";
+    return;
+  }
+  friendsBoard.push({name:name,xp:parseInt(xpMatch[1],10),level:lvlMatch?parseInt(lvlMatch[1],10):1});
+  document.getElementById("friendPaste").value="";
+  document.getElementById("friendName").value="";
+  renderLeaderboard();
+  var mine=xpState.xp, theirs=parseInt(xpMatch[1],10);
+  note.textContent=theirs>mine
+    ? name+" is ahead by "+(theirs-mine)+" XP — one good Rule Rush could close that gap."
+    : theirs===mine ? "Dead tie with "+name+". Next game decides it."
+    : "You lead "+name+" by "+(mine-theirs)+" XP. Keep the streak alive.";
+  if(theirs<=mine) confettiBurst();
+}
+function fallbackCopy(text){
+  var ta=document.createElement("textarea");
+  ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  ta.remove();
+}
+
+/* ---------- surah practice ---------- */
+function seg(t){ return {t:t}; }
+function hl(t,type,rule,why){ return {t:t,type:type,rule:rule,why:why}; }
+var SURAHS=[
+ {id:"fatihah",name:"Al-Fatihah",ar:"الْفَاتِحَة",note:"The Opening · 7 ayahs",ayahs:[
+  {segs:[seg("بِسْمِ "),hl("اللَّهِ","laam","Laam of Allah — light","After a kasra (بِ) the laam in Allah is light and thin: bismi-llāh."),seg(" "),hl("الرَّحْمَٰنِ","laam","Laam Shamsiyyah","The laam of ال is silent before raa — the raa doubles: ar-raḥmān."),seg(" "),hl("الرَّحِيمِ","madd","Madd ‘Arid at a stop","Stopping here, the madd before the final meem may stretch 2, 4 or 6 counts. Pick one and stay consistent.")],
+   tr:"Bismi llāhi r-raḥmāni r-raḥīm",mean:"In the name of Allah, the Most Gracious, the Most Merciful."},
+  {segs:[hl("الْحَمْدُ","laam","Laam Qamariyyah","Before ḥa the laam of ال is pronounced clearly: al-ḥamdu."),seg(" لِلَّهِ رَبِّ "),hl("الْعَالَمِينَ","madd","Madd Tabee‘i + ‘Arid","The alif in ‘ālamīn stretches 2 counts; stopping on the final noon allows 2, 4 or 6.")],
+   tr:"Al-ḥamdu lillāhi rabbi l-‘ālamīn",mean:"All praise is for Allah, Lord of the worlds."},
+  {segs:[hl("الرَّحْمَٰنِ","laam","Laam Shamsiyyah","Silent laam, doubled raa: ar-raḥmān."),seg(" "),hl("الرَّحِيمِ","laam","Laam Shamsiyyah","Same again before raa: ar-raḥīm. The madd also stretches at the stop.")],
+   tr:"Ar-raḥmāni r-raḥīm",mean:"The Most Gracious, the Most Merciful."},
+  {segs:[hl("مَالِكِ","madd","Madd Tabee‘i","Alif after fatha stretches exactly 2 counts: mālik."),seg(" يَوْمِ "),hl("الدِّينِ","laam","Laam Shamsiyyah","Laam silent before dal, dal doubles: ad-dīn.")],
+   tr:"Māliki yawmi d-dīn",mean:"Master of the Day of Judgement."},
+  {segs:[hl("إِيَّاكَ","madd","Madd Tabee‘i","The ya madd stretches 2 counts: iyyāka — do not rush it."),seg(" نَعْبُدُ وَ"),hl("إِيَّاكَ","madd","Madd Tabee‘i","Same stretch again: wa-iyyāka nasta‘īn."),seg(" نَسْتَعِينُ")],
+   tr:"Iyyāka na‘budu wa iyyāka nasta‘īn",mean:"You alone we worship, and You alone we ask for help."},
+  {segs:[hl("اهْدِنَا","laam","Hamzatul Wasl","The hamzah of ihdinā is pronounced when starting, dropped when continuing from before."),seg(" "),hl("الصِّرَاطَ","laam","Laam Shamsiyyah + heavy Sad","Laam silent before sad; sad itself is heavy (isti‘la): aṣ-ṣirāṭ."),seg(" "),hl("الْمُسْتَقِيمَ","laam","Laam Qamariyyah","Laam clear before meem: al-mustaqīm.")],
+   tr:"Ihdinā ṣ-ṣirāṭa l-mustaqīm",mean:"Guide us along the Straight Path."},
+  {segs:[seg("صِرَاطَ الَّذِينَ "),hl("أَنْعَمْتَ","noon","Izhar Halqi","Noon sakinah before ‘ayn, a throat letter — pronounce the noon fully clear: an‘amta."),seg(" عَلَيْهِمْ "),hl("غَيْرِ","noon","Izhar Shafawi","Meem sakinah of ‘alayhim before ghayn stays clear — no hiding at the lips."),seg(" الْمَغْضُوبِ عَلَيْهِمْ وَلَا "),hl("الضَّالِّينَ","madd","Madd Lazim — 6 counts","Madd before a shaddah in the same word: stretch aḍ-ḍāāāāāāllīn for a full 6 counts. Never less.")],
+   tr:"Ṣirāṭa lladhīna an‘amta ‘alayhim, ghayri l-maghdūbi ‘alayhim wa la ḍ-ḍāllīn",mean:"The path of those You have blessed — not those who earned Your anger, nor those who went astray."}
+ ]},
+ {id:"ikhlas",name:"Al-Ikhlas",ar:"الْإِخْلَاص",note:"The Sincerity · 4 ayahs",ayahs:[
+  {segs:[seg("قُلْ هُوَ "),hl("اللَّهُ","laam","Laam of Allah — heavy","After a damma (هُوَ) the laam in Allah is heavy, mouth full: huwa Allāh."),seg(" "),hl("أَحَدٌ","qalqalah","Qalqalah at a stop","Stopping on dal gives it a clear echo: aḥad(d). No extra vowel.")],
+   tr:"Qul huwa Allāhu aḥad",mean:"Say: He is Allah, the One."},
+  {segs:[hl("اللَّهُ","laam","Laam of Allah — heavy","Starting the ayah, the laam is heavy."),seg(" "),hl("الصَّمَدُ","laam","Laam Shamsiyyah","Laam silent before sad, sad doubles and stays heavy: aṣ-ṣamad."),seg("")],
+   tr:"Allāhu ṣ-ṣamad",mean:"Allah, the Eternal Refuge."},
+  {segs:[hl("لَمْ يَلِدْ","noon","Izhar Shafawi","Meem sakinah before ya is pronounced clearly: lam yalid."),seg(" وَ"),hl("لَمْ يُولَدْ","qalqalah","Qalqalah","Dal sakinah at the stop echoes: yūlad(d).")],
+   tr:"Lam yalid wa lam yūlad",mean:"He neither begets nor is born."},
+  {segs:[seg("وَلَمْ "),hl("يَكُن لَّهُ","noon","Idgham without Ghunnah","Noon sakinah merges completely into lam — no nasal hum: yakul-lahū."),seg(" "),hl("كُفُوًا أَحَدٌ","noon","Izhar Halqi","Tanween before hamzah, a throat letter — keep it clear: kufuwan aḥad.")],
+   tr:"Wa lam yakul-lahū kufuwan aḥad",mean:"And there is nothing like Him."}
+ ]},
+ {id:"falaq",name:"Al-Falaq",ar:"الْفَلَق",note:"The Daybreak · 5 ayahs",ayahs:[
+  {segs:[seg("قُلْ أَعُوذُ بِرَبِّ "),hl("الْفَلَقِ","qalqalah","Qalqalah + Laam Qamariyyah","Laam clear before fa; stopping on qaf gives a strong echo: al-falaq(q).")],
+   tr:"Qul a‘ūdhu bi-rabbi l-falaq",mean:"Say: I seek refuge in the Lord of the daybreak."},
+  {segs:[hl("مِن شَرِّ","noon","Ikhfa Haqiqi","Noon sakinah before sheen hides — tongue hovers, ghunnah hums 2 counts: min(ghunnah) sharri."),seg(" مَا "),hl("خَلَقَ","qalqalah","Qalqalah at a stop","Qaf echoes when you stop: khalaq(q).")],
+   tr:"Min sharri mā khalaq",mean:"From the evil of what He created."},
+  {segs:[seg("و"),hl("مِن شَرِّ","noon","Ikhfa Haqiqi","Hidden noon before sheen again, ghunnah 2 counts."),seg(" غَاسِقٍ إِذَا "),hl("وَقَبَ","qalqalah","Qalqalah at a stop","Ba echoes at the stop: waqab(b).")],
+   tr:"Wa min sharri ghāsiqin idhā waqab",mean:"And from the evil of the darkness when it settles."},
+  {segs:[seg("و"),hl("مِن شَرِّ","noon","Ikhfa Haqiqi","Hidden noon before sheen, ghunnah 2 counts."),seg(" "),hl("النَّفَّاثَاتِ","noon","Ghunnah — mushaddad noon","Laam silent before noon (shamsi) and the doubled noon holds the strongest ghunnah: an-naffāthāt."),seg(" فِي الْعُقَدِ")],
+   tr:"Wa min sharri n-naffāthāti fi l-‘uqad",mean:"And from the evil of the blowers on knots."},
+  {segs:[seg("و"),hl("مِن شَرِّ","noon","Ikhfa Haqiqi","Hidden noon before sheen, ghunnah 2 counts."),seg(" "),hl("حَاسِدٍ إِذَا","noon","Izhar Halqi","Tanween before hamzah stays clear: ḥāsidin idhā."),seg(" حَسَدَ")],
+   tr:"Wa min sharri ḥāsidin idhā ḥasad",mean:"And from the evil of the envier when he envies."}
+ ]}
+];
+var currentSurah="fatihah";
+var readAyahs={};
+function buildSurah(){
+  var tabs=document.getElementById("surahTabs");
+  SURAHS.forEach(function(s){
+    var b=document.createElement("button");
+    b.type="button"; b.setAttribute("role","tab");
+    b.setAttribute("aria-selected",s.id===currentSurah?"true":"false");
+    b.innerHTML='<span></span> <span class="ar" lang="ar"></span>';
+    b.querySelector("span").textContent=s.name;
+    b.querySelector(".ar").textContent=s.ar;
+    b.onclick=function(){
+      currentSurah=s.id;
+      Array.prototype.forEach.call(tabs.children,function(x){x.setAttribute("aria-selected","false");});
+      b.setAttribute("aria-selected","true");
+      renderSurah();
+    };
+    tabs.appendChild(b);
+  });
+  renderSurah();
+}
+function renderSurah(){
+  var surah=SURAHS.filter(function(s){return s.id===currentSurah;})[0];
+  var body=document.getElementById("surahBody");
+  body.innerHTML="";
+  var head=document.createElement("p");
+  head.className="sound-note"; head.style.marginBottom="14px";
+  head.textContent=surah.name+" — "+surah.note+". Tap a highlighted word to see its rule.";
+  body.appendChild(head);
+  surah.ayahs.forEach(function(ayah,idx){
+    var key=surah.id+"-"+idx;
+    var card=document.createElement("div");
+    card.className="card ayah"+(readAyahs[key]?" done":"");
+    var top=document.createElement("div"); top.className="ayah-top";
+    var num=document.createElement("span"); num.className="ayah-num"; num.textContent=idx+1;
+    var readBtn=document.createElement("button");
+    readBtn.type="button"; readBtn.className="read-btn";
+    readBtn.setAttribute("aria-pressed",readAyahs[key]?"true":"false");
+    readBtn.textContent=readAyahs[key]?"Read ✓ +5 XP earned":"I read it aloud (+5 XP)";
+    readBtn.onclick=function(){
+      if(readAyahs[key]) return;
+      readAyahs[key]=true;
+      awardXP(5);
+      renderSurah();
+      var allRead=surah.ayahs.every(function(_,i){return readAyahs[surah.id+"-"+i];});
+      if(allRead){
+        unlockBadge("surah");
+        voiceToast("Surah complete: <b>"+surah.name+"</b> — every ayah read aloud.");
+      }
+    };
+    top.appendChild(num); top.appendChild(readBtn);
+    card.appendChild(top);
+    var line=document.createElement("div");
+    line.className="ar ar-line"; line.setAttribute("lang","ar");
+    ayah.segs.forEach(function(s){
+      if(!s.type){ line.appendChild(document.createTextNode(s.t)); return; }
+      var w=document.createElement("button");
+      w.type="button"; w.className="hl-word hl-"+s.type;
+      w.textContent=s.t;
+      w.setAttribute("aria-label","Rule: "+s.rule);
+      w.onclick=function(){
+        document.querySelectorAll(".hl-word.selected").forEach(function(x){x.classList.remove("selected");});
+        w.classList.add("selected");
+        var ex=document.getElementById("ruleExplain");
+        ex.hidden=false;
+        ex.className="card rule-explain show";
+        ex.innerHTML='<h3><span class="t"></span><span class="ar" lang="ar"></span></h3><p></p>';
+        ex.querySelector(".t").textContent=s.rule;
+        ex.querySelector(".ar").textContent=s.t;
+        ex.querySelector("p").innerHTML=s.why;
+        ex.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"nearest"});
+      };
+      line.appendChild(w);
+    });
+    card.appendChild(line);
+    var tr=document.createElement("p"); tr.className="translit"; tr.textContent=ayah.tr;
+    var mean=document.createElement("p"); mean.className="meaning"; mean.textContent=ayah.mean;
+    card.appendChild(tr); card.appendChild(mean);
+    body.appendChild(card);
+  });
+}
+
+/* ---------- recorder self-check score ---------- */
+var selfCheckDone=false;
+function voiceRecorded(){
+  xpState.recorded=true;
+  var sc=document.getElementById("selfCheck");
+  if(sc) sc.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"nearest"});
+}
+function buildSelfCheck(){
+  var audio=document.getElementById("recAudio");
+  if(!audio||!audio.parentNode) return;
+  var box=document.createElement("div");
+  box.className="self-check"; box.id="selfCheck";
+  box.innerHTML="<h4>Score your own reading</h4>"+
+    "<p>Play your recording back, then honestly tap everything you did right. This is a self-check — a teacher’s ear is still the gold standard.</p>"+
+    '<div class="check-row" id="checkRow"></div><div class="self-score" id="selfScore"></div>';
+  audio.parentNode.appendChild(box);
+  var checks=["Ghunnah held 2 counts","Madd stretched correctly","Letters clear from their makhraj","No extra vowels added"];
+  var state={};
+  var row=box.querySelector("#checkRow");
+  checks.forEach(function(c){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=c;
+    b.setAttribute("aria-pressed","false");
+    b.onclick=function(){
+      state[c]=!state[c];
+      b.setAttribute("aria-pressed",state[c]?"true":"false");
+      var n=checks.filter(function(x){return state[x];}).length;
+      var pct=Math.round(n/checks.length*100);
+      document.getElementById("selfScore").textContent=
+        "Self-check score: "+pct+"% ("+n+" of "+checks.length+")"+
+        (pct===100?" — beautiful. Record the next combination.":pct>=50?" — close. Listen once more and fix the rest.":" — listen to the example again, then re-record.");
+      if(xpState.recorded&&n>=3){
+        unlockBadge("voice");
+        if(!selfCheckDone){ selfCheckDone=true; awardXP(20); }
+      }
+    };
+    row.appendChild(b);
+  });
+}
+
+/* ---------- upgrade init ---------- */
+function initUpgrade(){
+  buildTopicPages();
+  setupGames();
+  buildSurah();
+  buildSelfCheck();
+  setupRouter();
+  renderProgress();
+  moveLab(state.mode);
+  routeFromHash();
 }
 
 /* ============ init ============ */
@@ -2153,6 +3763,7 @@ renderLetters();
 renderZones();
 renderRoad();
 setupMotion();
+initUpgrade();
 </script>
 </body>
 </html>

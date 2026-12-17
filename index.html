@@ -1,0 +1,1654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Tajweed Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef4ef; --bg2:#e2ede4; --card:#ffffff; --card2:#f6faf6;
+    --ink:#12241d; --muted:#557065; --line:#cfded2;
+    --green:#0b5d4e; --green2:#0e7a64; --green-soft:#dff0e6;
+    --gold:#b8860b; --gold2:#c9a227; --gold-soft:#f7ecd0;
+    --red:#b3402e; --red-soft:#f9e3de;
+    --shadow:0 10px 30px rgba(11,60,48,.10);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#081310; --bg2:#0c1d17; --card:#10231c; --card2:#0d1f18;
+      --ink:#e8f2ec; --muted:#9db8ab; --line:#224034;
+      --green:#2fbf9a; --green2:#35d3ab; --green-soft:#14352a;
+      --gold:#e3c15c; --gold2:#e3c15c; --gold-soft:#332a12;
+      --red:#f08a76; --red-soft:#3a1e18;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(900px 420px at 85% -80px, var(--green-soft), transparent 60%),
+      radial-gradient(700px 380px at -10% 240px, var(--gold-soft), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .ar{font-family:"Amiri Quran","Traditional Arabic",serif; direction:rtl; unicode-bidi:isolate; line-height:1.9}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px 72px}
+  button{font:inherit;cursor:pointer;min-height:40px}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+  a{color:var(--green);text-decoration:none;font-weight:600}
+
+  /* nav */
+  nav.top{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  nav.top .inner{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  nav.top .inner::-webkit-scrollbar{display:none}
+  nav.top a{white-space:nowrap;padding:8px 13px;border-radius:999px;color:var(--muted);font-size:.92rem}
+  nav.top a:hover{background:var(--green-soft);color:var(--ink)}
+  nav.top .mark{font-weight:800;color:var(--ink);padding-left:0}
+  nav.top .mark span{color:var(--gold)}
+
+  /* hero */
+  .hero{padding:38px 0 8px;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}
+  .hero h1{font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.12;margin:0 0 12px;letter-spacing:-.01em}
+  .hero h1 em{font-style:normal;color:var(--green)}
+  .hero p.lead{font-size:1.08rem;color:var(--muted);margin:0 0 18px;max-width:34rem}
+  .hero p.lead b{color:var(--ink)}
+  .hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:700;
+  }
+  .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+  @media (prefers-color-scheme:dark){.btn.primary{color:#06231b}}
+  .btn:hover{border-color:var(--green2)}
+  .btn svg{width:18px;height:18px;flex:none}
+  .hero-demo{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+    padding:22px;text-align:center;position:relative;overflow:hidden;
+  }
+  .hero-demo::before{
+    content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+    background:
+      radial-gradient(circle at 50% -30%,var(--gold-soft),transparent 55%);
+  }
+  .hero-demo .combo{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+  .hero-demo .box{
+    background:var(--card2);border:1.5px dashed var(--green2);border-radius:16px;
+    padding:8px 20px 14px;font-size:2.5rem;min-width:110px;
+  }
+  .hero-demo .plus{font-size:1.6rem;font-weight:800;color:var(--gold)}
+  .hero-demo .verdict{position:relative;margin-top:16px}
+  .hero-demo .verdict .rule{font-size:1.25rem;font-weight:800;color:var(--green)}
+  .hero-demo .verdict p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+  .stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:.92rem}
+  .stats b{display:block;font-size:1.3rem;color:var(--ink)}
+
+  section{padding-top:44px;scroll-margin-top:64px}
+  .sec-head{margin-bottom:18px}
+  .sec-head h2{font-size:clamp(1.45rem,3vw,2rem);margin:0 0 6px}
+  .sec-head p{margin:0;color:var(--muted);max-width:44rem}
+  .sec-head .accent{color:var(--gold);font-weight:600}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+  /* lab */
+  .mode-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .mode-tabs button{
+    border:1.5px solid var(--line);background:var(--card);color:var(--muted);
+    border-radius:999px;padding:9px 16px;font-weight:700;
+  }
+  .mode-tabs button[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  @media (prefers-color-scheme:dark){.mode-tabs button[aria-selected="true"]{color:#06231b}}
+  .lab{padding:22px}
+  .lab-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:start}
+  .pick-label{font-weight:800;font-size:.95rem;margin:0 0 4px}
+  .pick-sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1.5px solid var(--line);background:var(--card2);color:var(--ink);
+    border-radius:14px;padding:8px 14px 10px;font-weight:600;text-align:center;
+  }
+  .chip .ar{font-size:1.55rem;display:block;line-height:1.5}
+  .chip small{display:block;color:var(--muted);font-weight:500;font-size:.78rem}
+  .chip[aria-pressed="true"]{border-color:var(--gold2);background:var(--gold-soft);box-shadow:inset 0 0 0 1px var(--gold2)}
+  .letter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:7px}
+  .letter-btn{
+    border:1.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:12px;
+    padding:6px 2px 8px;text-align:center;
+  }
+  .letter-btn .ar{font-size:1.5rem;display:block;line-height:1.45}
+  .letter-btn small{font-size:.66rem;color:var(--muted);display:block;line-height:1.2}
+  .letter-btn[aria-pressed="true"]{border-color:var(--gold2);background:var(--gold-soft);box-shadow:inset 0 0 0 1px var(--gold2)}
+  .plus-big{align-self:center;font-size:2rem;font-weight:800;color:var(--gold);padding-top:38px}
+  .lab-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .answer{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
+  .answer-top{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .combined{font-size:clamp(2.1rem,6vw,3.2rem);color:var(--ink)}
+  .combined .hl{color:var(--green);background:var(--green-soft);border-radius:10px;padding:0 .12em}
+  .read-guide{color:var(--muted);margin-top:2px}
+  .read-guide b{color:var(--ink);font-size:1.08rem}
+  .rule-badge{
+    background:var(--green-soft);border:1.5px solid var(--green2);border-radius:16px;
+    padding:12px 18px;text-align:center;min-width:190px;
+  }
+  .rule-badge .rname{font-size:1.35rem;font-weight:800;color:var(--green);line-height:1.25}
+  .rule-badge .rar{font-size:1.5rem}
+  .rule-badge .rcount{font-size:.85rem;color:var(--muted);font-weight:600}
+  .answer-cols{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:18px}
+  .answer h3{margin:0 0 8px;font-size:1rem}
+  .steps{margin:0;padding-left:1.25rem}
+  .steps li{margin-bottom:6px}
+  .tipbox{background:var(--gold-soft);border:1px solid var(--gold2);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .tipbox h3{color:var(--gold)}
+  .tipbox p{margin:0}
+  .mistake{background:var(--red-soft);border:1px solid var(--red);border-radius:14px;padding:14px 16px}
+  .mistake h3{color:var(--red)}
+  .mistake p{margin:0}
+  .example-line{margin-top:16px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+  .example-line .ar{font-size:1.9rem}
+  .example-line .ref{color:var(--muted);font-size:.9rem}
+  .sound-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+  .play-btn{
+    display:inline-flex;align-items:center;gap:9px;background:var(--green);color:#fff;border:none;
+    border-radius:999px;padding:12px 22px;font-weight:800;font-size:1rem;
+  }
+  @media (prefers-color-scheme:dark){.play-btn{color:#06231b}}
+  .play-btn svg{width:20px;height:20px}
+  .play-btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+  .sound-note{color:var(--muted);font-size:.85rem}
+  .voice-toast{
+    position:fixed;left:50%;transform:translateX(-50%) translateY(16px);z-index:80;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--green);color:#fff;border-radius:999px;padding:11px 20px;font-weight:700;
+    box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+    max-width:min(92vw,560px);text-align:center;
+  }
+  @media (prefers-color-scheme:dark){.voice-toast{color:#06231b}}
+  .voice-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .voice-toast .ar{font-size:1.25rem;line-height:1.3}
+  .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+  .seg button{border:none;background:var(--card);color:var(--muted);padding:8px 16px;font-weight:700}
+  .seg button[aria-pressed="true"]{background:var(--green-soft);color:var(--ink)}
+
+  /* recorder + counts */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .tool{padding:22px}
+  .tool h3{margin:0 0 6px;font-size:1.15rem}
+  .tool p{color:var(--muted);margin:0 0 14px}
+  .rec-dot{width:12px;height:12px;border-radius:50%;background:var(--red);display:inline-block}
+  .rec-dot.live{animation:pulse 1s infinite}
+  @keyframes pulse{50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){.rec-dot.live{animation:none} html{scroll-behavior:auto}}
+  .count-dots{display:flex;gap:10px;margin:16px 0}
+  .count-dots span{
+    width:44px;height:44px;border-radius:50%;border:2px solid var(--line);
+    display:grid;place-items:center;font-weight:800;color:var(--muted);background:var(--card2);
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .count-dots span.on{background:var(--green);border-color:var(--green);color:#fff}
+  @media (prefers-color-scheme:dark){.count-dots span.on{color:#06231b}}
+  audio{width:100%;margin-top:12px}
+
+  /* quiz */
+  .quiz{padding:22px}
+  .quiz-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+  .score-pill{background:var(--green-soft);border:1px solid var(--green2);color:var(--ink);border-radius:999px;padding:7px 16px;font-weight:800}
+  .progress{height:10px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:12px 0 20px}
+  .progress i{display:block;height:100%;background:var(--green2);width:0;transition:width .3s}
+  .quiz-q{text-align:center;padding:8px 0 4px}
+  .quiz-q .ar{font-size:clamp(2.2rem,7vw,3.4rem)}
+  .quiz-q p{color:var(--muted);margin:6px 0 0}
+  .quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+  .quiz-opts button{
+    border:1.5px solid var(--line);background:var(--card2);color:var(--ink);
+    border-radius:14px;padding:16px;font-weight:700;font-size:1.02rem;text-align:left;
+  }
+  .quiz-opts button.correct{border-color:var(--green2);background:var(--green-soft)}
+  .quiz-opts button.wrong{border-color:var(--red);background:var(--red-soft)}
+  .quiz-opts button:disabled{opacity:.85;cursor:default}
+  .quiz-feedback{margin-top:16px;border-radius:14px;padding:16px 18px;display:none}
+  .quiz-feedback.show{display:block}
+  .quiz-feedback.good{background:var(--green-soft);border:1px solid var(--green2)}
+  .quiz-feedback.bad{background:var(--red-soft);border:1px solid var(--red)}
+  .quiz-feedback p{margin:4px 0 0}
+
+  /* library */
+  .search-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .search-box{flex:1;min-width:220px;position:relative}
+  .search-box input{
+    width:100%;padding:13px 16px 13px 44px;border-radius:999px;border:1.5px solid var(--line);
+    background:var(--card);color:var(--ink);font:inherit;
+  }
+  .search-box svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--muted)}
+  .filter-chips{display:flex;gap:8px;flex-wrap:wrap}
+  .filter-chips button{border:1.5px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:8px 15px;font-weight:700}
+  .filter-chips button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  @media (prefers-color-scheme:dark){.filter-chips button[aria-pressed="true"]{color:#06231b}}
+  .rule-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .rule-card{padding:20px;display:flex;flex-direction:column;gap:8px}
+  .rule-card .cat{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+  .rule-card h3{margin:0;font-size:1.18rem}
+  .rule-card h3 .ar{font-size:1.35rem;color:var(--green);margin-left:6px}
+  .rule-card .letters{font-size:1.7rem;color:var(--green);letter-spacing:.08em}
+  .rule-card p{margin:0;color:var(--muted)}
+  .rule-card p b{color:var(--ink)}
+  .rule-card .plain-line{color:var(--ink);font-weight:600}
+  .rule-card .ex{margin-top:auto;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .rule-card .ex .ar{font-size:1.65rem}
+  .icon-btn{
+    border:1.5px solid var(--line);background:var(--card);color:var(--green);
+    width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;
+  }
+  .icon-btn svg{width:19px;height:19px}
+  .empty{padding:36px;text-align:center;color:var(--muted)}
+
+  /* letters + makharij */
+  .letters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:9px}
+  .letters-grid button{
+    border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 2px 10px;
+  }
+  .letters-grid button .ar{font-size:1.9rem;display:block;line-height:1.5}
+  .letters-grid button small{color:var(--muted);font-size:.72rem;font-weight:600}
+  .letters-grid button[aria-pressed="true"]{border-color:var(--gold2);background:var(--gold-soft)}
+  .letter-detail{margin-top:16px;padding:22px;display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+  .letter-detail .big{font-size:4.6rem;color:var(--green);line-height:1.4;min-width:110px;text-align:center}
+  .letter-detail h3{margin:0 0 4px;font-size:1.3rem}
+  .letter-detail p{margin:0 0 8px;color:var(--muted);max-width:36rem}
+  .tags{display:flex;gap:7px;flex-wrap:wrap}
+  .tag{background:var(--green-soft);border:1px solid var(--green2);border-radius:999px;padding:4px 12px;font-size:.83rem;font-weight:700}
+  .tag.gold{background:var(--gold-soft);border-color:var(--gold2)}
+  .zone-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .zone{padding:18px;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--radius);width:100%}
+  .zone[aria-pressed="true"]{border-color:var(--gold2);background:var(--gold-soft)}
+  .zone h3{margin:0 0 2px;font-size:1.05rem}
+  .zone .ar{font-size:1.3rem;color:var(--green)}
+  .zone p{margin:6px 0 0;color:var(--muted);font-size:.92rem}
+  .zone .pts{font-weight:800;color:var(--gold)}
+  .zone-detail{margin-top:16px;padding:22px}
+  .zone-detail h3{margin:0 0 8px}
+  .zone-detail ul{margin:0;padding-left:1.2rem;color:var(--muted)}
+  .zone-detail li{margin-bottom:5px}
+  .zone-detail li b{color:var(--ink)}
+  .zone-detail .ar{font-size:1.4rem;color:var(--green)}
+
+  /* roadmap */
+  .road{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .road .step{padding:20px;position:relative}
+  .road .num{
+    width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;
+    display:grid;place-items:center;font-weight:800;margin-bottom:12px;
+  }
+  @media (prefers-color-scheme:dark){.road .num{color:#06231b}}
+  .road h3{margin:0 0 6px}
+  .road p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+  .road button{border:none;background:none;color:var(--green);font-weight:800;padding:6px 0}
+
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:.92rem}
+  footer .ar{font-size:1.5rem;color:var(--green)}
+
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;padding-top:26px}
+    .lab-grid{grid-template-columns:1fr}
+    .plus-big{padding:0;text-align:center}
+    .answer-cols,.duo{grid-template-columns:1fr}
+    .quiz-opts{grid-template-columns:1fr}
+    .lab,.quiz,.tool{padding:18px}
+    .rule-grid{grid-template-columns:1fr}
+    nav.top .inner{padding:7px 12px;gap:2px}
+    nav.top a{padding:6px 8px;font-size:.84rem}
+    section{scroll-margin-top:104px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="inner">
+    <a class="mark" href="#top">Tajweed<span>.</span></a>
+    <a href="#lab">Practice Lab</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#rules">All Rules</a>
+    <a href="#letters">Letters</a>
+    <a href="#makharij">Makharij</a>
+    <a href="#roadmap">Learning Path</a>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+
+  <header class="hero">
+    <div>
+      <h1>What happens when <em>this letter</em> comes next?</h1>
+      <p class="lead">Pick a word in the first box, pick the next letter in the second — and instantly see what happens. <b>The rule, how to pronounce it, and the sound — all in one place.</b></p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#lab">Start practicing</a>
+        <a class="btn" href="#quiz">Take the quiz</a>
+      </div>
+      <div class="stats">
+        <div><b>6</b>practice labs</div>
+        <div><b>28</b>letters to explore</div>
+        <div><b>17</b>makharij points</div>
+        <div><b>25+</b>rules explained</div>
+      </div>
+    </div>
+    <div class="hero-demo" aria-label="Example: noon sakinah followed by ba gives iqlab">
+      <div class="combo">
+        <div class="box ar" lang="ar">مِنْ</div>
+        <div class="plus">+</div>
+        <div class="box ar" lang="ar">بَعْدِ</div>
+      </div>
+      <div class="verdict">
+        <div class="rule">Iqlab <span class="ar" lang="ar">إِقْلَاب</span></div>
+        <p>Noon turns into a hidden Meem with ghunnah: “mim-ba‘di”</p>
+        <button class="play-btn" id="heroPlay" type="button" style="margin-top:14px;white-space:nowrap;font-size:.95rem">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Hear it with tajweed
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRACTICE LAB -->
+  <section id="lab">
+    <div class="sec-head">
+      <h2>Practice Lab</h2>
+      <p>Choose a rule family, build a combination, and read the answer. <span class="accent">Build any combination yourself — the answer appears instantly.</span></p>
+    </div>
+
+    <div class="mode-tabs" role="tablist" aria-label="Rule family" id="modeTabs"></div>
+
+    <div class="card lab">
+      <div class="lab-grid">
+        <div>
+          <p class="pick-label" id="leftLabel">Box 1</p>
+          <p class="pick-sub" id="leftSub"></p>
+          <div class="chip-row" id="leftOptions"></div>
+        </div>
+        <div class="plus-big" aria-hidden="true">+</div>
+        <div>
+          <p class="pick-label" id="rightLabel">Box 2</p>
+          <p class="pick-sub" id="rightSub"></p>
+          <div id="rightOptions"></div>
+        </div>
+      </div>
+
+      <div class="lab-actions">
+        <button class="btn" id="randomBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
+          Surprise me — random combination
+        </button>
+        <button class="btn" id="todayBtn" type="button">Today’s 5 practice combos</button>
+      </div>
+      <div id="todayList" class="chip-row" style="margin-top:12px"></div>
+
+      <div class="answer" aria-live="polite">
+        <div class="answer-top">
+          <div>
+            <div class="combined ar" lang="ar" id="combinedAr"></div>
+            <div class="read-guide">Read it like: <b id="readGuide"></b></div>
+          </div>
+          <div class="rule-badge">
+            <div class="rname" id="ruleName"></div>
+            <div class="rar ar" lang="ar" id="ruleAr"></div>
+            <div class="rcount" id="ruleCount"></div>
+          </div>
+        </div>
+
+        <div class="answer-cols">
+          <div>
+            <h3>How to pronounce it</h3>
+            <ol class="steps" id="howSteps"></ol>
+          </div>
+          <div>
+            <div class="tipbox"><h3>Mouth tip</h3><p id="mouthTip"></p></div>
+            <div class="mistake"><h3>Common mistake</h3><p id="mistake"></p></div>
+          </div>
+        </div>
+
+        <div class="example-line">
+          <div>
+            <div class="ar" lang="ar" id="exampleAr"></div>
+            <div class="ref" id="exampleRef"></div>
+          </div>
+          <button class="icon-btn" id="examplePlay" type="button" aria-label="Listen to the Quranic example">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+        </div>
+
+        <div class="sound-row">
+          <button class="play-btn" id="playBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            Listen
+          </button>
+          <button class="play-btn ghost" id="repeatBtn" type="button">Repeat ×3</button>
+          <span class="seg" role="group" aria-label="Playback speed">
+            <button type="button" id="speedSlow" aria-pressed="true">Slow</button>
+            <button type="button" id="speedNormal" aria-pressed="false">Normal</button>
+          </span>
+          <span class="sound-note" id="soundNote">Recorded Arabic voice with tajweed — it works on every phone, with no Arabic voice needed on your device.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="duo" style="margin-top:18px">
+      <div class="card tool">
+        <h3>Record &amp; compare</h3>
+        <p>Listen first, then record yourself reading the same combination and play it back. <b>Compare your voice with the recorded example.</b> Nothing is uploaded or saved.</p>
+        <div class="sound-row" style="margin-top:0">
+          <button class="btn primary" id="recBtn" type="button"><span class="rec-dot" id="recDot"></span> <span id="recLabel">Start recording</span></button>
+          <span class="sound-note" id="recStatus"></span>
+        </div>
+        <audio id="recAudio" controls hidden></audio>
+      </div>
+      <div class="card tool">
+        <h3>Ghunnah &amp; Madd count trainer</h3>
+        <p>One count = one harakah (the time of one short vowel). Ghunnah is 2 counts; Madd goes 2, 4, 5 or 6. Tap a number and hold your sound with the beats.</p>
+        <div class="chip-row" id="countBtns"></div>
+        <div class="count-dots" id="countDots" aria-hidden="true"></div>
+        <button class="btn primary" id="countPlay" type="button">Play the beats</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <div class="sec-head">
+      <h2>Quiz — guess the rule</h2>
+      <p>Ten random combinations from Noon Sakinah, Meem Sakinah and Laam. <span class="accent">Think first, then check the answer.</span></p>
+    </div>
+    <div class="card quiz">
+      <div class="quiz-top">
+        <strong id="quizProgressLabel">Question 1 of 10</strong>
+        <span class="score-pill" id="quizScore">Score 0 · Streak 0</span>
+      </div>
+      <div class="progress"><i id="quizBar"></i></div>
+      <div class="quiz-q">
+        <div class="ar" lang="ar" id="quizAr"></div>
+        <p id="quizPrompt"></p>
+        <button class="btn" id="quizListen" type="button" style="margin-top:10px">Listen to it first</button>
+      </div>
+      <div class="quiz-opts" id="quizOpts"></div>
+      <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+      <div class="sound-row">
+        <button class="btn primary" id="quizNext" type="button" hidden>Next question</button>
+        <button class="btn" id="quizRestart" type="button">Restart quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES LIBRARY -->
+  <section id="rules">
+    <div class="sec-head">
+      <h2>The complete rules library</h2>
+      <p>The complete science of tajweed in one place — search any rule, letter or example. Following the Hafs ‘an ‘Asim reading, the most widely recited.</p>
+    </div>
+    <div class="search-row">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="ruleSearch" type="search" placeholder="Search: iqlab, madd, qalqalah, noon, stop…" aria-label="Search rules">
+      </div>
+    </div>
+    <div class="filter-chips" id="ruleFilters" style="margin-bottom:16px"></div>
+    <div class="rule-grid" id="ruleGrid"></div>
+    <div class="card empty" id="ruleEmpty" hidden>No rule matches that search yet. Try “noon”, “madd” or “waqf”.</div>
+  </section>
+
+  <!-- LETTERS -->
+  <section id="letters">
+    <div class="sec-head">
+      <h2>Letter explorer</h2>
+      <p>Tap any letter to see where it comes from (makhraj), whether it is heavy or light, and which rules it belongs to.</p>
+    </div>
+    <div class="letters-grid" id="lettersGrid"></div>
+    <div class="card letter-detail" id="letterDetail"></div>
+  </section>
+
+  <!-- MAKHARIJ -->
+  <section id="makharij">
+    <div class="sec-head">
+      <h2>Makharij — where every sound is born</h2>
+      <p>17 articulation points in 5 areas. <span class="accent">Learn where every letter comes from, and half of tajweed is already yours.</span></p>
+    </div>
+    <div class="zone-grid" id="zoneGrid"></div>
+    <div class="card zone-detail" id="zoneDetail"></div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap">
+    <div class="sec-head">
+      <h2>Learning path</h2>
+      <p>Learn in this order — each level is the foundation for the next. Jump straight into the matching practice.</p>
+    </div>
+    <div class="road" id="roadGrid"></div>
+  </section>
+
+  <footer>
+    <div class="ar" lang="ar">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div>
+    <p>“…and recite the Qur’an with measured recitation.” (73:4) — Practice a few combinations every day; tajweed is built by the tongue, not only by reading rules. For perfection, also recite to a qualified teacher who can hear and correct you.</p>
+  </footer>
+</div>
+<div class="voice-toast" id="voiceToast" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ============ data ============ */
+var LETTERS = [
+  {ar:"ء",name:"Hamzah",sound:"’",word:"آمَنَ",wordT:"āmana",makhraj:"Deepest part of the throat (aqsal halq)",zone:"Throat"},
+  {ar:"ا",name:"Alif",sound:"ā",word:"آمَنَ",wordT:"āmana",makhraj:"Empty space of the mouth (jawf) when it is a madd letter",zone:"Jawf"},
+  {ar:"ب",name:"Ba",sound:"b",word:"بَعْدِ",wordT:"ba‘di",makhraj:"Both lips pressed together",zone:"Lips"},
+  {ar:"ت",name:"Ta",sound:"t",word:"تَحْتِهَا",wordT:"taḥtihā",makhraj:"Tip of tongue against the roots of the upper front teeth",zone:"Tongue"},
+  {ar:"ث",name:"Tha",sound:"th",word:"ثَمَرَةٍ",wordT:"thamarah",makhraj:"Tip of tongue against the edges of the upper front teeth",zone:"Tongue"},
+  {ar:"ج",name:"Jeem",sound:"j",word:"جَنَّاتٍ",wordT:"jannāt",makhraj:"Middle of the tongue against the roof of the mouth",zone:"Tongue"},
+  {ar:"ح",name:"Ḥa (throat)",sound:"ḥ",word:"حَكِيمٍ",wordT:"ḥakīm",makhraj:"Middle of the throat",zone:"Throat"},
+  {ar:"خ",name:"Kha",sound:"kh",word:"خَوْفٍ",wordT:"khawf",makhraj:"Nearest part of the throat (closest to the mouth)",zone:"Throat"},
+  {ar:"د",name:"Dal",sound:"d",word:"دُونِ",wordT:"dūn",makhraj:"Tip of tongue against the roots of the upper front teeth",zone:"Tongue"},
+  {ar:"ذ",name:"Dhal",sound:"dh",word:"ذِكْرٍ",wordT:"dhikr",makhraj:"Tip of tongue against the edges of the upper front teeth",zone:"Tongue"},
+  {ar:"ر",name:"Ra",sound:"r",word:"رَبِّهِمْ",wordT:"rabbihim",makhraj:"Tip of tongue near the gum ridge, slightly curled back",zone:"Tongue"},
+  {ar:"ز",name:"Zay",sound:"z",word:"زَيْتُونٍ",wordT:"zaytūn",makhraj:"Tip of tongue near the lower front teeth (whistling sound)",zone:"Tongue"},
+  {ar:"س",name:"Seen",sound:"s",word:"سَلَامٌ",wordT:"salām",makhraj:"Tip of tongue near the lower front teeth (whistling sound)",zone:"Tongue"},
+  {ar:"ش",name:"Sheen",sound:"sh",word:"شَيْءٍ",wordT:"shay’",makhraj:"Middle of the tongue, air spreads in the mouth",zone:"Tongue"},
+  {ar:"ص",name:"Sad",sound:"ṣ",word:"صِرَاطٍ",wordT:"ṣirāṭ",makhraj:"Tip of tongue near the lower front teeth — heavy whistling sound",zone:"Tongue"},
+  {ar:"ض",name:"Dad",sound:"ḍ",word:"ضَلَالٍ",wordT:"ḍalāl",makhraj:"Side edge of the tongue against the upper molars",zone:"Tongue"},
+  {ar:"ط",name:"Ta (heavy)",sound:"ṭ",word:"طَيِّبَةٍ",wordT:"ṭayyibah",makhraj:"Tip of tongue against the roots of the upper front teeth — heavy",zone:"Tongue"},
+  {ar:"ظ",name:"Dha (heavy)",sound:"ẓ",word:"ظُلُمَاتٍ",wordT:"ẓulumāt",makhraj:"Tip of tongue against the edges of the upper front teeth — heavy",zone:"Tongue"},
+  {ar:"ع",name:"‘Ayn",sound:"‘",word:"عِلْمٍ",wordT:"‘ilm",makhraj:"Middle of the throat, squeezed",zone:"Throat"},
+  {ar:"غ",name:"Ghayn",sound:"gh",word:"غَفُورٍ",wordT:"ghafūr",makhraj:"Nearest part of the throat (closest to the mouth)",zone:"Throat"},
+  {ar:"ف",name:"Fa",sound:"f",word:"فَضْلٍ",wordT:"faḍl",makhraj:"Inner lower lip against the edges of the upper front teeth",zone:"Lips"},
+  {ar:"ق",name:"Qaf",sound:"q",word:"قَبْلِ",wordT:"qabli",makhraj:"Deepest back of the tongue against the soft palate",zone:"Tongue"},
+  {ar:"ك",name:"Kaf",sound:"k",word:"كِتَابٍ",wordT:"kitāb",makhraj:"Back of the tongue, slightly forward from Qaf",zone:"Tongue"},
+  {ar:"ل",name:"Lam",sound:"l",word:"لَدُنْهُ",wordT:"ladunhu",makhraj:"Front edge of the tongue against the gum ridge",zone:"Tongue"},
+  {ar:"م",name:"Meem",sound:"m",word:"مَاءٍ",wordT:"mā’",makhraj:"Both lips, with ghunnah from the nose",zone:"Lips"},
+  {ar:"ن",name:"Noon",sound:"n",word:"نُورٍ",wordT:"nūr",makhraj:"Tip of tongue against the gum ridge, with ghunnah from the nose",zone:"Tongue"},
+  {ar:"ه",name:"Ha",sound:"h",word:"هَادٍ",wordT:"hād",makhraj:"Deepest part of the throat",zone:"Throat"},
+  {ar:"و",name:"Waw",sound:"w",word:"وَالٍ",wordT:"wāl",makhraj:"Both lips rounded (jawf when it is a madd letter)",zone:"Lips"},
+  {ar:"ي",name:"Ya",sound:"y",word:"يَقُولُ",wordT:"yaqūl",makhraj:"Middle of the tongue (jawf when it is a madd letter)",zone:"Tongue"}
+];
+var L = {};
+LETTERS.forEach(function(x){ L[x.ar]=x; });
+
+var THROAT = ["ء","ه","ع","ح","غ","خ"];
+var IDGHAM_GHUNNAH = ["ي","ن","م","و"];
+var IDGHAM_PLAIN = ["ل","ر"];
+var SHAMSI = ["ت","ث","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ل","ن"];
+var QALQALAH = ["ق","ط","ب","ج","د"];
+var ISTILA = ["خ","ص","ض","غ","ط","ق","ظ"];
+
+function has(arr,v){ return arr.indexOf(v)>-1; }
+
+/* ============ speech ============ */
+/* Recorded Arabic clips ship with the page, so the voice works on every
+   phone — no device Arabic voice needed. The 512 clips are packed
+   byte-for-byte (no re-encoding, same voice and tajweed) into 16 bundle
+   files under assets/audio/ so the page stays well under the publishable
+   file limit. AUDIO_INDEX maps each clip's text hash to
+   [bundle number, byte offset, byte length]; the exact original MP3
+   bytes are sliced out of the bundle and played. The spoken form already
+   carries the tajweed (merged/hidden letters are written as they sound). */
+var speed = 0.78; /* playback rate for the recorded clips */
+function audioKey(text){
+  var h = 0x811c9dc5;
+  for(var i=0;i<text.length;i++){ h ^= text.charCodeAt(i); h = Math.imul(h,0x01000193) >>> 0; }
+  return ("0000000"+h.toString(16)).slice(-8);
+}
+var AUDIO_INDEX = {
+"0118a068":[0,0,11347],"012885ec":[0,11347,10267],"01bf3035":[0,21614,9187],"02706e9a":[0,30801,12547],
+"02990b3d":[0,43348,7387],"02d935b7":[0,50735,5227],"035b8ea8":[0,55962,9787],"039ff1ca":[0,65749,8227],
+"03a8dddd":[0,73976,10747],"04516d14":[0,84723,8467],"0454c9ac":[0,93190,10027],"04674626":[0,103217,6907],
+"049ab259":[0,110124,10267],"04bc7689":[0,120391,9427],"04c6a2ce":[0,129818,6307],"05020387":[0,136125,8467],
+"053c8fd4":[0,144592,10267],"06920492":[0,154859,7387],"07694376":[0,162246,7147],"08e9e38a":[0,169393,9667],
+"08f859de":[0,179060,6667],"09312b71":[0,185727,5587],"0947fc5a":[0,191314,8227],"095e30e4":[0,199541,9667],
+"09ffd9a1":[0,209208,8467],"0b7898dd":[0,217675,12307],"0b8c0261":[0,229982,12907],"0b8e5177":[0,242889,11827],
+"0bf12fcb":[0,254716,10267],"0c28b5ab":[0,264983,12067],"0c5cb3cc":[0,277050,10027],"0cd48825":[0,287077,11827],
+"0d4cc4fe":[0,298904,5347],"0db2e86f":[0,304251,8227],"0e195d56":[0,312478,9787],"0e2e24a2":[1,0,5587],
+"0f6a81f2":[1,5587,8467],"0fff0bdc":[1,14054,8107],"10ab7c49":[1,22161,11587],"113e406e":[1,33748,11227],
+"117332bb":[1,44975,5827],"1332d4e3":[1,50802,9187],"1408ca5a":[1,59989,7147],"140f8a59":[1,67136,6907],
+"143420e9":[1,74043,10987],"1471dd31":[1,85030,11587],"14d38702":[1,96617,7867],"14e430e5":[1,104484,10747],
+"14f98164":[1,115231,11827],"16470243":[1,127058,11347],"1715667f":[1,138405,8707],"177250d4":[1,147112,10267],
+"17ee59a3":[1,157379,8107],"18ae3c6e":[1,165486,6667],"18e6f556":[1,172153,9787],"198c5d5d":[1,181940,10987],
+"19d658ad":[1,192927,6547],"1a77a662":[1,199474,9667],"1abc5a31":[1,209141,9187],"1ae88e1b":[1,218328,7627],
+"1aee4d43":[1,225955,10987],"1bb940ca":[1,236942,8227],"1bd0ee07":[1,245169,10747],"1bf6d221":[1,255916,8467],
+"1bfe547e":[1,264383,9427],"1c65c6f0":[1,273810,9187],"1c80858e":[1,282997,10267],"1d3611bd":[1,293264,9787],
+"1d9aee5b":[1,303051,9787],"1dcf8d85":[1,312838,7147],"1e4d67b1":[2,0,9787],"1f64afcf":[2,9787,11347],
+"200dfa52":[2,21134,8107],"20328e78":[2,29241,9427],"20ca5eaf":[2,38668,11227],"214fa455":[2,49895,11227],
+"217e961d":[2,61122,12907],"22e769b9":[2,74029,10507],"23363e56":[2,84536,5347],"233e9b75":[2,89883,9787],
+"234f88ee":[2,99670,12067],"24059fbf":[2,111737,9787],"247fb642":[2,121524,10027],"250e8bea":[2,131551,8707],
+"261cc9a2":[2,140258,7867],"2666221f":[2,148125,9427],"267a1ca0":[2,157552,10747],"26d56d6d":[2,168299,10747],
+"2811d961":[2,179046,11587],"2984e1bc":[2,190633,10027],"2a92ed43":[2,200660,9427],"2aac4b3d":[2,210087,9787],
+"2aeceb46":[2,219874,7627],"2af2730b":[2,227501,6667],"2b4b6b6e":[2,234168,10027],"2c205a81":[2,244195,8707],
+"2ccbac4b":[2,252902,9187],"2d7fb25e":[2,262089,10747],"2dd2a6ea":[2,272836,10747],"2e2c32d5":[2,283583,7867],
+"2e4812c3":[2,291450,9787],"2edb461b":[2,301237,6547],"2f2c4ecb":[2,307784,8107],"3049490a":[2,315891,7867],
+"3120c0e4":[3,0,5827],"31409678":[3,5827,11227],"3161673a":[3,17054,10027],"31b62dd0":[3,27081,8707],
+"3287612d":[3,35788,9427],"32cf8d98":[3,45215,8107],"332b2055":[3,53322,11227],"33364915":[3,64549,8467],
+"334729ae":[3,73016,9427],"337711b2":[3,82443,9667],"34ba4cf9":[3,92110,10507],"34c5946f":[3,102617,10987],
+"35f8cabe":[3,113604,11587],"36640238":[3,125191,6547],"37442370":[3,131738,5827],"3755017c":[3,137565,8467],
+"38534205":[3,146032,6907],"388d4026":[3,152939,10747],"3945ac3f":[3,163686,5827],"39699e45":[3,169513,8707],
+"3982b85d":[3,178220,9187],"39e55b2e":[3,187407,10027],"3b5a2803":[3,197434,9667],"3beb2b54":[3,207101,12667],
+"3becca51":[3,219768,9187],"3c655ec5":[3,228955,6307],"3c85bc83":[3,235262,10747],"3d1b6f5c":[3,246009,7387],
+"3d4e1f95":[3,253396,10027],"3d6a58a7":[3,263423,10507],"3d8a9797":[3,273930,11347],"3e17b3bf":[3,285277,12907],
+"3eab9410":[3,298184,10267],"3f148176":[3,308451,6667],"3f4dc2a1":[3,315118,11587],"3fd3d6c5":[4,0,8467],
+"3fdebac2":[4,8467,5827],"406c6d1d":[4,14294,9787],"408b63a6":[4,24081,12907],"40b429a8":[4,36988,11587],
+"41856d90":[4,48575,10987],"41b8ea0f":[4,59562,10747],"41bc9698":[4,70309,9187],"41dc4215":[4,79496,7387],
+"41ed1483":[4,86883,10267],"4238026a":[4,97150,10507],"42397921":[4,107657,7147],"433fcae1":[4,114804,9427],
+"43dc6189":[4,124231,7627],"44e5c272":[4,131858,7627],"44ee636f":[4,139485,10267],"45062e7e":[4,149752,10027],
+"45448d8e":[4,159779,7627],"46944378":[4,167406,7147],"469cdf5f":[4,174553,10507],"47c6899d":[4,185060,8467],
+"481323d9":[4,193527,9427],"48880bda":[4,202954,11827],"488ae05c":[4,214781,7627],"48b71454":[4,222408,10027],
+"4939770f":[4,232435,7627],"49a1687f":[4,240062,5227],"4a37dd71":[4,245289,10027],"4a65e148":[4,255316,6907],
+"4ad40284":[4,262223,11347],"4ce7e808":[4,273570,10027],"4d5bff62":[4,283597,9667],"4dc38701":[4,293264,9787],
+"4e14f953":[4,303051,6907],"4e7d91e6":[4,309958,10027],"4ffc740f":[5,0,9427],"51cf0327":[5,9427,7627],
+"521fb1f4":[5,17054,9667],"5351cb96":[5,26721,11227],"537b1fb7":[5,37948,11347],"539df80e":[5,49295,15787],
+"53a8476d":[5,65082,11587],"5436b671":[5,76669,10747],"54d77392":[5,87416,7387],"54e8b3c6":[5,94803,6907],
+"55788af1":[5,101710,10027],"55cdb96b":[5,111737,10507],"56c9bebc":[5,122244,10267],"56fadffe":[5,132511,12547],
+"585f8dd9":[5,145058,10267],"5868c606":[5,155325,11347],"5894b2d6":[5,166672,7147],"5a1ddfe5":[5,173819,6907],
+"5a7c4dd0":[5,180726,10027],"5afa2206":[5,190753,11587],"5bf8c565":[5,202340,10747],"5c32d0e9":[5,213087,9187],
+"5c45eefd":[5,222274,9187],"5ce9c7bb":[5,231461,6667],"5d10b314":[5,238128,7387],"5d3ab6a3":[5,245515,9787],
+"5e01dc2d":[5,255302,14707],"5f56ef5c":[5,270009,16507],"5f70db93":[5,286516,7867],"604d3f35":[5,294383,9667],
+"60522ce0":[5,304050,8227],"622ab2d7":[5,312277,11227],"627198dd":[6,0,6067],"639b5750":[6,6067,10267],
+"63f97923":[6,16334,7627],"6415da55":[6,23961,7867],"643e2e49":[6,31828,8227],"64bd6af2":[6,40055,9427],
+"654ac64d":[6,49482,10027],"65889023":[6,59509,8707],"65915de9":[6,68216,9187],"65a2f6ae":[6,77403,20227],
+"67987fd9":[6,97630,7387],"67b126f9":[6,105017,9187],"67eb48b1":[6,114204,10507],"6875cdbe":[6,124711,8467],
+"69196417":[6,133178,9187],"6992eec6":[6,142365,8467],"69b95210":[6,150832,9667],"6a96987c":[6,160499,6907],
+"6adad1d9":[6,167406,10987],"6b549fae":[6,178393,6667],"6b9cdf98":[6,185060,8707],"6bc80d9e":[6,193767,8227],
+"6c6faf09":[6,201994,5827],"6cd40df9":[6,207821,8467],"6d658a7c":[6,216288,7627],"6e357ee2":[6,223915,10987],
+"6e4bf754":[6,234902,14107],"6ebf814d":[6,249009,12067],"6f20dec0":[6,261076,9667],"702f2f90":[6,270743,10507],
+"710ffe80":[6,281250,6907],"716f2a70":[6,288157,8707],"71ea6e82":[6,296864,12667],"736568aa":[6,309531,13147],
+"73822e03":[7,0,8467],"73c3040b":[7,8467,10747],"73e5fc07":[7,19214,6067],"74173f91":[7,25281,10747],
+"7472af7a":[7,36028,10507],"76fa7854":[7,46535,8107],"7aa55483":[7,54642,10507],"7ae8fbd0":[7,65149,10507],
+"7c48d03b":[7,75656,9187],"7c6d719c":[7,84843,10267],"7c84e3a4":[7,95110,10747],"7cfdfd3d":[7,105857,7867],
+"7d6cd5ce":[7,113724,10267],"7e41a5fb":[7,123991,11227],"7eda0ded":[7,135218,7627],"7f372824":[7,142845,9787],
+"7f8b1f77":[7,152632,9667],"7ff997fb":[7,162299,10747],"805f66be":[7,173046,10747],"81eead32":[7,183793,10267],
+"81f6447b":[7,194060,9427],"822a76f9":[7,203487,9427],"8233f480":[7,212914,9667],"827de51b":[7,222581,10027],
+"829410d7":[7,232608,10267],"8355710f":[7,242875,6667],"8355c73b":[7,249542,7627],"83799680":[7,257169,6067],
+"839c56d4":[7,263236,8467],"851e58fd":[7,271703,10507],"872fcaea":[7,282210,10987],"87a53cf1":[7,293197,6067],
+"884ecef0":[7,299264,7387],"8868989f":[7,306651,10027],"88a623bb":[7,316678,10267],"8a2537bd":[8,0,12067],
+"8a3b8bba":[8,12067,15667],"8b547db1":[8,27734,8227],"8c0248b2":[8,35961,11347],"8cddc487":[8,47308,9187],
+"8d6ca1ca":[8,56495,12907],"8dfd2bda":[8,69402,7627],"8e292227":[8,77029,7627],"8e330451":[8,84656,8467],
+"8e600899":[8,93123,9427],"8ed29072":[8,102550,9667],"8f168c98":[8,112217,10507],"8f60fe9e":[8,122724,7627],
+"8ff8dea6":[8,130351,12907],"90af9165":[8,143258,11827],"9123ce39":[8,155085,10507],"913b4805":[8,165592,12907],
+"91b4ac7c":[8,178499,8107],"91d2e8f9":[8,186606,7387],"91facc7c":[8,193993,11347],"9344c8d4":[8,205340,7627],
+"93c93535":[8,212967,11827],"94b69b3b":[8,224794,7627],"951d610e":[8,232421,8107],"9586eb0b":[8,240528,18547],
+"95e55fc1":[8,259075,10027],"960b3986":[8,269102,11587],"96e74c6b":[8,280689,8227],"972ce0a7":[8,288916,11227],
+"9764b0ec":[8,300143,12907],"97a435ae":[8,313050,11587],"981ab7f5":[9,0,9787],"98a965ce":[9,9787,9187],
+"98e34356":[9,18974,9187],"99c39b77":[9,28161,11827],"99d19d82":[9,39988,10747],"9a206ba5":[9,50735,11587],
+"9ad6bf0c":[9,62322,10987],"9b718ad5":[9,73309,12307],"9c5425ae":[9,85616,7387],"9cb9d9d7":[9,93003,9667],
+"9d6dd19c":[9,102670,9187],"9dc3b71a":[9,111857,10267],"9ebf52c6":[9,122124,10267],"9ff24e18":[9,132391,8227],
+"a04afae5":[9,140618,17347],"a1a0f2f3":[9,157965,8467],"a257de2f":[9,166432,6907],"a2aa64de":[9,173339,13147],
+"a30bf748":[9,186486,8227],"a3a6f30e":[9,194713,12547],"a458f719":[9,207260,11587],"a47bfb7b":[9,218847,13867],
+"a5fea780":[9,232714,9187],"a6ee0526":[9,241901,11827],"a79b8891":[9,253728,10027],"a7aa161b":[9,263755,10747],
+"a8e2f40a":[9,274502,11587],"a90eebbb":[9,286089,7627],"a933b8e8":[9,293716,7387],"a9e12a73":[9,301103,10747],
+"aa16b8c0":[9,311850,7627],"ab4ee760":[9,319477,6307],"ab54571d":[10,0,11587],"ab74f8aa":[10,11587,10747],
+"ac015be6":[10,22334,13387],"ad517b5a":[10,35721,9667],"adb68fdc":[10,45388,6547],"ade47773":[10,51935,7627],
+"ae3c7fb6":[10,59562,11347],"ae4ffb72":[10,70909,10507],"aedd6ef3":[10,81416,11347],"af09308b":[10,92763,11347],
+"afee90d7":[10,104110,8467],"b034e8bd":[10,112577,6547],"b127b118":[10,119124,11347],"b134ea50":[10,130471,6067],
+"b27d0b68":[10,136538,9787],"b2b39c30":[10,146325,12067],"b430f8b7":[10,158392,10747],"b4b8f3e4":[10,169139,10747],
+"b532893d":[10,179886,7627],"b5a614d1":[10,187513,11587],"b68971d9":[10,199100,8227],"b6ac41d0":[10,207327,7387],
+"b7ce508b":[10,214714,5827],"b87e09d6":[10,220541,10267],"b8a9d7bb":[10,230808,11827],"b91c42ab":[10,242635,10987],
+"b94b8856":[10,253622,11347],"ba3d12c7":[10,264969,9787],"ba7d539e":[10,274756,9667],"bafc71e6":[10,284423,10267],
+"bafd9d2c":[10,294690,11227],"bb32688c":[10,305917,6667],"bbac934b":[10,312584,12067],"bc7ec650":[11,0,8707],
+"bc888b03":[11,8707,8107],"bc890437":[11,16814,6907],"bcd647ab":[11,23721,8107],"bd2474fb":[11,31828,12067],
+"bdcae1f4":[11,43895,12907],"bee27966":[11,56802,6307],"bf03c3c9":[11,63109,9427],"bfcb0389":[11,72536,8707],
+"c02285dc":[11,81243,10027],"c0ef7f06":[11,91270,11347],"c114e236":[11,102617,9427],"c12a1518":[11,112044,10987],
+"c18f6b07":[11,123031,12907],"c1da7325":[11,135938,10987],"c2308750":[11,146925,10267],"c237b0ec":[11,157192,10267],
+"c2a0fc36":[11,167459,11227],"c2b7a407":[11,178686,11587],"c3cc3f93":[11,190273,11347],"c3d1aeb4":[11,201620,8707],
+"c4876db4":[11,210327,10267],"c4b4d787":[11,220594,6307],"c577ae1c":[11,226901,10027],"c5796500":[11,236928,8227],
+"c650ad80":[11,245155,5827],"c68d0743":[11,250982,12307],"c74d04be":[11,263289,8227],"c74e728f":[11,271516,6547],
+"c7aca62f":[11,278063,9187],"c7dd1f46":[11,287250,9787],"c82899a0":[11,297037,9187],"c891b3b1":[11,306224,11347],
+"c8d12cda":[12,0,15787],"c91b177e":[12,15787,12067],"c93df920":[12,27854,7387],"c9e07d1a":[12,35241,9667],
+"ca5dcf24":[12,44908,9667],"ca750c24":[12,54575,13867],"caa194f8":[12,68442,11827],"cb53c00b":[12,80269,7387],
+"cc335743":[12,87656,10507],"cd92b6fc":[12,98163,10987],"cdd2a785":[12,109150,9667],"ce606ae9":[12,118817,8227],
+"cf2615e9":[12,127044,10507],"d05445cc":[12,137551,10507],"d058b62a":[12,148058,10027],"d22e3cea":[12,158085,10507],
+"d27224f5":[12,168592,8707],"d293c8d4":[12,177299,6307],"d2a3b89b":[12,183606,10987],"d3218e96":[12,194593,10987],
+"d3da20bb":[12,205580,9787],"d46ffacb":[12,215367,8227],"d4a83eaa":[12,223594,11827],"d56d457c":[12,235421,11227],
+"d5da375b":[12,246648,9427],"d62467fb":[12,256075,11827],"d8dcd34d":[12,267902,16987],"d97a2640":[12,284889,9667],
+"d986cce4":[12,294556,11347],"d99ed3e1":[12,305903,10507],"da84ac57":[12,316410,5827],"dac4264c":[13,0,11347],
+"dd063eb5":[13,11347,9427],"ddbf24c5":[13,20774,7867],"de9b6989":[13,28641,15667],"dfa205e7":[13,44308,12547],
+"dfdb3705":[13,56855,10987],"e01e8c30":[13,67842,10027],"e038157c":[13,77869,9187],"e075758a":[13,87056,10747],
+"e0a176a3":[13,97803,17347],"e164c288":[13,115150,8107],"e24f92e4":[13,123257,9427],"e2e7ab21":[13,132684,7387],
+"e312c798":[13,140071,10987],"e35145bb":[13,151058,10267],"e3efe033":[13,161325,11347],"e40d6c70":[13,172672,9187],
+"e40f5dc3":[13,181859,10507],"e47350a7":[13,192366,8227],"e572eca1":[13,200593,9187],"e6e568ce":[13,209780,10027],
+"e7ff9fbb":[13,219807,8707],"e83fcf9f":[13,228514,10027],"e849dfe2":[13,238541,10987],"e8fef30a":[13,249528,9187],
+"e9a00ed0":[13,258715,12307],"e9c8139f":[13,271022,16747],"eac88fdd":[13,287769,8467],"eb72cc34":[13,296236,15427],
+"eb8709a1":[13,311663,10747],"eba8663a":[14,0,6667],"ebd217c6":[14,6667,5827],"ec449193":[14,12494,6067],
+"ec93374c":[14,18561,12067],"ecb6d785":[14,30628,8227],"ecb84ade":[14,38855,10507],"ecca087a":[14,49362,9667],
+"ed1bff22":[14,59029,12307],"ed7fb31b":[14,71336,7627],"ef2f949e":[14,78963,6547],"ef46ea73":[14,85510,9667],
+"ef669a70":[14,95177,12667],"ef76b406":[14,107844,8107],"f0f9f9c4":[14,115951,10267],"f138accf":[14,126218,9187],
+"f14168b9":[14,135405,10267],"f334720d":[14,145672,9787],"f3a7120e":[14,155459,10507],"f3ad97f2":[14,165966,7147],
+"f3b56ba2":[14,173113,8707],"f4b749ae":[14,181820,9427],"f53d644c":[14,191247,8707],"f608cb75":[14,199954,12067],
+"f611c497":[14,212021,10987],"f6afb37c":[14,223008,11587],"f6c66ac0":[14,234595,8467],"f6e99292":[14,243062,10507],
+"f6eca396":[14,253569,9187],"f7543eea":[14,262756,10747],"f7c86ae1":[14,273503,10987],"f867859c":[14,284490,11347],
+"f9b5d08f":[14,295837,6547],"f9bfa826":[14,302384,6547],"fab2c02f":[14,308931,11827],"fac6ddf6":[15,0,11587],
+"fb190311":[15,11587,10987],"fb377f7d":[15,22574,5347],"fbb49480":[15,27921,10267],"fbfa867b":[15,38188,8227],
+"fc7185dc":[15,46415,7627],"fd3b5764":[15,54042,10747],"fd5b4df5":[15,64789,7627],"fd8b84f0":[15,72416,7867],
+"fda666ab":[15,80283,6907],"fdf75bd1":[15,87190,7147],"ff22560f":[15,94337,9667],"ffa61fc7":[15,104004,10027]
+};
+var bundleCache = {};
+function loadBundle(n){
+  if(!bundleCache[n]){
+    bundleCache[n] = fetch("assets/audio/bundle-"+(n<10?"0":"")+n+".mp3.b64")
+      .then(function(r){ if(!r.ok) throw new Error("bundle "+n+" HTTP "+r.status); return r.text(); })
+      .then(function(t){ var bin=atob(t.replace(/\s/g,"")); var buf=new ArrayBuffer(bin.length); var v=new Uint8Array(buf); for(var i=0;i<bin.length;i++) v[i]=bin.charCodeAt(i); return buf; });
+    /* A failed download should not poison later taps. */
+    bundleCache[n].catch(function(){ delete bundleCache[n]; });
+  }
+  return bundleCache[n];
+}
+var voiceAudio = null, voiceTimer = null, voiceLeft = 0, voiceText = "", voiceSeq = 0;
+function voiceToast(html){
+  var t = document.getElementById("voiceToast");
+  if(!t) return;
+  t.innerHTML = html;
+  t.classList.add("show");
+  clearTimeout(voiceTimer);
+  voiceTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+function speakFallback(text, times){
+  if(!("speechSynthesis" in window)){
+    voiceToast("The sound could not play — check your volume, then tap again.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  var voices = window.speechSynthesis.getVoices(), arVoice = null;
+  for(var i=0;i<voices.length;i++){ if(/^ar/i.test(voices[i].lang)){ arVoice=voices[i]; break; } }
+  var n = times||1, done = 0;
+  (function once(){
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = arVoice ? arVoice.lang : "ar-SA";
+    if(arVoice) u.voice = arVoice;
+    u.rate = 0.72;
+    u.onend = function(){ done++; if(done<n) setTimeout(once,350); };
+    window.speechSynthesis.speak(u);
+  })();
+}
+function speak(text, times){
+  if(!text) return;
+  voiceText = text;
+  voiceLeft = times||1;
+  var seq = ++voiceSeq;
+  if(voiceAudio){ voiceAudio.pause(); voiceAudio = null; }
+  if("speechSynthesis" in window) window.speechSynthesis.cancel();
+  var note = document.getElementById("soundNote");
+  function fail(){
+    if(seq!==voiceSeq) return;
+    voiceLeft = 0;
+    if(note) note.textContent = "The recorded clip could not load — trying your device voice instead. Check your connection and volume, then tap again.";
+    speakFallback(text, times);
+  }
+  function playOnce(){
+    if(seq!==voiceSeq) return;
+    var entry = AUDIO_INDEX[audioKey(text)];
+    if(!entry){ fail(); return; }
+    loadBundle(entry[0]).then(function(buf){
+      if(seq!==voiceSeq) return;
+      var blob = new Blob([buf.slice(entry[1], entry[1]+entry[2])], {type:"audio/mpeg"});
+      var url = URL.createObjectURL(blob);
+      var a = new Audio(url);
+      voiceAudio = a;
+      a.playbackRate = speed;
+      var settled = false;
+      a.onended = function(){
+        URL.revokeObjectURL(url);
+        if(seq!==voiceSeq) return;
+        voiceLeft--;
+        if(voiceLeft>0) setTimeout(playOnce, 380);
+      };
+      a.onerror = function(){
+        URL.revokeObjectURL(url);
+        if(settled) return;
+        settled = true;
+        fail();
+      };
+      var p = a.play();
+      if(p && p.catch) p.catch(function(){ if(a.onerror) a.onerror(); });
+    }).catch(fail);
+  }
+  voiceToast('Playing — <span class="ar" lang="ar"></span>');
+  var span = document.querySelector("#voiceToast .ar");
+  if(span) span.textContent = text;
+  playOnce();
+}
+
+/* ============ practice lab ============ */
+var MODES = [
+  {id:"noon", label:"Noon Sakinah & Tanween", ar:"النُّون السَّاكِنَة"},
+  {id:"meem", label:"Meem Sakinah", ar:"الْمِيم السَّاكِنَة"},
+  {id:"madd", label:"Madd (elongation)", ar:"الْمَدّ"},
+  {id:"qalqalah", label:"Qalqalah", ar:"الْقَلْقَلَة"},
+  {id:"laam", label:"Laam: Shamsi / Qamari", ar:"اللَّام"},
+  {id:"raa", label:"Raa: heavy / light", ar:"الرَّاء"}
+];
+
+var LEFT = {
+  noon:[
+    {id:"min",ar:"مِنْ",t:"min",sub:"noon sakinah"},
+    {id:"man",ar:"مَنْ",t:"man",sub:"noon sakinah"},
+    {id:"an",ar:"عَنْ",t:"‘an",sub:"noon sakinah"},
+    {id:"in",ar:"إِنْ",t:"in",sub:"noon sakinah"},
+    {id:"kitabun",ar:"كِتَابٌ",t:"kitābun",sub:"tanween = hidden noon"},
+    {id:"salamun",ar:"سَلَامٌ",t:"salāmun",sub:"tanween = hidden noon"},
+    {id:"hudan",ar:"هُدًى",t:"hudan",sub:"tanween = hidden noon"}
+  ],
+  meem:[
+    {id:"hum",ar:"هُمْ",t:"hum",sub:"meem sakinah"},
+    {id:"lahum",ar:"لَهُمْ",t:"lahum",sub:"meem sakinah"},
+    {id:"alayhim",ar:"عَلَيْهِمْ",t:"‘alayhim",sub:"meem sakinah"},
+    {id:"am",ar:"أَمْ",t:"am",sub:"meem sakinah"},
+    {id:"kam",ar:"كَمْ",t:"kam",sub:"meem sakinah"}
+  ],
+  madd:[
+    {id:"qala",ar:"قَالَ",t:"qāla",sub:"madd alif (aa)",type:"alif"},
+    {id:"yaqulu",ar:"يَقُولُ",t:"yaqūlu",sub:"madd waw (oo)",type:"waw"},
+    {id:"qila",ar:"قِيلَ",t:"qīla",sub:"madd ya (ee)",type:"ya"},
+    {id:"khawf",ar:"خَوْف",t:"khawf",sub:"leen: fatha + waw sakinah",type:"leen-waw"},
+    {id:"bayt",ar:"بَيْت",t:"bayt",sub:"leen: fatha + ya sakinah",type:"leen-ya"}
+  ],
+  qalqalah:[
+    {id:"qaf",ar:"الْفَلَق",t:"al-falaq",sub:"qaf at the end",letter:"ق",mid:"يَقْطَعُونَ",midT:"yaqṭa‘ūn",stop:"الْفَلَقْ",stopT:"al-falaq"},
+    {id:"ta",ar:"أَطْعَمَهُمْ",t:"aṭ‘amahum",sub:"ta sakinah inside",letter:"ط",mid:"أَطْعَمَهُمْ",midT:"aṭ‘amahum",stop:"مُحِيطْ",stopT:"muḥīṭ"},
+    {id:"ba",ar:"حَبْل",t:"ḥabl",sub:"ba sakinah inside",letter:"ب",mid:"حَبْلٍ",midT:"ḥablin",stop:"كَسَبْ",stopT:"kasab"},
+    {id:"jeem",ar:"يَجْعَلُونَ",t:"yaj‘alūn",sub:"jeem sakinah inside",letter:"ج",mid:"يَجْعَلُونَ",midT:"yaj‘alūn",stop:"بُرُوجْ",stopT:"burūj"},
+    {id:"dal",ar:"قَدْ أَفْلَحَ",t:"qad aflaḥa",sub:"dal sakinah",letter:"د",mid:"قَدْ أَفْلَحَ",midT:"qad aflaḥa",stop:"أَحَدْ",stopT:"aḥad"}
+  ],
+  laam:[
+    {id:"al",ar:"الْ",t:"al-",sub:"the definite article"},
+    {id:"wal",ar:"وَالْ",t:"wal-",sub:"wa + al-"},
+    {id:"bil",ar:"بِالْ",t:"bil-",sub:"bi + al-"}
+  ],
+  raa:[
+    {id:"ra-fatha",ar:"رَبِّ",t:"rabbi",sub:"raa with fatha",kind:"fatha"},
+    {id:"ra-damma",ar:"رُزِقُوا",t:"ruziqū",sub:"raa with damma",kind:"damma"},
+    {id:"ra-kasra",ar:"رِزْقًا",t:"rizqan",sub:"raa with kasra",kind:"kasra"},
+    {id:"ra-sakin-fatha",ar:"الْأَرْض",t:"al-arḍ",sub:"raa sakinah, fatha before",kind:"sakin-fatha"},
+    {id:"ra-sakin-damma",ar:"قُرْآن",t:"qur’ān",sub:"raa sakinah, damma before",kind:"sakin-damma"},
+    {id:"ra-sakin-kasra",ar:"فِرْعَوْن",t:"fir‘awn",sub:"raa sakinah, kasra before",kind:"sakin-kasra"},
+    {id:"ra-wasl",ar:"ارْجِعِي",t:"irji‘ī",sub:"raa sakinah, temporary kasra before",kind:"wasl"}
+  ]
+};
+
+var RIGHT_SCENARIOS = {
+  madd:[
+    {id:"normal",ar:"ـَ",label:"Normal letter, keep reading",sub:"nothing special after"},
+    {id:"hamza-same",ar:"ء",label:"Hamzah in the SAME word",sub:"right after the madd"},
+    {id:"hamza-next",ar:"أَ",label:"Hamzah starts the NEXT word",sub:"madd ends the word"},
+    {id:"sukoon",ar:"ـْ / ـّ",label:"Sukoon or shaddah after it",sub:"permanent, in same word"},
+    {id:"stop",ar:"۝",label:"You STOP on the word (waqf)",sub:"sukoon because of stopping"}
+  ],
+  qalqalah:[
+    {id:"mid",ar:"ـْ",label:"Middle of the word — keep reading",sub:"sakinah, then continue"},
+    {id:"stop",ar:"۝",label:"End of the word — you stop",sub:"sakinah because of waqf"},
+    {id:"shaddah-stop",ar:"ـّ ۝",label:"Shaddah letter, and you stop",sub:"strongest echo"}
+  ],
+  raa:[
+    {id:"normal",ar:"ب ت م",label:"Next letter is normal / light",sub:"most letters"},
+    {id:"istila",ar:"خ ص ض غ ط ق ظ",label:"Next letter is heavy (isti‘la)",sub:"one of the 7 heavy letters"},
+    {id:"kasra-next",ar:"ـِ",label:"Raa itself gets kasra when continuing",sub:"you do not stop"}
+  ]
+};
+
+var state = {mode:"noon", left:"min", right:"ب"};
+var currentAnswer = null;
+
+function leftItem(){ return LEFT[state.mode].filter(function(x){return x.id===state.left;})[0] || LEFT[state.mode][0]; }
+function rightLetter(){ return L[state.right] || L["ب"]; }
+
+/* Spoken forms: write the junction the way tajweed sounds, so the recorded
+   voice actually merges/hides/changes the letter instead of reading it clear. */
+function shaddahWord(word){ return word.charAt(0)+"ّ"+word.slice(1); }
+function stemOf(leftAr){
+  /* drop a final noon/meem sakinah, or turn tanween back into its vowel */
+  if(/نْ$/.test(leftAr) || /مْ$/.test(leftAr)) return leftAr.slice(0,-2);
+  return leftAr.replace(/ًى$/,"َ").replace(/ٌ$/,"ُ").replace(/ٍ$/,"ِ").replace(/ً$/,"َ");
+}
+function mergedSpeak(left, letter){ return stemOf(left.ar)+shaddahWord(letter.word); }
+function iqlabSpeak(left, letter){
+  var changed = /نْ$/.test(left.ar) ? left.ar.slice(0,-2)+"مْ"
+    : left.ar.replace(/ًى$/,"َمْ").replace(/ٌ$/,"ُمْ").replace(/ٍ$/,"ِمْ").replace(/ً$/,"َمْ");
+  return changed+" "+letter.word;
+}
+
+function computeNoon(left, letter){
+  var a = letter.ar, base = left.t.replace(/n$/,"");
+  var combined = left.ar + " " + letter.word;
+  var speakText = combined;
+  if(has(THROAT,a)){
+    return {rule:"Izhar Halqi",ruleAr:"إِظْهَار حَلْقِي",count:"No ghunnah — noon fully clear",
+      combined:combined, guide:left.t+" "+letter.wordT+"  (noon pronounced clearly)",
+      steps:["Pronounce the noon (or tanween) completely clearly from the tip of the tongue.","Move straight into the throat letter "+a+" ("+letter.name+") without hiding or merging anything.","No extra nasal sound — the noon is short and clean."],
+      tip:"Throat letters are 6: ء ه ع ح غ خ — remember “akhī hāka ‘ilman ḥāzahu ghayru khāsir”. Noon stays clear before all of them.",
+      mistake:"Adding a ghunnah hum before throat letters. Izhar means: show the noon, hide nothing.",
+      ex:"أَنْعَمْتَ عَلَيْهِمْ", exRef:"Noon sakinah + ‘ayn, clear — Al-Fatihah 1:7", speak:speakText};
+  }
+  if(has(IDGHAM_GHUNNAH,a)){
+    var merged = base + letter.sound + "-" + letter.wordT;
+    return {rule:"Idgham with Ghunnah",ruleAr:"إِدْغَام بِغُنَّة",count:"Ghunnah: 2 counts",
+      combined:combined, guide:merged+"  (noon melts into "+letter.name+")",
+      steps:["Do not pronounce the noon separately — merge it completely into the next letter "+a+" ("+letter.name+"), as if that letter is doubled (mushaddad).","Hold the nasal ghunnah for 2 counts while merging.","Then release into the rest of the word."],
+      tip:"Letters of idgham spell “yarmalūn” يرملون. Four of them (ي ن م و) keep the ghunnah. Exception: inside ONE word, noon + ya/waw stays clear — دُنْيَا، بُنْيَان، صِنْوَان، قِنْوَان (Izhar Mutlaq).",
+      mistake:"Pronouncing a clear “n” and then the next letter. In idgham the noon disappears into its neighbour.",
+      ex:"مَن يَقُولُ", exRef:"Noon merges into ya with ghunnah — Al-Baqarah 2:8", speak:mergedSpeak(left,letter)};
+  }
+  if(has(IDGHAM_PLAIN,a)){
+    var merged2 = base + letter.sound + "-" + letter.wordT;
+    return {rule:"Idgham without Ghunnah",ruleAr:"إِدْغَام بِلَا غُنَّة",count:"No ghunnah — complete merge",
+      combined:combined, guide:merged2+"  (noon fully gone, no hum)",
+      steps:["Merge the noon completely into "+a+" ("+letter.name+"), doubling it.","No nasal sound at all this time — a clean, quick merge.","Continue the word."],
+      tip:"Only two letters do this: ل (lam) and ر (ra). They are so close to noon’s makhraj that nothing of the noon remains.",
+      mistake:"Keeping a ghunnah hum. Before lam and ra the merge is silent in the nose.",
+      ex:"هُدًى مِّن رَّبِّهِمْ", exRef:"Noon merges into ra, no ghunnah — Al-Baqarah 2:5", speak:mergedSpeak(left,letter)};
+  }
+  if(a==="ب"){
+    return {rule:"Iqlab",ruleAr:"إِقْلَاب",count:"Ghunnah: 2 counts",
+      combined:combined, guide:base+"m-"+letter.wordT+"  (noon becomes a hidden meem)",
+      steps:["Change the noon into a meem sound — your lips come together lightly, as for م.","Hide that meem: do not press the lips hard; keep a small gap.","Hold the ghunnah (nasal hum) for 2 counts, then open the lips into the ba."],
+      tip:"Iqlab happens with ONE letter only: ب. In the mushaf a tiny meem (ۢ) is printed over the noon as a reminder.",
+      mistake:"Saying a clear “n” before ba, or pressing the lips into a full, hard meem. It is a soft, hidden meem with ghunnah.",
+      ex:"مِن بَعْدِ", exRef:"The classic iqlab — noon becomes hidden meem before ba", speak:iqlabSpeak(left,letter)};
+  }
+  return {rule:"Ikhfa Haqiqi",ruleAr:"إِخْفَاء حَقِيقِي",count:"Ghunnah: 2 counts",
+    combined:combined, guide:left.t+" (hidden, ghunnah) "+letter.wordT,
+    steps:["Hide the noon: bring the tongue CLOSE to the makhraj of "+a+" ("+letter.name+") but do not touch it, so no clear “n” is heard.","Let the sound come through the nose — ghunnah — for 2 counts.","Then pronounce "+a+" fully and continue. The ghunnah takes the colour of the next letter: heavy before heavy letters, light before light ones."],
+    tip:"Ikhfa letters are the remaining 15: ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك. The tongue prepares for the next letter while the nose hums.",
+    mistake:"Touching the tongue tip to make a full noon (that is izhar), or dropping the ghunnah. Ikhfa lives in between: hidden, humming.",
+    ex:"مِن قَبْلِ", exRef:"Noon hidden with ghunnah before qaf", speak:speakText};
+}
+
+function computeMeem(left, letter){
+  var a=letter.ar, combined=left.ar+" "+letter.word;
+  if(a==="ب"){
+    return {rule:"Ikhfa Shafawi",ruleAr:"إِخْفَاء شَفَوِي",count:"Ghunnah: 2 counts",
+      combined:combined, guide:left.t+" (hidden meem, ghunnah) "+letter.wordT,
+      steps:["Meem sakinah meets ba: hide the meem — lips come close but do not press fully together.","Hold the ghunnah for 2 counts.","Open into the ba."],
+      tip:"“Shafawi” means “of the lips” — both meem and ba are lip letters, so the meem hides between them.",
+      mistake:"Pressing the lips into a full meem then ba. Keep it soft and hidden, like iqlab.",
+      ex:"تَرْمِيهِم بِحِجَارَةٍ", exRef:"Meem hidden before ba — Al-Fil 105:4", speak:combined};
+  }
+  if(a==="م"){
+    return {rule:"Idgham Shafawi",ruleAr:"إِدْغَام شَفَوِي",count:"Ghunnah: 2 counts",
+      combined:combined, guide:left.t.replace(/m$/,"")+"m-"+letter.wordT+"  (two meems become one doubled meem)",
+      steps:["Merge the sakinah meem into the next meem so they become one mushaddad meem.","Hold the ghunnah for 2 counts with lips closed.","Release into the word."],
+      tip:"Two identical letters meeting = idgham. Here both are meem, so the merge happens at the lips.",
+      mistake:"Pronouncing two separate meems. It is one long, doubled meem.",
+      ex:"لَهُم مَّا يَشَاءُونَ", exRef:"Meem merges into meem — Az-Zumar 39:34", speak:mergedSpeak(left,letter)};
+  }
+  var extra = (a==="و"||a==="ف") ? " Take EXTRA care here: before waw and fa the meem is most often hidden by mistake — keep it clear." : "";
+  return {rule:"Izhar Shafawi",ruleAr:"إِظْهَار شَفَوِي",count:"No ghunnah — meem fully clear",
+    combined:combined, guide:left.t+" "+letter.wordT+"  (meem pronounced clearly)",
+    steps:["Pronounce the meem clearly and completely from the lips.","Move to "+a+" ("+letter.name+") without hiding or merging."+extra],
+    tip:"Meem sakinah has only 3 rules: hide before ب, merge before م, and clear before everything else.",
+    mistake:"Hiding the meem before waw or fa because they are also lip-area letters. Before them it must be extra clear.",
+    ex:"عَلَيْهِمْ غَيْرِ", exRef:"Meem clear before ghayn — Al-Fatihah 1:7", speak:combined};
+}
+
+function computeLaam(left, letter){
+  var a=letter.ar;
+  var prefix = left.id==="wal" ? "وَال" : left.id==="bil" ? "بِال" : "ال";
+  if(has(SHAMSI,a)){
+    return {rule:"Laam Shamsiyyah (Idgham)",ruleAr:"لَام شَمْسِيَّة",count:"Laam silent — next letter doubled",
+      combined:left.ar+" + "+letter.word, guide:left.t.replace(/l-$/,"")+letter.sound+"-"+letter.wordT+"  (laam disappears, "+letter.name+" doubled)",
+      steps:["Do NOT pronounce the laam of ال at all.","Merge it into "+a+" ("+letter.name+"), which becomes mushaddad (doubled) — as in الشَّمْس “ash-shams”, not “al-shams”.","The shaddah printed on the letter in the mushaf is your sign."],
+      tip:"Shamsi letters are 14: ت ث د ذ ر ز س ش ص ض ط ظ ل ن — all tongue-tip letters, close to laam’s makhraj, so laam melts into them.",
+      mistake:"Saying “al-shams / al-nur”. The laam is silent; the next letter carries the sound.",
+      ex:"الشَّمْسِ وَضُحَاهَا", exRef:"Ash-Shams 91:1 — laam silent, sheen doubled", speak:prefix+shaddahWord(letter.word)};
+  }
+  return {rule:"Laam Qamariyyah (Izhar)",ruleAr:"لَام قَمَرِيَّة",count:"Laam pronounced clearly",
+    combined:left.ar+" + "+letter.word, guide:left.t+letter.wordT+"  (laam clearly heard)",
+    steps:["Pronounce the laam of ال clearly, with sukoon.","Then say "+a+" ("+letter.name+") normally — no merging, no doubling.","A sukoon sign on the laam in the mushaf is your sign."],
+    tip:"Qamari letters are the other 14: ا ب ج ح خ ع غ ف ق ك م ه و ي — “ibghi ḥajjaka wa khaf ‘aqīmah”. Like الْقَمَر “al-qamar”.",
+    mistake:"Swallowing the laam. Before qamari letters it must be heard clearly.",
+    ex:"وَانشَقَّ الْقَمَرُ", exRef:"Al-Qamar 54:1 — laam clear before qaf", speak:prefix+"ْ"+letter.word};
+}
+
+function computeMadd(left, scenario){
+  var isLeen = left.type.indexOf("leen")===0;
+  var maddName = left.type==="alif"?"madd alif (aa)":left.type==="waw"?"madd waw (oo)":left.type==="ya"?"madd ya (ee)":"leen letter";
+  var data = {
+    "normal": isLeen ?
+      {rule:"Leen — no madd while continuing",ruleAr:"حَرْف لِين",count:"Short — no elongation",
+       guide:left.t+" … (leen letter said softly, no stretch)",
+       steps:["A leen letter (fatha + waw/ya sakinah) is only stretched when you STOP on the word.","While continuing, pronounce it softly and briefly, like “khaw-” in خَوْفٍ.","Do not turn it into a long “oo/ee”."],
+       tip:"Leen means “softness”. The stretch appears at waqf (stopping) — try the “You STOP” option in Box 2.",
+       mistake:"Stretching leen letters in the middle of reading as if they were madd waw/ya.",
+       ex:"خَوْفٍ", exRef:"Leen waw, read short while continuing", speak:"خَوْفٍ"} :
+      {rule:"Madd Tabee‘i (natural)",ruleAr:"مَدّ طَبِيعِي",count:"2 counts",
+       guide:left.t+"  (stretch the "+maddName+" for 2 counts)",
+       steps:["Stretch the "+maddName+" for exactly 2 counts — twice a short vowel.","No hamzah or sukoon follows it, so nothing extra is added.","Keep the sound pure: aa stays aa, oo stays oo, ee stays ee."],
+       tip:"Every madd starts here. قَالَ، يَقُولُ، قِيلَ — the three madd letters with their matching vowels.",
+       mistake:"Stretching 3–4 counts out of habit, or cutting it to 1. Natural madd is a steady 2.",
+       ex:"قَالَ يَقُولُ قِيلَ", exRef:"The three madd letters, each 2 counts", speak:"قَالَ يَقُولُ قِيلَ"},
+    "hamza-same":
+      {rule:"Madd Muttasil (connected)",ruleAr:"مَدّ مُتَّصِل",count:"4 or 5 counts — obligatory",
+       guide:"jāāā’a  (madd + hamzah in one word)",
+       steps:["A hamzah comes right after the madd letter in the SAME word, like جَاءَ.","Stretch 4 or 5 counts — this elongation is obligatory (wajib); never read it as only 2.","Then pronounce the hamzah clearly."],
+       tip:"“Muttasil” = connected: madd and hamzah are connected in one word, so the stretch is longer.",
+       mistake:"Reading جَاءَ with a short 2-count madd. When hamzah follows in the same word, 4–5 is required.",
+       ex:"إِذَا جَاءَ نَصْرُ اللَّهِ", exRef:"An-Nasr 110:1 — madd before hamzah, same word", speak:"جَاءَ"},
+    "hamza-next":
+      {rule:"Madd Munfasil (separated)",ruleAr:"مَدّ مُنْفَصِل",count:"4 or 5 counts (Hafs)",
+       guide:"bimāāā unzila  (madd ends word, hamzah starts next)",
+       steps:["The madd letter ends a word and a hamzah begins the next word, like بِمَا أُنزِلَ.","Stretch 4 or 5 counts in the Hafs reading.","Keep the two words connected in one breath — do not stop between them."],
+       tip:"“Munfasil” = separated: the hamzah is separated into the next word. Some readings allow 2 counts, but 4–5 is the well-known Hafs way.",
+       mistake:"Stopping between the words, which cancels the madd, or stretching beyond 5.",
+       ex:"بِمَا أُنزِلَ إِلَيْكَ", exRef:"Al-Baqarah 2:4 — madd, then hamzah in next word", speak:"بِمَا أُنزِلَ"},
+    "sukoon":
+      {rule:"Madd Lazim (necessary)",ruleAr:"مَدّ لَازِم",count:"6 counts — always",
+       guide:"aḍ-ḍāāāāāāllīn  (full 6 counts)",
+       steps:["After the madd letter comes a permanent sukoon or shaddah in the same word, like الضَّالِّينَ.","Stretch a full 6 counts — the longest madd. It never shortens, whether you stop or continue.","Then pronounce the doubled/sakinah letter."],
+       tip:"“Lazim” = necessary/compulsory. Also found in the disconnected letters: الم — the laam and meem each carry 6 counts.",
+       mistake:"Giving الضَّالِّينَ only 2 or 4 counts. Lazim is always 6.",
+       ex:"وَلَا الضَّالِّينَ", exRef:"Al-Fatihah 1:7 — madd lazim, 6 counts", speak:"الضَّالِّينَ"},
+    "stop": isLeen ?
+      {rule:"Madd Leen at stopping",ruleAr:"مَدّ لِين",count:"2, 4 or 6 counts at waqf",
+       guide:left.t+"  (stop: stretch the leen 2, 4 or 6)",
+       steps:["You stop on a word whose second-to-last letter is a leen letter, like خَوْف or بَيْت.","Now the leen may be stretched 2, 4 or 6 counts — pick one and stay consistent.","End with a clean sukoon on the final letter."],
+       tip:"Leen only becomes a madd at stopping. While continuing it stays short.",
+       mistake:"Stretching leen mid-sentence, or changing counts randomly between stops.",
+       ex:"مِنْ خَوْفٍ", exRef:"Stopping on khawf: leen stretched", speak:"خَوْفْ"} :
+      {rule:"Madd ‘Arid lis-Sukoon",ruleAr:"مَدّ عَارِض لِلسُّكُون",count:"2, 4 or 6 counts at waqf",
+       guide:"al-‘ālamīn  (stop: stretch 2, 4 or 6)",
+       steps:["You stop on a word where a madd letter comes before the final letter, like الْعَالَمِينَ.","The final letter becomes sakinah because of stopping, so the madd may stretch 2, 4 or 6 counts.","Choose one length and use it consistently at similar stops."],
+       tip:"“‘Arid” means the sukoon is temporary — caused only by stopping. Continue reading and it returns to a natural 2.",
+       mistake:"Stretching 6 at one stop and 2 at the next without reason, or stretching while continuing.",
+       ex:"رَبِّ الْعَالَمِينَ", exRef:"Al-Fatihah 1:2 — stopping on al-‘alamin", speak:"الْعَالَمِينْ"}
+  };
+  var d = data[scenario];
+  return {rule:d.rule,ruleAr:d.ruleAr,count:d.count,
+    combined:left.ar+"  +  "+(RIGHT_SCENARIOS.madd.filter(function(s){return s.id===scenario;})[0].ar),
+    guide:d.guide, steps:d.steps, tip:d.tip, mistake:d.mistake, ex:d.ex, exRef:d.exRef, speak:d.speak};
+}
+
+function computeQalqalah(left, scenario){
+  var name = L[left.letter].name;
+  if(scenario==="mid"){
+    return {rule:"Qalqalah Sughra (minor)",ruleAr:"قَلْقَلَة صُغْرَى",count:"Light echo, mid-word",
+      combined:left.mid, guide:left.midT+"  ("+name+" sakinah gives a small bounce)",
+      steps:["The qalqalah letter "+left.letter+" ("+name+") is sakinah in the middle of the word.","Release it with a light echoing bounce — a tiny vowel-like sound, but NOT a full fatha/kasra/damma.","Continue the word immediately."],
+      tip:"Qalqalah letters are 5: ق ط ب ج د — “quṭbu jadd”. The echo comes from releasing the trapped air.",
+      mistake:"Adding a real vowel (“qada” for قَدْ) or swallowing the letter with no echo at all.",
+      ex:"قَدْ أَفْلَحَ الْمُؤْمِنُونَ", exRef:"Al-Mu’minun 23:1 — dal sakinah, light echo", speak:left.mid};
+  }
+  if(scenario==="stop"){
+    return {rule:"Qalqalah Kubra (major)",ruleAr:"قَلْقَلَة كُبْرَى",count:"Stronger echo at stopping",
+      combined:left.stop, guide:left.stopT+"  (stop with a clear, strong bounce)",
+      steps:["You stop on a word ending in the qalqalah letter "+left.letter+" ("+name+").","Give a stronger, clearer echo than mid-word — the listener should clearly hear the letter released.","End cleanly; do not add a vowel after it."],
+      tip:"At waqf the echo grows because the letter is final and sakinah. Kubra = major qalqalah.",
+      mistake:"Stopping with a dead, swallowed ending, or adding “-a” after the final letter.",
+      ex:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقْ", exRef:"Al-Falaq 113:1 — stopping on qaf", speak:left.stop};
+  }
+  return {rule:"Qalqalah Akbar (greatest)",ruleAr:"قَلْقَلَة أَكْبَر",count:"Strongest echo — shaddah + stop",
+    combined:"الْحَقّ", guide:"al-ḥaqq  (doubled qaf, stopped: maximum bounce)",
+    steps:["The qalqalah letter is mushaddad (doubled) and you stop on it, like الْحَقُّ.","First hold the shaddah, then release with the strongest echo of all qalqalah levels.","No vowel after it — just the powerful release."],
+    tip:"Levels of qalqalah: Sughra (mid-word) < Kubra (stop) < Akbar (shaddah + stop).",
+    mistake:"Releasing too early without holding the shaddah, losing the doubling.",
+    ex:"ذَٰلِكَ بِأَنَّ اللَّهَ هُوَ الْحَقُّ", exRef:"Al-Hajj 22:62 — stopping on doubled qaf", speak:"الْحَقّ"};
+}
+
+function computeRaa(left, scenario){
+  var heavy = {rule:"Tafkheem — Raa is HEAVY",ruleAr:"تَفْخِيم الرَّاء",count:"Full mouth, back of tongue rises"};
+  var light = {rule:"Tarqeeq — Raa is LIGHT",ruleAr:"تَرْقِيق الرَّاء",count:"Thin sound, tongue relaxed"};
+  var pick=null, why="", ex="", exRef="", speakText=left.ar;
+  if(left.kind==="fatha"||left.kind==="damma"){ pick=heavy; why="Raa with fatha or damma is always heavy."; ex="رَبِّ الْعَالَمِينَ"; exRef="Raa with fatha — heavy"; }
+  else if(left.kind==="kasra"){ pick=light; why="Raa with kasra is always light."; ex="رِزْقًا حَسَنًا"; exRef="Raa with kasra — light"; }
+  else if(left.kind==="sakin-fatha"||left.kind==="sakin-damma"){ pick=heavy; why="Raa sakinah after fatha or damma is heavy."; ex="إِنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ"; exRef="Continue: heavy raa in the flow of recitation"; }
+  else if(left.kind==="wasl"){ pick=heavy; why="The kasra before this raa is temporary (hamzatul wasl), so it does not make the raa light — raa stays heavy."; ex="ارْجِعِي إِلَىٰ رَبِّكِ"; exRef="Al-Fajr 89:28 — temporary kasra, raa heavy"; }
+  else if(left.kind==="sakin-kasra"){
+    if(scenario==="istila"){ pick=heavy; why="Raa sakinah after an original kasra is normally light — BUT a heavy isti‘la letter follows in the same word, so it becomes heavy (like مِرْصَادًا)."; ex="إِنَّ رَبَّكَ لَبِالْمِرْصَادِ"; exRef="Al-Fajr 89:14 — sad after raa makes it heavy"; }
+    else { pick=light; why="Raa sakinah after an original kasra, with no heavy letter after it, is light."; ex="فِرْعَوْنَ"; exRef="Raa sakinah after kasra — light"; }
+  }
+  return {rule:pick.rule, ruleAr:pick.ruleAr, count:pick.count,
+    combined:left.ar, guide:left.t+"  —  "+why,
+    steps:[why,
+      pick===heavy ? "Raise the back of the tongue toward the roof of the mouth and fill the mouth with the sound — like the “r” in a deep, rounded tone." : "Keep the tongue low and relaxed; let the raa come out thin and light, close to the kasra colour.",
+      "Keep the raa’s own makhraj (tip of tongue near the gum ridge) — heavy/light changes the fullness, not the place."],
+    tip:"Quick rule: fatha/damma → heavy; kasra → light. For sakinah raa, look at the vowel BEFORE it — then check if a heavy letter follows.",
+    mistake:"Making every raa heavy (a common habit) — kasra raa like رِزْق must stay light and thin.",
+    ex:ex, exRef:exRef, speak:speakText};
+}
+
+function computeAnswer(){
+  var left = leftItem();
+  if(state.mode==="noon") return computeNoon(left, rightLetter());
+  if(state.mode==="meem") return computeMeem(left, rightLetter());
+  if(state.mode==="laam") return computeLaam(left, rightLetter());
+  if(state.mode==="madd") return computeMadd(left, state.right);
+  if(state.mode==="qalqalah") return computeQalqalah(left, state.right);
+  return computeRaa(left, state.right);
+}
+
+/* ---- lab rendering ---- */
+var MODE_META = {
+  noon:{l:"Box 1 — Noon sakinah / tanween word", ls:"Word ending in noon sakinah (نْ) or tanween (ً ٍ ٌ)", r:"Box 2 — the next letter", rs:"First letter of the following word", type:"letters"},
+  meem:{l:"Box 1 — Meem sakinah word", ls:"Word ending in meem sakinah (مْ)", r:"Box 2 — the next letter", rs:"First letter of the following word", type:"letters"},
+  madd:{l:"Box 1 — Madd word", ls:"Word containing a madd or leen letter", r:"Box 2 — what comes after the madd?", rs:"The situation after the madd letter", type:"scenarios"},
+  qalqalah:{l:"Box 1 — Qalqalah word", ls:"One of ق ط ب ج د with sukoon", r:"Box 2 — where is it / do you stop?", rs:"Position of the qalqalah letter", type:"scenarios"},
+  laam:{l:"Box 1 — ال (al-)", ls:"The definite article before a noun", r:"Box 2 — first letter of the noun", rs:"Shamsi or qamari?", type:"letters"},
+  raa:{l:"Box 1 — Raa situation", ls:"Raa with its vowel, or sakinah", r:"Box 2 — what follows the raa?", rs:"Matters most when raa is sakinah after kasra", type:"scenarios"}
+};
+
+function renderModes(){
+  var box=document.getElementById("modeTabs"); box.innerHTML="";
+  MODES.forEach(function(m){
+    var b=document.createElement("button");
+    b.type="button"; b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", state.mode===m.id ? "true":"false");
+    b.textContent=m.label;
+    b.onclick=function(){ setMode(m.id); };
+    box.appendChild(b);
+  });
+}
+function setMode(id){
+  state.mode=id;
+  state.left=LEFT[id][0].id;
+  state.right = MODE_META[id].type==="letters" ? (id==="laam"?"ش":"ب") : RIGHT_SCENARIOS[id][0].id;
+  if(id==="noon") state.right="ب";
+  if(id==="meem") state.right="ب";
+  renderLab();
+}
+function renderLab(){
+  renderModes();
+  var meta=MODE_META[state.mode];
+  document.getElementById("leftLabel").textContent=meta.l;
+  document.getElementById("leftSub").textContent=meta.ls;
+  document.getElementById("rightLabel").textContent=meta.r;
+  document.getElementById("rightSub").textContent=meta.rs;
+
+  var lo=document.getElementById("leftOptions"); lo.innerHTML="";
+  LEFT[state.mode].forEach(function(item){
+    var b=document.createElement("button");
+    b.type="button"; b.className="chip";
+    b.setAttribute("aria-pressed", state.left===item.id?"true":"false");
+    b.innerHTML='<span class="ar" lang="ar"></span><small></small>';
+    b.querySelector(".ar").textContent=item.ar;
+    b.querySelector("small").textContent=item.t+" · "+item.sub;
+    b.onclick=function(){ state.left=item.id; renderLab(); };
+    lo.appendChild(b);
+  });
+
+  var ro=document.getElementById("rightOptions"); ro.innerHTML="";
+  if(meta.type==="letters"){
+    var grid=document.createElement("div"); grid.className="letter-grid";
+    LETTERS.forEach(function(letter){
+      if(letter.ar==="ا") return; /* hamzah covers the throat start */
+      var b=document.createElement("button");
+      b.type="button"; b.className="letter-btn";
+      b.setAttribute("aria-pressed", state.right===letter.ar?"true":"false");
+      b.setAttribute("aria-label", letter.name+" — "+letter.word);
+      b.innerHTML='<span class="ar" lang="ar"></span><small></small>';
+      b.querySelector(".ar").textContent=letter.ar;
+      b.querySelector("small").textContent=letter.name.replace(/ \(.*\)/,"");
+      b.onclick=function(){ state.right=letter.ar; renderLab(); };
+      grid.appendChild(b);
+    });
+    ro.appendChild(grid);
+    var note=document.createElement("p");
+    note.className="pick-sub"; note.style.marginTop="10px";
+    var rl=rightLetter();
+    note.innerHTML='Next word starts with <b class="ar" lang="ar" style="font-size:1.15rem"></b> — like <b class="ar" lang="ar" style="font-size:1.15rem"></b> (<span></span>)';
+    note.querySelectorAll(".ar")[0].textContent=rl.ar;
+    note.querySelectorAll(".ar")[1].textContent=rl.word;
+    note.querySelector("span:last-child").textContent=rl.wordT;
+    ro.appendChild(note);
+  } else {
+    var row=document.createElement("div"); row.className="chip-row";
+    RIGHT_SCENARIOS[state.mode].forEach(function(s){
+      var b=document.createElement("button");
+      b.type="button"; b.className="chip";
+      b.setAttribute("aria-pressed", state.right===s.id?"true":"false");
+      b.innerHTML='<span class="ar" lang="ar"></span><small></small>';
+      b.querySelector(".ar").textContent=s.ar;
+      b.querySelector("small").textContent=s.label;
+      b.title=s.sub;
+      b.onclick=function(){ state.right=s.id; renderLab(); };
+      row.appendChild(b);
+    });
+    ro.appendChild(row);
+  }
+
+  var ans=computeAnswer(); currentAnswer=ans;
+  document.getElementById("combinedAr").textContent=ans.combined;
+  document.getElementById("readGuide").textContent=ans.guide;
+  document.getElementById("ruleName").textContent=ans.rule;
+  document.getElementById("ruleAr").textContent=ans.ruleAr;
+  document.getElementById("ruleCount").textContent=ans.count;
+  var steps=document.getElementById("howSteps"); steps.innerHTML="";
+  ans.steps.forEach(function(s){ var li=document.createElement("li"); li.textContent=s; steps.appendChild(li); });
+  document.getElementById("mouthTip").textContent=ans.tip;
+  document.getElementById("mistake").textContent=ans.mistake;
+  document.getElementById("exampleAr").textContent=ans.ex;
+  document.getElementById("exampleRef").textContent="Qur’an example — "+ans.exRef;
+}
+
+document.getElementById("heroPlay").onclick=function(){ speak("مِمْ بَعْدِ",2); };
+document.getElementById("playBtn").onclick=function(){ if(currentAnswer) speak(currentAnswer.speak,1); };
+document.getElementById("repeatBtn").onclick=function(){ if(currentAnswer) speak(currentAnswer.speak,3); };
+document.getElementById("examplePlay").onclick=function(){ if(currentAnswer) speak(currentAnswer.ex,1); };
+document.getElementById("speedSlow").onclick=function(){ speed=0.78; this.setAttribute("aria-pressed","true"); document.getElementById("speedNormal").setAttribute("aria-pressed","false"); };
+document.getElementById("speedNormal").onclick=function(){ speed=1.12; this.setAttribute("aria-pressed","true"); document.getElementById("speedSlow").setAttribute("aria-pressed","false"); };
+
+function randomCombo(){
+  var modes=MODES.map(function(m){return m.id;});
+  var mode=modes[Math.floor(Math.random()*modes.length)];
+  state.mode=mode;
+  var lefts=LEFT[mode];
+  state.left=lefts[Math.floor(Math.random()*lefts.length)].id;
+  if(MODE_META[mode].type==="letters"){
+    var pool=LETTERS.filter(function(x){return x.ar!=="ا";});
+    state.right=pool[Math.floor(Math.random()*pool.length)].ar;
+  } else {
+    var sc=RIGHT_SCENARIOS[mode];
+    state.right=sc[Math.floor(Math.random()*sc.length)].id;
+  }
+  renderLab();
+}
+document.getElementById("randomBtn").onclick=randomCombo;
+document.getElementById("todayBtn").onclick=function(){
+  var list=document.getElementById("todayList"); list.innerHTML="";
+  for(var i=0;i<5;i++){
+    (function(){
+      var modes=["noon","meem","laam","madd","qalqalah"];
+      var mode=modes[i%modes.length];
+      var lefts=LEFT[mode];
+      var left=lefts[Math.floor(Math.random()*lefts.length)];
+      var right, label;
+      if(MODE_META[mode].type==="letters"){
+        var pool=LETTERS.filter(function(x){return x.ar!=="ا";});
+        var letter=pool[Math.floor(Math.random()*pool.length)];
+        right=letter.ar; label=left.ar+" + "+letter.word;
+      } else {
+        var sc=RIGHT_SCENARIOS[mode];
+        var s=sc[Math.floor(Math.random()*sc.length)];
+        right=s.id; label=left.ar+" + "+s.ar;
+      }
+      var b=document.createElement("button");
+      b.type="button"; b.className="chip";
+      b.innerHTML='<span class="ar" lang="ar"></span><small></small>';
+      b.querySelector(".ar").textContent=label;
+      b.querySelector("small").textContent=MODES.filter(function(m){return m.id===mode;})[0].label;
+      b.onclick=function(){ state.mode=mode; state.left=left.id; state.right=right; renderLab(); document.getElementById("lab").scrollIntoView({behavior:"smooth"}); };
+      list.appendChild(b);
+    })();
+  }
+};
+
+/* ============ recorder ============ */
+var mediaRecorder=null, recChunks=[], recStream=null;
+document.getElementById("recBtn").onclick=function(){
+  var status=document.getElementById("recStatus");
+  var label=document.getElementById("recLabel");
+  var dot=document.getElementById("recDot");
+  if(mediaRecorder && mediaRecorder.state==="recording"){ mediaRecorder.stop(); return; }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder==="undefined"){
+    status.textContent="Recording is not available in this browser. Read aloud and compare with the Listen button instead.";
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    recStream=stream; recChunks=[];
+    mediaRecorder=new MediaRecorder(stream);
+    mediaRecorder.ondataavailable=function(e){ if(e.data.size) recChunks.push(e.data); };
+    mediaRecorder.onstop=function(){
+      dot.classList.remove("live"); label.textContent="Record again";
+      status.textContent="Now play it back and compare with Listen.";
+      var blob=new Blob(recChunks,{type:mediaRecorder.mimeType||"audio/webm"});
+      var audio=document.getElementById("recAudio");
+      audio.src=URL.createObjectURL(blob); audio.hidden=false;
+      if(recStream) recStream.getTracks().forEach(function(t){t.stop();});
+    };
+    mediaRecorder.start();
+    dot.classList.add("live"); label.textContent="Stop recording";
+    status.textContent="Recording… read aloud, then tap stop.";
+  }).catch(function(){
+    status.textContent="Microphone permission was not given, so recording cannot start. You can still listen and repeat aloud.";
+  });
+};
+
+/* ============ count trainer ============ */
+var countN=2, audioCtx=null;
+function renderCounts(){
+  var btns=document.getElementById("countBtns"); btns.innerHTML="";
+  [2,4,5,6].forEach(function(n){
+    var b=document.createElement("button");
+    b.type="button"; b.className="chip";
+    b.setAttribute("aria-pressed", countN===n?"true":"false");
+    b.innerHTML="<strong>"+n+" counts</strong><small>"+(n===2?"ghunnah / madd tabee‘i":n===6?"madd lazim":"madd muttasil / munfasil")+"</small>";
+    b.onclick=function(){ countN=n; renderCounts(); };
+    btns.appendChild(b);
+  });
+  var dots=document.getElementById("countDots"); dots.innerHTML="";
+  for(var i=1;i<=countN;i++){ var s=document.createElement("span"); s.textContent=i; dots.appendChild(s); }
+}
+document.getElementById("countPlay").onclick=function(){
+  var dots=document.getElementById("countDots").children;
+  for(var i=0;i<dots.length;i++) dots[i].classList.remove("on");
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+  }catch(e){ audioCtx=null; }
+  var beatMs=520;
+  for(var k=0;k<countN;k++){
+    (function(idx){
+      setTimeout(function(){
+        if(dots[idx]) dots[idx].classList.add("on");
+        if(audioCtx){
+          var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+          o.frequency.value = idx===countN-1 ? 880 : 620;
+          g.gain.setValueAtTime(0.18,audioCtx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.22);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(); o.stop(audioCtx.currentTime+0.24);
+        }
+      }, idx*beatMs);
+    })(k);
+  }
+};
+
+/* ============ quiz ============ */
+var quiz={q:0,score:0,streak:0,total:10,current:null,answered:false};
+var QUIZ_POOLS={
+  noon:["Izhar Halqi","Idgham with Ghunnah","Idgham without Ghunnah","Iqlab","Ikhfa Haqiqi"],
+  meem:["Ikhfa Shafawi","Idgham Shafawi","Izhar Shafawi"],
+  laam:["Laam Shamsiyyah (Idgham)","Laam Qamariyyah (Izhar)"]
+};
+function shuffle(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function newQuizQuestion(){
+  quiz.answered=false;
+  var families=["noon","noon","meem","laam"];
+  var fam=families[Math.floor(Math.random()*families.length)];
+  var lefts=LEFT[fam];
+  var left=lefts[Math.floor(Math.random()*lefts.length)];
+  var pool=LETTERS.filter(function(x){return x.ar!=="ا";});
+  var letter=pool[Math.floor(Math.random()*pool.length)];
+  var saved={mode:state.mode,left:state.left,right:state.right};
+  state.mode=fam; state.left=left.id; state.right=letter.ar;
+  var ans=computeAnswer();
+  state.mode=saved.mode; state.left=saved.left; state.right=saved.right;
+  quiz.current={fam:fam,left:left,letter:letter,ans:ans};
+  document.getElementById("quizProgressLabel").textContent="Question "+(quiz.q+1)+" of "+quiz.total;
+  document.getElementById("quizScore").textContent="Score "+quiz.score+" · Streak "+quiz.streak;
+  document.getElementById("quizBar").style.width=(quiz.q/quiz.total*100)+"%";
+  document.getElementById("quizAr").textContent=ans.combined;
+  document.getElementById("quizPrompt").textContent=
+    fam==="noon" ? "Noon sakinah / tanween is followed by "+letter.name+" ("+letter.ar+"). Which rule applies?" :
+    fam==="meem" ? "Meem sakinah is followed by "+letter.name+" ("+letter.ar+"). Which rule applies?" :
+    "The laam of ال comes before "+letter.name+" ("+letter.ar+"). Shamsi or qamari?";
+  var opts=shuffle(QUIZ_POOLS[fam]).slice(0,4);
+  if(opts.indexOf(ans.rule)===-1){ opts[0]=ans.rule; opts=shuffle(opts); }
+  var box=document.getElementById("quizOpts"); box.innerHTML="";
+  opts.forEach(function(opt){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=opt;
+    b.onclick=function(){ answerQuiz(b,opt); };
+    box.appendChild(b);
+  });
+  var fb=document.getElementById("quizFeedback");
+  fb.className="quiz-feedback"; fb.innerHTML="";
+  document.getElementById("quizNext").hidden=true;
+}
+function answerQuiz(btn,opt){
+  if(quiz.answered) return;
+  quiz.answered=true;
+  var ans=quiz.current.ans, correct = opt===ans.rule;
+  var buttons=document.getElementById("quizOpts").children;
+  for(var i=0;i<buttons.length;i++){
+    buttons[i].disabled=true;
+    if(buttons[i].textContent===ans.rule) buttons[i].classList.add("correct");
+    else if(buttons[i]===btn) buttons[i].classList.add("wrong");
+  }
+  if(correct){ quiz.score++; quiz.streak++; } else { quiz.streak=0; }
+  document.getElementById("quizScore").textContent="Score "+quiz.score+" · Streak "+quiz.streak;
+  var fb=document.getElementById("quizFeedback");
+  fb.className="quiz-feedback show "+(correct?"good":"bad");
+  fb.innerHTML="<strong></strong><p></p>";
+  fb.querySelector("strong").textContent=correct?"Correct — exactly right!":"Not quite — the correct answer is: "+ans.rule;
+  fb.querySelector("p").textContent=ans.guide+" · "+ans.count+". "+ans.steps[0];
+  var next=document.getElementById("quizNext");
+  next.hidden=false;
+  next.textContent = quiz.q+1>=quiz.total ? "See final score" : "Next question";
+}
+document.getElementById("quizNext").onclick=function(){
+  quiz.q++;
+  if(quiz.q>=quiz.total){
+    document.getElementById("quizBar").style.width="100%";
+    document.getElementById("quizProgressLabel").textContent="Quiz complete";
+    document.getElementById("quizAr").textContent="أَحْسَنْتَ";
+    document.getElementById("quizPrompt").textContent="You scored "+quiz.score+" out of "+quiz.total+". "+
+      (quiz.score>=9?"Excellent — now try harder combinations in the Practice Lab.":quiz.score>=6?"Good progress — review the rules you missed in the library below.":"Keep going — start with the Noon Sakinah lab, then take the quiz again.");
+    document.getElementById("quizOpts").innerHTML="";
+    document.getElementById("quizFeedback").className="quiz-feedback";
+    this.hidden=true;
+    return;
+  }
+  newQuizQuestion();
+};
+document.getElementById("quizRestart").onclick=function(){
+  quiz.q=0; quiz.score=0; quiz.streak=0; newQuizQuestion();
+};
+document.getElementById("quizListen").onclick=function(){
+  if(quiz.current) speak(quiz.current.ans.speak,1);
+};
+
+/* ============ rules library ============ */
+var RULES=[
+ {cat:"Noon & Meem",title:"Izhar Halqi",ar:"إِظْهَار حَلْقِي",letters:"ء ه ع ح غ خ",body:"Noon sakinah or tanween before a <b>throat letter</b> is pronounced <b>clearly</b>, with no ghunnah and no hiding.",plain:"Before a throat letter, pronounce the noon clearly.",ex:"أَنْعَمْتَ",exT:"an‘amta"},
+ {cat:"Noon & Meem",title:"Idgham with Ghunnah",ar:"إِدْغَام بِغُنَّة",letters:"ي ن م و",body:"Noon sakinah or tanween <b>merges</b> into ya, noon, meem or waw, keeping a <b>2-count ghunnah</b>. Inside one word (دُنْيَا) it stays clear — Izhar Mutlaq.",plain:"The noon melts into the next letter, with ghunnah.",ex:"مَن يَقُولُ",exT:"may-yaqūl"},
+ {cat:"Noon & Meem",title:"Idgham without Ghunnah",ar:"إِدْغَام بِلَا غُنَّة",letters:"ل ر",body:"Before <b>lam and ra</b> the noon merges completely with <b>no nasal sound</b> at all.",plain:"Before lam and ra, there is no ghunnah at all.",ex:"مِن رَّبِّهِمْ",exT:"mir-rabbihim"},
+ {cat:"Noon & Meem",title:"Iqlab",ar:"إِقْلَاب",letters:"ب",body:"Before <b>ba only</b>, noon changes into a <b>hidden meem</b> with 2-count ghunnah. Lips meet lightly, never pressed hard.",plain:"Before ba, the noon becomes a hidden meem.",ex:"مِن بَعْدِ",exT:"mim-ba‘di"},
+ {cat:"Noon & Meem",title:"Ikhfa Haqiqi",ar:"إِخْفَاء حَقِيقِي",letters:"ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك",body:"Before the remaining <b>15 letters</b>, noon is <b>hidden</b>: tongue approaches the next letter’s makhraj without touching, ghunnah sounds for <b>2 counts</b>.",plain:"Hide the noon and let the ghunnah sound through the nose.",ex:"مِن قَبْلِ",exT:"min(ghunnah) qabli"},
+ {cat:"Noon & Meem",title:"Meem Sakinah — 3 rules",ar:"أَحْكَام الْمِيم السَّاكِنَة",letters:"ب · م · …",body:"<b>Ikhfa Shafawi</b> before ba (hidden, ghunnah). <b>Idgham Shafawi</b> before meem (merge, ghunnah). <b>Izhar Shafawi</b> before everything else (clear — extra clear before waw and fa).",plain:"Meem sakinah has only three rules.",ex:"تَرْمِيهِم بِحِجَارَةٍ",exT:"tarmīhim biḥijārah"},
+ {cat:"Noon & Meem",title:"Ghunnah & its levels",ar:"الْغُنَّة",letters:"نّ مّ",body:"The nasal sound from the khayshoom, held <b>2 counts</b>. Strongest in mushaddad noon/meem (إِنَّ، ثُمَّ), then idgham, then ikhfa/iqlab, weakest in clear sakinah, absent in voweled noon/meem.",plain:"Ghunnah is always held for two counts.",ex:"إِنَّ اللَّهَ",exT:"inna Allāha"},
+ {cat:"Madd",title:"Madd Tabee‘i",ar:"مَدّ طَبِيعِي",letters:"ا و ي",body:"Natural madd: alif after fatha, waw after damma, ya after kasra — stretched <b>2 counts</b> when nothing follows.",plain:"Natural madd is two counts.",ex:"قَالَ يَقُولُ قِيلَ",exT:"qāla yaqūlu qīla"},
+ {cat:"Madd",title:"Madd Muttasil & Munfasil",ar:"مُتَّصِل وَمُنْفَصِل",letters:"ء",body:"Hamzah after madd in the <b>same word</b> (muttasil, جَاءَ) or <b>next word</b> (munfasil, بِمَا أُنزِلَ): stretch <b>4–5 counts</b>.",plain:"When hamzah follows, the madd becomes longer.",ex:"جَاءَ",exT:"jāāā’a"},
+ {cat:"Madd",title:"Madd Lazim",ar:"مَدّ لَازِم",letters:"ـّ ـْ",body:"Madd followed by a <b>permanent sukoon or shaddah</b> in the same word: always <b>6 counts</b>, stopping or continuing. Also in الم and other opening letters.",plain:"Lazim is always six counts — never less.",ex:"الضَّالِّينَ",exT:"aḍ-ḍāāāāāāllīn"},
+ {cat:"Madd",title:"Madd ‘Arid & Leen at stopping",ar:"عَارِض وَلِين",letters:"۝",body:"When you <b>stop</b> on a word, a madd or leen letter before the final letter may stretch <b>2, 4 or 6 counts</b>. Choose one and stay consistent.",plain:"At a stop, choose two, four, or six — and stay consistent.",ex:"الْعَالَمِينَ",exT:"al-‘ālamīn (stop)"},
+ {cat:"Madd",title:"Madd Badal & Silah",ar:"بَدَل وَصِلَة",letters:"آمَنَ · بِهِ",body:"<b>Badal</b>: hamzah before a madd letter (آمَنَ) — 2 counts. <b>Silah</b>: the pronoun هُ/هِ between two voweled letters is lengthened 2 counts (or 4–5 before hamzah).",plain:"Badal and silah are also types of madd.",ex:"آمَنَ الرَّسُولُ",exT:"āmana ar-rasūl"},
+ {cat:"Letters",title:"Qalqalah",ar:"الْقَلْقَلَة",letters:"ق ط ب ج د",body:"The 5 echo letters bounce when sakinah: <b>Sughra</b> mid-word (light), <b>Kubra</b> at stopping (strong), <b>Akbar</b> when mushaddad and stopping (strongest). Never add a full vowel.",plain:"Quṭbu jadd — a light echo when the letter is sakinah.",ex:"الْفَلَقْ",exT:"al-falaq (stop)"},
+ {cat:"Letters",title:"Laam Shamsi & Qamari",ar:"اللَّام الشَّمْسِيَّة وَالْقَمَرِيَّة",letters:"الشَّمْس · الْقَمَر",body:"Before <b>14 shamsi letters</b> the laam of ال is silent and the letter doubles. Before <b>14 qamari letters</b> the laam is pronounced clearly.",plain:"In shamsi the laam disappears; in qamari it is clear.",ex:"الشَّمْسُ وَالْقَمَرُ",exT:"ash-shamsu wal-qamar"},
+ {cat:"Letters",title:"Laam of Allah",ar:"لَام لَفْظ الْجَلَالَة",letters:"اللَّه",body:"The laam in <b>Allah</b> is <b>heavy</b> after fatha/damma (قَالَ اللَّهُ) and <b>light</b> after kasra (بِسْمِ اللَّهِ).",plain:"After kasra, the laam of Allah is light; otherwise it is heavy.",ex:"بِسْمِ اللَّهِ",exT:"bismi Allāh (light)"},
+ {cat:"Letters",title:"Raa — heavy & light",ar:"أَحْكَام الرَّاء",letters:"رَ رُ رِ رْ",body:"Raa with <b>fatha/damma = heavy</b>; with <b>kasra = light</b>. Sakinah raa follows the vowel before it, unless a heavy letter follows in the same word (مِرْصَادًا).",plain:"Heavy with fatha and damma, light with kasra.",ex:"رَبِّ · رِزْقًا",exT:"rabbi (heavy) · rizqan (light)"},
+ {cat:"Letters",title:"Heavy letters (Isti‘la)",ar:"حُرُوف الِاسْتِعْلَاء",letters:"خ ص ض غ ط ق ظ",body:"These <b>7 letters</b> are always pronounced <b>heavy</b> — back of tongue rises, mouth fills with sound. “Khuṣṣa ḍaghṭin qiẓ.”",plain:"These seven letters are always pronounced heavy.",ex:"الصِّرَاطَ",exT:"aṣ-ṣirāṭ"},
+ {cat:"Letters",title:"Idgham of similar letters",ar:"إِدْغَام الْمُتَمَاثِلَيْن",letters:"قُل لَّهُمْ",body:"Two <b>same letters</b> (first sakinah) merge: قُل لَّهُمْ. <b>Mutajanisayn</b>: same makhraj, different sifat (قَد تَّبَيَّنَ). <b>Mutaqaribayn</b>: close makharij (قُل رَّبِّ).",plain:"When similar letters meet, they merge.",ex:"قُل رَّبِّ زِدْنِي عِلْمًا",exT:"qur-rabbi zidnī ‘ilmā"},
+ {cat:"Letters",title:"Hamzatul Wasl & Qat‘",ar:"هَمْزَة الْوَصْل وَالْقَطْع",letters:"ٱ · أ",body:"<b>Wasl</b> (ٱ) is pronounced only when starting, dropped when continuing (بِسْمِ اللَّهِ). <b>Qat‘</b> (أ) is always pronounced (أَنْعَمْتَ).",plain:"Wasl drops when joined; qat‘ always remains.",ex:"اقْرَأْ بِاسْمِ رَبِّكَ",exT:"iqra’ bismi rabbik"},
+ {cat:"Stopping",title:"Waqf — how to stop",ar:"الْوَقْف",letters:"۝",body:"Stop with <b>sukoon</b> on the final letter. Tanween fatha becomes a long alif (عَلِيمًا → ‘alīmā). Round ta (ة) becomes ha (رَحْمَة → raḥmah). Never stop mid-meaning if you can avoid it.",plain:"When stopping, make the final letter sakinah.",ex:"إِنَّ اللَّهَ عَلِيمٌ حَكِيمٌ",exT:"…‘alīmun ḥakīm (stop)"},
+ {cat:"Stopping",title:"Waqf signs in the mushaf",ar:"عَلَامَات الْوَقْف",letters:"ۖ ۗ ۘ ۙ ۚ ۛ",body:"<b>ۖ</b> better to stop · <b>ۗ</b> better to continue · <b>ۘ</b> must stop · <b>ۙ</b> do not stop · <b>ۚ</b> stop or continue, both fine · <b>ۛ</b> stop at one of the two, not both.",plain:"These signs show where to stop and where to continue.",ex:"الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝",exT:"al-ḥamdu lillāhi rabbil-‘ālamīn"},
+ {cat:"Stopping",title:"Saktah, Ishmam & Rawm",ar:"السَّكْتَة وَالْإِشْمَام وَالرَّوْم",letters:"ۜ",body:"<b>Saktah</b>: a tiny pause without breath (4 places in Hafs, e.g. عِوَجًا ۜ قَيِّمًا). <b>Ishmam/Rawm</b>: hinting the final vowel with lips/soft voice when stopping — advanced, learn with a teacher.",plain:"Saktah: a brief pause without taking a breath.",ex:"عِوَجًا ۜ قَيِّمًا",exT:"‘iwajā (pause) qayyimā"},
+ {cat:"Foundations",title:"Makharij — 17 points",ar:"الْمَخَارِج",letters:"جوف · حلق · لسان · شفتان · خيشوم",body:"Every letter has an exact exit point: <b>jawf</b> (1), <b>throat</b> (3), <b>tongue</b> (10), <b>lips</b> (2), <b>nose</b> (1) = <b>17 makharij</b>. Correct makhraj is the foundation of all tajweed.",plain:"Every letter has its own makhraj — this is the foundation.",ex:"ع ح ه خ غ",exT:"throat letters"},
+ {cat:"Foundations",title:"Sifaat — characteristics",ar:"الصِّفَات",letters:"جهر · همس · شدة · رخاوة",body:"Letters also have qualities: <b>jahr/hams</b> (breath held/flowing), <b>shiddah/rikhwah</b> (sound blocked/flowing), isti‘la, itbaq, safeer (whistling), qalqalah, leen, inhiraf, takreer, tafashshi, istitalah.",plain:"Makhraj is the place; sifat is the character of the sound.",ex:"فَحَثَّهُ شَخْصٌ سَكَتَ",exT:"the 10 hams (breathy) letters"},
+ {cat:"Foundations",title:"Tafkheem & Tarqeeq",ar:"التَّفْخِيم وَالتَّرْقِيق",letters:"خ ص ض غ ط ق ظ",body:"<b>Heavy</b> pronunciation fills the mouth (back of tongue raised); <b>light</b> is thin. The 7 isti‘la letters are always heavy; raa and laam of Allah change with context; the rest stay light.",plain:"Heavy fills the mouth; light stays thin.",ex:"قَالَ · قِيلَ",exT:"qāla (heavy qaf) · qīla"},
+ {cat:"Foundations",title:"Levels of recitation speed",ar:"مَرَاتِب الْقِرَاءَة",letters:"تحقيق · تدوير · حدر",body:"<b>Tahqeeq</b>: slow, for learning. <b>Tadweer</b>: medium, everyday recitation. <b>Hadr</b>: fast, for memorized revision — rules must survive at every speed.",plain:"Slow for learning, medium for recitation, fast for revision.",ex:"وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا",exT:"wa rattilil-qur’āna tartīlā"}
+];
+var ruleFilter="All";
+function renderRuleFilters(){
+  var cats=["All","Noon & Meem","Madd","Letters","Stopping","Foundations"];
+  var box=document.getElementById("ruleFilters"); box.innerHTML="";
+  cats.forEach(function(c){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=c;
+    b.setAttribute("aria-pressed", ruleFilter===c?"true":"false");
+    b.onclick=function(){ ruleFilter=c; renderRuleFilters(); renderRules(); };
+    box.appendChild(b);
+  });
+}
+function renderRules(){
+  var q=(document.getElementById("ruleSearch").value||"").toLowerCase().trim();
+  var grid=document.getElementById("ruleGrid"); grid.innerHTML="";
+  var shown=0;
+  RULES.forEach(function(r){
+    if(ruleFilter!=="All" && r.cat!==ruleFilter) return;
+    var hay=(r.title+" "+r.cat+" "+r.letters+" "+r.body+" "+r.plain+" "+r.exT).toLowerCase().replace(/<[^>]+>/g,"");
+    if(q && hay.indexOf(q)===-1) return;
+    shown++;
+    var card=document.createElement("article");
+    card.className="card rule-card";
+    card.innerHTML='<div class="cat"></div><h3><span class="t"></span><span class="ar" lang="ar"></span></h3>'+
+      '<div class="letters ar" lang="ar"></div><p class="body"></p><p class="plain-line"></p>'+
+      '<div class="ex"><div><div class="ar" lang="ar"></div><small style="color:var(--muted)"></small></div>'+
+      '<button class="icon-btn" type="button" aria-label="Listen to example"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>';
+    card.querySelector(".cat").textContent=r.cat;
+    card.querySelector(".t").textContent=r.title;
+    card.querySelector("h3 .ar").textContent=r.ar;
+    card.querySelector(".letters").textContent=r.letters;
+    card.querySelector(".body").innerHTML=r.body;
+    card.querySelector(".plain-line").textContent=r.plain;
+    card.querySelector(".ex .ar").textContent=r.ex;
+    card.querySelector(".ex small").textContent=r.exT;
+    card.querySelector(".icon-btn").onclick=function(){ speak(r.ex,1); };
+    grid.appendChild(card);
+  });
+  document.getElementById("ruleEmpty").hidden = shown>0;
+}
+document.getElementById("ruleSearch").addEventListener("input",renderRules);
+
+/* ============ letters explorer ============ */
+var selectedLetter="ب";
+function letterTags(letter){
+  var tags=[];
+  tags.push(letter.zone+" — "+letter.makhraj);
+  if(has(ISTILA,letter.ar)) tags.push("Heavy (isti‘la) — always tafkheem");
+  else if(letter.ar==="ر") tags.push("Raa — heavy or light by context");
+  else if(letter.ar==="ل") tags.push("Light (except laam of Allah after fatha/damma)");
+  else tags.push("Light (tarqeeq)");
+  if(has(QALQALAH,letter.ar)) tags.push("Qalqalah letter (quṭbu jadd)");
+  if(has(THROAT,letter.ar)) tags.push("Throat letter — noon before it = Izhar");
+  if(has(IDGHAM_GHUNNAH,letter.ar)) tags.push("Idgham with ghunnah after noon");
+  if(has(IDGHAM_PLAIN,letter.ar)) tags.push("Idgham without ghunnah after noon");
+  if(letter.ar==="ب") tags.push("Iqlab after noon · Ikhfa Shafawi after meem");
+  if(has(SHAMSI,letter.ar)) tags.push("Shamsi — laam of ال silent before it");
+  else if(letter.ar!=="ء") tags.push("Qamari — laam of ال clear before it");
+  if(letter.ar==="ن"||letter.ar==="م") tags.push("Ghunnah letter (khayshoom)");
+  return tags;
+}
+function renderLetters(){
+  var grid=document.getElementById("lettersGrid"); grid.innerHTML="";
+  LETTERS.forEach(function(letter){
+    var b=document.createElement("button");
+    b.type="button";
+    b.setAttribute("aria-pressed", selectedLetter===letter.ar?"true":"false");
+    b.innerHTML='<span class="ar" lang="ar"></span><small></small>';
+    b.querySelector(".ar").textContent=letter.ar;
+    b.querySelector("small").textContent=letter.name.replace(/ \(.*\)/,"");
+    b.onclick=function(){ selectedLetter=letter.ar; renderLetters(); };
+    grid.appendChild(b);
+  });
+  var letter=L[selectedLetter];
+  var detail=document.getElementById("letterDetail");
+  detail.innerHTML='<div class="big ar" lang="ar"></div><div style="flex:1;min-width:240px"><h3></h3><p></p><div class="tags"></div></div>'+
+    '<div class="sound-row" style="margin-top:0"><button class="play-btn" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Hear it</button>'+
+    '<button class="btn" type="button" id="letterPractice">Practice with this letter</button></div>';
+  detail.querySelector(".big").textContent=letter.ar;
+  detail.querySelector("h3").textContent=letter.name+" — sound “"+letter.sound+"”";
+  detail.querySelector("p").textContent="Makhraj: "+letter.makhraj+". Example word: "+letter.word+" ("+letter.wordT+").";
+  var tagsBox=detail.querySelector(".tags");
+  letterTags(letter).forEach(function(t,i){
+    var s=document.createElement("span");
+    s.className="tag"+(i===0?" gold":""); s.textContent=t;
+    tagsBox.appendChild(s);
+  });
+  detail.querySelector(".play-btn").onclick=function(){ speak(letter.word,1); };
+  detail.querySelector("#letterPractice").onclick=function(){
+    if(letter.ar==="ا"){ setMode("madd"); }
+    else { state.mode="noon"; state.left="min"; state.right=letter.ar; renderLab(); }
+    document.getElementById("lab").scrollIntoView({behavior:"smooth"});
+  };
+}
+
+/* ============ makharij ============ */
+var ZONES=[
+ {id:"jawf",name:"Al-Jawf — empty space",ar:"الْجَوْف",pts:"1 point",desc:"Mouth and throat cavity — the madd letters live here.",points:[
+   ["Madd letters","ا و ي when they stretch (قَالَ، يَقُولُ، قِيلَ) — sound flows from the empty space, no tongue contact."]]},
+ {id:"halq",name:"Al-Halq — throat",ar:"الْحَلْق",pts:"3 points",desc:"Six throat letters — noon before them is always clear (Izhar).",points:[
+   ["Deepest throat","ء ه — hamzah and ha, from the very bottom of the throat."],
+   ["Middle throat","ع ح — ‘ayn and ḥa, squeezed in the middle."],
+   ["Nearest throat","غ خ — ghayn and kha, closest to the mouth."]]},
+ {id:"lisaan",name:"Al-Lisaan — tongue",ar:"اللِّسَان",pts:"10 points",desc:"The busiest area — 18 letters from different parts of the tongue.",points:[
+   ["Deepest back","ق — qaf against the soft palate; ك kaf just forward of it."],
+   ["Middle tongue","ج ش ي — jeem, sheen, ya against the roof of the mouth."],
+   ["Side edge","ض — dad, side of tongue against upper molars (unique to Arabic)."],
+   ["Front edge","ل — lam against the gum ridge."],
+   ["Tip + gum ridge","ن ر — noon and raa; noon carries ghunnah from the nose."],
+   ["Tip + teeth roots","ت د ط — ta, dal, heavy ta."],
+   ["Tip + teeth edges","ث ذ ظ — tha, dhal, heavy dha."],
+   ["Tip + lower teeth","س ز ص — seen, zay, sad: the whistling (safeer) letters."]]},
+ {id:"shafataan",name:"Ash-Shafataan — lips",ar:"الشَّفَتَان",pts:"2 points",desc:"Lip letters — meem sakinah rules happen here.",points:[
+   ["Inner lower lip + upper teeth","ف — fa."],
+   ["Both lips","ب م و — ba and meem with lips closed; waw with lips rounded."]]},
+ {id:"khayshoom",name:"Al-Khayshoom — nose",ar:"الْخَيْشُوم",pts:"1 point",desc:"The nasal passage — home of ghunnah.",points:[
+   ["Ghunnah","The humming sound of noon and meem, held 2 counts in ikhfa, iqlab, idgham and mushaddad نّ مّ."]]}
+];
+var selectedZone="halq";
+function renderZones(){
+  var grid=document.getElementById("zoneGrid"); grid.innerHTML="";
+  ZONES.forEach(function(z){
+    var b=document.createElement("button");
+    b.type="button"; b.className="zone";
+    b.setAttribute("aria-pressed", selectedZone===z.id?"true":"false");
+    b.innerHTML='<span class="pts"></span><h3></h3><span class="ar" lang="ar"></span><p></p>';
+    b.querySelector(".pts").textContent=z.pts;
+    b.querySelector("h3").textContent=z.name;
+    b.querySelector(".ar").textContent=z.ar;
+    b.querySelector("p").textContent=z.desc;
+    b.onclick=function(){ selectedZone=z.id; renderZones(); };
+    grid.appendChild(b);
+  });
+  var z=ZONES.filter(function(x){return x.id===selectedZone;})[0];
+  var detail=document.getElementById("zoneDetail");
+  detail.innerHTML="<h3></h3><ul></ul>";
+  detail.querySelector("h3").textContent=z.name+" — "+z.pts;
+  var ul=detail.querySelector("ul");
+  z.points.forEach(function(p){
+    var li=document.createElement("li");
+    li.innerHTML="<b></b> — <span></span>";
+    li.querySelector("b").textContent=p[0];
+    li.querySelector("span").textContent=p[1];
+    ul.appendChild(li);
+  });
+}
+
+/* ============ roadmap ============ */
+var ROAD=[
+ {t:"Letters & Makharij",d:"Learn to produce every letter from its correct place. Throat, tongue, lips — 17 points.",go:"makharij",label:"Open Makharij"},
+ {t:"Noon & Meem Sakinah",d:"Izhar, idgham, iqlab, ikhfa — the rules you will use most often.",go:"lab",mode:"noon",label:"Practice Noon Sakinah"},
+ {t:"Madd — elongation",d:"2, 4, 5, 6 counts. From natural madd to lazim, with the count trainer.",go:"lab",mode:"madd",label:"Practice Madd"},
+ {t:"Qalqalah, Laam & Raa",d:"Echo letters, shamsi/qamari, heavy/light raa — clarity of sound.",go:"lab",mode:"qalqalah",label:"Practice Qalqalah"},
+ {t:"Waqf — stopping",d:"Where to stop, how to stop, and what the mushaf signs mean.",go:"rules",label:"Read stopping rules"},
+ {t:"Fluency & quiz",d:"Random combinations and quizzes build both speed and recognition.",go:"quiz",label:"Take the quiz"}
+];
+function renderRoad(){
+  var grid=document.getElementById("roadGrid"); grid.innerHTML="";
+  ROAD.forEach(function(step,i){
+    var card=document.createElement("div");
+    card.className="card step";
+    card.innerHTML='<div class="num"></div><h3></h3><p></p><button type="button"></button>';
+    card.querySelector(".num").textContent=i+1;
+    card.querySelector("h3").textContent=step.t;
+    card.querySelector("p").textContent=step.d;
+    var b=card.querySelector("button");
+    b.textContent=step.label+" →";
+    b.onclick=function(){
+      if(step.mode) setMode(step.mode);
+      document.getElementById(step.go).scrollIntoView({behavior:"smooth"});
+    };
+    grid.appendChild(card);
+  });
+}
+
+/* ============ init ============ */
+renderLab();
+renderCounts();
+newQuizQuestion();
+renderRuleFilters();
+renderRules();
+renderLetters();
+renderZones();
+renderRoad();
+</script>
+</body>
+</html>

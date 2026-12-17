@@ -1,0 +1,1 @@
+{"description":"Interactive Tajweed practice website — rules, practice labs, recorded pronunciation, quiz.","engines":{"node":">=18"},"license":"All Rights Reserved","main":"server.js","name":"tajweed-practice","scripts":{"start":"node server.js"},"version":"1.0.0"}

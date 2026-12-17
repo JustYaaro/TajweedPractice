@@ -311,9 +311,275 @@
     nav.top a{padding:6px 8px;font-size:.84rem}
     section{scroll-margin-top:104px}
   }
+
+  /* ============================================================
+     Motion & polish layer — soft, springy, everywhere.
+     Everything here is transform/opacity only, so it stays
+     buttery on phones, and it all switches off for
+     prefers-reduced-motion at the bottom of this block.
+     ============================================================ */
+  :root{
+    --ease-out:cubic-bezier(.22,1,.36,1);
+    --ease-spring:cubic-bezier(.34,1.45,.64,1);
+    --shadow:0 14px 36px rgba(11,60,48,.10),0 2px 8px rgba(11,60,48,.06);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--shadow:0 14px 36px rgba(0,0,0,.38),0 2px 8px rgba(0,0,0,.25)}
+  }
+  ::selection{background:var(--gold-soft);color:var(--ink)}
+  html{scrollbar-width:thin;scrollbar-color:var(--green2) transparent}
+
+  /* faint geometric star lattice drifting very slowly behind everything */
+  body::before{
+    content:"";position:fixed;inset:-140px;z-index:0;pointer-events:none;
+    background:var(--green);opacity:.05;
+    -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cpath d='M36 6 L44 28 L66 36 L44 44 L36 66 L28 44 L6 36 L28 28 Z' fill='none' stroke='black'/%3E%3Ccircle cx='36' cy='36' r='4' fill='none' stroke='black'/%3E%3C/svg%3E");
+    mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cpath d='M36 6 L44 28 L66 36 L44 44 L36 66 L28 44 L6 36 L28 28 Z' fill='none' stroke='black'/%3E%3Ccircle cx='36' cy='36' r='4' fill='none' stroke='black'/%3E%3C/svg%3E");
+    -webkit-mask-size:72px 72px;mask-size:72px 72px;
+    animation:patternDrift 46s ease-in-out infinite alternate;
+  }
+  @keyframes patternDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(72px,36px,0)}}
+  .wrap{position:relative;z-index:1}
+
+  /* scroll progress */
+  #scrollProgress{
+    position:fixed;top:0;left:0;right:0;height:3px;z-index:90;pointer-events:none;
+    background:linear-gradient(90deg,var(--gold2),var(--green2));
+    transform:scaleX(0);transform-origin:0 50%;
+  }
+
+  /* nav */
+  nav.top{transition:box-shadow .35s ease,background .35s ease}
+  nav.top.scrolled{box-shadow:0 8px 28px rgba(11,60,48,.13)}
+  nav.top a{transition:background .25s ease,color .25s ease,transform .25s var(--ease-spring)}
+  nav.top a:hover{transform:translateY(-1px)}
+  nav.top a:active{transform:scale(.96)}
+  nav.top a.active{background:var(--green);color:#fff}
+  @media (prefers-color-scheme:dark){nav.top a.active{color:#06231b}}
+  nav.top .mark:hover{background:none;transform:none}
+
+  /* entrance + scroll reveal */
+  @keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .rise{animation:riseIn .95s var(--ease-out) backwards;animation-delay:var(--d,0ms)}
+  /* reveal targets stay fully visible until the observer fires just before
+     they enter the viewport — content is never hidden waiting for a scroll */
+  .reveal.in{animation:riseIn .9s var(--ease-out) backwards;animation-delay:var(--d,0ms)}
+  .reveal.no-anim{animation:none}
+  .sec-head h2::after{
+    content:"";display:block;width:56px;height:4px;border-radius:99px;margin-top:12px;
+    background:linear-gradient(90deg,var(--gold2),var(--green2));transform-origin:0 50%;
+  }
+  .sec-head.in h2::after{animation:lineGrow .9s var(--ease-out) .25s backwards}
+  @keyframes lineGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  /* hero */
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    .hero h1 em{
+      background:linear-gradient(90deg,var(--green),var(--gold2),var(--green2),var(--green));
+      background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
+      -webkit-text-fill-color:transparent;color:transparent;
+      animation:gradientShift 7s ease-in-out infinite;
+    }
+  }
+  @keyframes gradientShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  .hero-demo{transition:box-shadow .4s ease,transform .4s var(--ease-out)}
+  .hero-demo:hover{transform:translateY(-3px)}
+  .hero-demo::after{
+    content:"";position:absolute;width:190px;height:190px;border-radius:50%;
+    border:1.5px dashed var(--gold2);opacity:.35;top:-78px;right:-78px;pointer-events:none;
+    animation:spinSlow 44s linear infinite;
+  }
+  @keyframes spinSlow{to{transform:rotate(360deg)}}
+  .hero-demo .combo,.hero-demo .verdict{transition:opacity .34s ease,transform .34s var(--ease-out)}
+  .hero-demo.swapping .combo,.hero-demo.swapping .verdict{opacity:0;transform:translateY(10px) scale(.985)}
+  .hero-demo .box{animation:floaty 5.2s ease-in-out infinite alternate;box-shadow:0 8px 20px rgba(11,60,48,.08)}
+  .hero-demo .box:last-child{animation-delay:-2.6s}
+  @keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+  .hero-demo .plus{animation:pulsePlus 2.8s ease-in-out infinite}
+  @keyframes pulsePlus{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.22);opacity:1}}
+  .hero-dots{display:flex;gap:4px;justify-content:center;margin-top:16px;position:relative}
+  .hero-dots button{
+    min-height:0;border:none;background:none;padding:7px 3px;cursor:pointer;
+  }
+  .hero-dots button span{
+    display:block;width:9px;height:9px;border-radius:99px;background:var(--line);
+    transition:width .45s var(--ease-spring),background .3s ease;
+  }
+  .hero-dots button[aria-current="true"] span{width:28px;background:linear-gradient(90deg,var(--gold2),var(--green2))}
+  .hero-dots button:hover span{background:var(--green2)}
+  .stats b{font-variant-numeric:tabular-nums}
+
+  /* buttons: lift, press, shine */
+  .btn,.play-btn{
+    position:relative;overflow:hidden;isolation:isolate;
+    transition:transform .28s var(--ease-spring),box-shadow .28s ease,border-color .25s ease,background .25s ease;
+  }
+  .btn::after,.play-btn::after{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);
+    transform:translateX(-130%) skewX(-12deg);transition:transform .75s ease;
+  }
+  .btn:hover::after,.play-btn:hover::after{transform:translateX(130%) skewX(-12deg)}
+  .btn:hover,.play-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(11,93,78,.20)}
+  .btn:active,.play-btn:active{transform:translateY(0) scale(.965);box-shadow:0 4px 12px rgba(11,93,78,.16)}
+  .btn.primary,.play-btn:not(.ghost){background:linear-gradient(135deg,var(--green2),var(--green))}
+  .btn svg,.play-btn svg{transition:transform .3s var(--ease-spring)}
+  .btn:hover svg,.play-btn:hover svg{transform:scale(1.14)}
+  .spin-once svg{animation:spinOnce .65s var(--ease-out)}
+  @keyframes spinOnce{to{transform:rotate(360deg)}}
+  /* while a recorded clip is playing, its button breathes */
+  button.playing{animation:ringPulse 1.25s ease-out infinite}
+  button.playing svg{animation:eqBounce .42s ease-in-out infinite alternate}
+  @keyframes ringPulse{
+    0%{box-shadow:0 0 0 0 rgba(14,122,100,.38)}
+    100%{box-shadow:0 0 0 16px rgba(14,122,100,0)}
+  }
+  @keyframes eqBounce{from{transform:scale(1)}to{transform:scale(1.28)}}
+  .icon-btn{transition:transform .28s var(--ease-spring),border-color .25s ease,background .25s ease,box-shadow .28s ease}
+  .icon-btn:hover{transform:translateY(-2px) scale(1.06);border-color:var(--green2);box-shadow:0 10px 22px rgba(11,93,78,.18)}
+  .icon-btn:active{transform:scale(.92)}
+
+  /* tabs, chips, letters */
+  .mode-tabs button,.filter-chips button{
+    transition:transform .28s var(--ease-spring),background .25s ease,color .25s ease,border-color .25s ease,box-shadow .28s ease;
+  }
+  .mode-tabs button:hover,.filter-chips button:hover{transform:translateY(-2px);border-color:var(--green2);color:var(--ink)}
+  .mode-tabs button:active,.filter-chips button:active{transform:scale(.95)}
+  .mode-tabs button[aria-selected="true"],.filter-chips button[aria-pressed="true"]{
+    background:linear-gradient(135deg,var(--green2),var(--green));
+    box-shadow:0 10px 22px rgba(11,93,78,.24);
+  }
+  .tab-pop{animation:popIn .5s var(--ease-spring)}
+  @keyframes popIn{0%{transform:scale(.9)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+  .chip,.letter-btn,.letters-grid button,.zone{
+    transition:transform .28s var(--ease-spring),border-color .25s ease,background .25s ease,box-shadow .28s ease;
+  }
+  .chip:hover,.letter-btn:hover,.letters-grid button:hover{transform:translateY(-3px);border-color:var(--green2);box-shadow:0 10px 20px rgba(11,60,48,.12)}
+  .chip:active,.letter-btn:active,.letters-grid button:active,.zone:active{transform:scale(.94)}
+  .chip[aria-pressed="true"],.letter-btn[aria-pressed="true"],.letters-grid button[aria-pressed="true"]{
+    background:linear-gradient(145deg,var(--gold-soft),var(--card));
+    box-shadow:0 8px 18px rgba(184,134,11,.20),inset 0 0 0 1px var(--gold2);
+    animation:popIn .45s var(--ease-spring);
+  }
+  .zone:hover{transform:translateY(-3px);border-color:var(--green2);box-shadow:var(--shadow)}
+  .zone[aria-pressed="true"]{box-shadow:0 10px 24px rgba(184,134,11,.18);animation:popIn .45s var(--ease-spring)}
+  /* staggered entrance when a fresh set of options appears */
+  .stagger-in>*,.stagger-in .chip{animation:chipIn .55s var(--ease-out) backwards;animation-delay:calc(min(var(--i,0),26)*24ms)}
+  .stagger-in .letter-btn{animation:chipIn .5s var(--ease-out) backwards;animation-delay:calc(min(var(--i,0),26)*20ms)}
+  @keyframes chipIn{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+  #todayList .chip{animation:chipIn .55s var(--ease-spring) backwards;animation-delay:calc(var(--i,0)*80ms)}
+
+  /* lab answer: every new combination lands softly */
+  .answer-anim .combined{animation:answerIn .6s var(--ease-out) backwards}
+  .answer-anim .read-guide{animation:answerIn .6s var(--ease-out) .08s backwards}
+  .answer-anim .rule-badge{animation:badgePop .7s var(--ease-spring) .1s backwards}
+  .answer-anim .steps li{animation:stepIn .55s var(--ease-out) backwards;animation-delay:calc(140ms + var(--i,0)*95ms)}
+  .answer-anim .tipbox{animation:stepIn .55s var(--ease-out) .3s backwards}
+  .answer-anim .mistake{animation:stepIn .55s var(--ease-out) .42s backwards}
+  .answer-anim .example-line{animation:answerIn .6s var(--ease-out) .5s backwards}
+  @keyframes answerIn{from{opacity:.12;transform:translateY(11px)}to{opacity:1;transform:none}}
+  @keyframes badgePop{0%{opacity:0;transform:scale(.82) translateY(10px)}60%{opacity:1;transform:scale(1.045)}100%{opacity:1;transform:scale(1)}}
+  @keyframes stepIn{from{opacity:.12;transform:translateX(-11px)}to{opacity:1;transform:none}}
+  .rule-badge{background:linear-gradient(150deg,var(--green-soft),var(--card))}
+  .combined .hl{transition:background .3s ease}
+  .example-line{transition:border-color .3s ease,transform .3s var(--ease-out)}
+  .example-line:hover{border-color:var(--green2);transform:translateY(-2px)}
+  .seg{box-shadow:inset 0 1px 4px rgba(11,60,48,.08)}
+  .seg button{transition:background .25s ease,color .25s ease,transform .2s var(--ease-spring)}
+  .seg button:active{transform:scale(.93)}
+
+  /* recorder + count trainer */
+  .tool{transition:transform .35s var(--ease-out),box-shadow .35s ease}
+  .tool:hover{transform:translateY(-3px)}
+  .rec-dot.live{animation:recRing 1.15s ease-out infinite}
+  @keyframes recRing{0%{box-shadow:0 0 0 0 rgba(179,64,46,.45);opacity:1}100%{box-shadow:0 0 0 13px rgba(179,64,46,0);opacity:.75}}
+  .count-dots span{transition:background .3s ease,color .3s ease,border-color .3s ease,transform .35s var(--ease-spring),box-shadow .3s ease}
+  .count-dots span.on{transform:scale(1.16);box-shadow:0 10px 20px rgba(11,93,78,.28);animation:dotPop .45s var(--ease-spring)}
+  @keyframes dotPop{0%{transform:scale(.7)}60%{transform:scale(1.3)}100%{transform:scale(1.16)}}
+
+  /* quiz */
+  .progress i{
+    position:relative;overflow:hidden;
+    background:linear-gradient(90deg,var(--green),var(--green2),var(--gold2));
+    transition:width .75s var(--ease-out);
+  }
+  .progress i::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);
+    animation:shimmer 1.9s ease-in-out infinite;
+  }
+  @keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+  .score-pill{transition:transform .3s var(--ease-spring)}
+  .score-pill.pop{animation:popIn .5s var(--ease-spring)}
+  .quiz-q.q-anim{animation:answerIn .6s var(--ease-out) backwards}
+  .quiz-q .ar{text-shadow:0 10px 30px rgba(11,93,78,.14)}
+  .quiz-opts button{
+    animation:chipIn .55s var(--ease-out) backwards;animation-delay:calc(var(--i,0)*75ms);
+    transition:transform .28s var(--ease-spring),border-color .25s ease,background .25s ease,box-shadow .28s ease;
+  }
+  .quiz-opts button:not(:disabled):hover{transform:translateY(-3px);border-color:var(--green2);box-shadow:0 12px 24px rgba(11,60,48,.13)}
+  .quiz-opts button:not(:disabled):active{transform:scale(.97)}
+  .quiz-opts button.correct{animation:popIn .55s var(--ease-spring);box-shadow:0 10px 24px rgba(14,122,100,.22)}
+  .quiz-opts button.wrong{animation:shake .45s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+  .quiz-feedback.show{animation:feedbackIn .55s var(--ease-spring) backwards}
+  @keyframes feedbackIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+
+  /* rules library */
+  .search-box input{transition:border-color .25s ease,box-shadow .3s ease,transform .3s var(--ease-out)}
+  .search-box input:focus{border-color:var(--green2);box-shadow:0 0 0 5px var(--green-soft),0 12px 26px rgba(11,60,48,.10);outline:none;transform:translateY(-1px)}
+  .search-box svg{transition:color .25s ease,transform .3s var(--ease-spring)}
+  .search-box:focus-within svg{color:var(--green);transform:translateY(-50%) scale(1.15)}
+  .rule-card{transition:transform .38s var(--ease-out),box-shadow .38s ease,border-color .3s ease}
+  .rule-card:hover{transform:translateY(-5px);border-color:var(--green2);box-shadow:0 22px 44px rgba(11,60,48,.14)}
+  .rule-card .letters{transition:letter-spacing .4s var(--ease-out)}
+  .rule-card:hover .letters{letter-spacing:.14em}
+  .rule-card .ex{transition:border-color .3s ease,background .3s ease}
+  .rule-card:hover .ex{border-color:var(--gold2)}
+
+  /* letters + makharij detail */
+  .letter-detail .big{text-shadow:0 14px 34px rgba(11,93,78,.18)}
+  .detail-anim .big{animation:badgePop .7s var(--ease-spring) backwards}
+  .detail-anim h3,.detail-anim p{animation:answerIn .55s var(--ease-out) .08s backwards}
+  .detail-anim .tag{animation:tagIn .5s var(--ease-spring) backwards;animation-delay:calc(140ms + var(--i,0)*60ms)}
+  @keyframes tagIn{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+  .tag{transition:transform .25s var(--ease-spring),border-color .25s ease}
+  .tag:hover{transform:translateY(-2px)}
+  .zone-detail li{animation:stepIn .5s var(--ease-out) backwards;animation-delay:calc(var(--i,0)*75ms)}
+  .zone-detail h3{animation:answerIn .5s var(--ease-out) backwards}
+
+  /* roadmap */
+  .road .step{transition:transform .38s var(--ease-out),box-shadow .38s ease,border-color .3s ease}
+  .road .step:hover{transform:translateY(-5px);border-color:var(--green2);box-shadow:0 22px 44px rgba(11,60,48,.14)}
+  .road .num{background:linear-gradient(135deg,var(--green2),var(--green));box-shadow:0 8px 18px rgba(11,93,78,.26);transition:transform .35s var(--ease-spring)}
+  .road .step:hover .num{transform:scale(1.14) rotate(-6deg)}
+  .road button{transition:transform .3s var(--ease-spring),color .25s ease}
+  .road button:hover{transform:translateX(5px)}
+
+  /* toast + footer */
+  .voice-toast{
+    transition:opacity .35s ease,transform .5s var(--ease-spring);
+    transform:translateX(-50%) translateY(18px) scale(.94);
+    backdrop-filter:blur(8px);
+  }
+  .voice-toast.show{transform:translateX(-50%) translateY(0) scale(1)}
+  footer .ar{display:inline-block;animation:floaty 6s ease-in-out infinite alternate}
+
+  /* reduced motion: everything settles instantly, nothing hidden */
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{
+      animation-duration:.01ms !important;animation-iteration-count:1 !important;
+      animation-delay:0ms !important;transition-duration:.01ms !important;transition-delay:0ms !important;
+    }
+    .reveal{opacity:1;transform:none}
+    .hero-demo .box,.hero-demo .plus,footer .ar{animation:none}
+  }
 </style>
 </head>
 <body>
+<div id="scrollProgress" aria-hidden="true"></div>
 
 <nav class="top" aria-label="Sections">
   <div class="inner">
@@ -331,33 +597,34 @@
 
   <header class="hero">
     <div>
-      <h1>What happens when <em>this letter</em> comes next?</h1>
-      <p class="lead">Pick a word in the first box, pick the next letter in the second — and instantly see what happens. <b>The rule, how to pronounce it, and the sound — all in one place.</b></p>
-      <div class="hero-cta">
+      <h1 class="rise">What happens when <em>this letter</em> comes next?</h1>
+      <p class="lead rise" style="--d:110ms">Pick a word in the first box, pick the next letter in the second — and instantly see what happens. <b>The rule, how to pronounce it, and the sound — all in one place.</b></p>
+      <div class="hero-cta rise" style="--d:220ms">
         <a class="btn primary" href="#lab">Start practicing</a>
         <a class="btn" href="#quiz">Take the quiz</a>
       </div>
-      <div class="stats">
-        <div><b>6</b>practice labs</div>
-        <div><b>28</b>letters to explore</div>
-        <div><b>17</b>makharij points</div>
-        <div><b>25+</b>rules explained</div>
+      <div class="stats rise" style="--d:330ms">
+        <div><b data-count="6">6</b>practice labs</div>
+        <div><b data-count="28">28</b>letters to explore</div>
+        <div><b data-count="17">17</b>makharij points</div>
+        <div><b data-count="25" data-suffix="+">25+</b>rules explained</div>
       </div>
     </div>
-    <div class="hero-demo" aria-label="Example: noon sakinah followed by ba gives iqlab">
+    <div class="hero-demo rise" id="heroDemo" style="--d:180ms" aria-label="Live example of a tajweed rule — it cycles through Iqlab, Ikhfa, Idgham and Izhar">
       <div class="combo">
-        <div class="box ar" lang="ar">مِنْ</div>
+        <div class="box ar" lang="ar" id="heroBox1">مِنْ</div>
         <div class="plus">+</div>
-        <div class="box ar" lang="ar">بَعْدِ</div>
+        <div class="box ar" lang="ar" id="heroBox2">بَعْدِ</div>
       </div>
       <div class="verdict">
-        <div class="rule">Iqlab <span class="ar" lang="ar">إِقْلَاب</span></div>
-        <p>Noon turns into a hidden Meem with ghunnah: “mim-ba‘di”</p>
+        <div class="rule"><span id="heroRuleName">Iqlab</span> <span class="ar" lang="ar" id="heroRuleAr">إِقْلَاب</span></div>
+        <p id="heroDesc">Noon turns into a hidden Meem with ghunnah: “mim-ba‘di”</p>
         <button class="play-btn" id="heroPlay" type="button" style="margin-top:14px;white-space:nowrap;font-size:.95rem">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
           Hear it with tajweed
         </button>
       </div>
+      <div class="hero-dots" id="heroDots"></div>
     </div>
   </header>
 
@@ -755,6 +1022,7 @@ function voiceToast(html){
 }
 function speakFallback(text, times){
   if(!("speechSynthesis" in window)){
+    clearPlaying();
     voiceToast("The sound could not play — check your volume, then tap again.");
     return;
   }
@@ -767,7 +1035,7 @@ function speakFallback(text, times){
     u.lang = arVoice ? arVoice.lang : "ar-SA";
     if(arVoice) u.voice = arVoice;
     u.rate = 0.72;
-    u.onend = function(){ done++; if(done<n) setTimeout(once,350); };
+    u.onend = function(){ done++; if(done<n) setTimeout(once,350); else clearPlaying(); };
     window.speechSynthesis.speak(u);
   })();
 }
@@ -776,6 +1044,7 @@ function speak(text, times){
   voiceText = text;
   voiceLeft = times||1;
   var seq = ++voiceSeq;
+  markPlaying();
   if(voiceAudio){ voiceAudio.pause(); voiceAudio = null; }
   if("speechSynthesis" in window) window.speechSynthesis.cancel();
   var note = document.getElementById("soundNote");
@@ -802,6 +1071,7 @@ function speak(text, times){
         if(seq!==voiceSeq) return;
         voiceLeft--;
         if(voiceLeft>0) setTimeout(playOnce, 380);
+        else clearPlaying();
       };
       a.onerror = function(){
         URL.revokeObjectURL(url);
@@ -1135,12 +1405,14 @@ var MODE_META = {
   raa:{l:"Box 1 — Raa situation", ls:"Raa with its vowel, or sakinah", r:"Box 2 — what follows the raa?", rs:"Matters most when raa is sakinah after kasra", type:"scenarios"}
 };
 
-function renderModes(){
+var lastLabMode = null;
+function renderModes(modeChanged){
   var box=document.getElementById("modeTabs"); box.innerHTML="";
   MODES.forEach(function(m){
     var b=document.createElement("button");
     b.type="button"; b.setAttribute("role","tab");
     b.setAttribute("aria-selected", state.mode===m.id ? "true":"false");
+    if(modeChanged && state.mode===m.id) b.className="tab-pop";
     b.textContent=m.label;
     b.onclick=function(){ setMode(m.id); };
     box.appendChild(b);
@@ -1155,7 +1427,8 @@ function setMode(id){
   renderLab();
 }
 function renderLab(){
-  renderModes();
+  var modeChanged = lastLabMode !== state.mode;
+  renderModes(modeChanged);
   var meta=MODE_META[state.mode];
   document.getElementById("leftLabel").textContent=meta.l;
   document.getElementById("leftSub").textContent=meta.ls;
@@ -1163,9 +1436,11 @@ function renderLab(){
   document.getElementById("rightSub").textContent=meta.rs;
 
   var lo=document.getElementById("leftOptions"); lo.innerHTML="";
-  LEFT[state.mode].forEach(function(item){
+  lo.className = "chip-row" + (modeChanged ? " stagger-in" : "");
+  LEFT[state.mode].forEach(function(item,idx){
     var b=document.createElement("button");
     b.type="button"; b.className="chip";
+    b.style.setProperty("--i", idx);
     b.setAttribute("aria-pressed", state.left===item.id?"true":"false");
     b.innerHTML='<span class="ar" lang="ar"></span><small></small>';
     b.querySelector(".ar").textContent=item.ar;
@@ -1175,12 +1450,14 @@ function renderLab(){
   });
 
   var ro=document.getElementById("rightOptions"); ro.innerHTML="";
+  ro.className = modeChanged ? "stagger-in" : "";
   if(meta.type==="letters"){
     var grid=document.createElement("div"); grid.className="letter-grid";
-    LETTERS.forEach(function(letter){
+    LETTERS.forEach(function(letter,idx){
       if(letter.ar==="ا") return; /* hamzah covers the throat start */
       var b=document.createElement("button");
       b.type="button"; b.className="letter-btn";
+      b.style.setProperty("--i", idx);
       b.setAttribute("aria-pressed", state.right===letter.ar?"true":"false");
       b.setAttribute("aria-label", letter.name+" — "+letter.word);
       b.innerHTML='<span class="ar" lang="ar"></span><small></small>';
@@ -1200,9 +1477,10 @@ function renderLab(){
     ro.appendChild(note);
   } else {
     var row=document.createElement("div"); row.className="chip-row";
-    RIGHT_SCENARIOS[state.mode].forEach(function(s){
+    RIGHT_SCENARIOS[state.mode].forEach(function(s,idx){
       var b=document.createElement("button");
       b.type="button"; b.className="chip";
+      b.style.setProperty("--i", idx);
       b.setAttribute("aria-pressed", state.right===s.id?"true":"false");
       b.innerHTML='<span class="ar" lang="ar"></span><small></small>';
       b.querySelector(".ar").textContent=s.ar;
@@ -1221,14 +1499,24 @@ function renderLab(){
   document.getElementById("ruleAr").textContent=ans.ruleAr;
   document.getElementById("ruleCount").textContent=ans.count;
   var steps=document.getElementById("howSteps"); steps.innerHTML="";
-  ans.steps.forEach(function(s){ var li=document.createElement("li"); li.textContent=s; steps.appendChild(li); });
+  ans.steps.forEach(function(s,idx){
+    var li=document.createElement("li");
+    li.textContent=s; li.style.setProperty("--i", idx);
+    steps.appendChild(li);
+  });
   document.getElementById("mouthTip").textContent=ans.tip;
   document.getElementById("mistake").textContent=ans.mistake;
   document.getElementById("exampleAr").textContent=ans.ex;
   document.getElementById("exampleRef").textContent="Qur’an example — "+ans.exRef;
+  /* replay the soft landing for the new answer */
+  var ansEl=document.querySelector(".answer");
+  ansEl.classList.remove("answer-anim");
+  void ansEl.offsetWidth;
+  ansEl.classList.add("answer-anim");
+  lastLabMode = state.mode;
 }
 
-document.getElementById("heroPlay").onclick=function(){ speak("مِمْ بَعْدِ",2); };
+document.getElementById("heroPlay").onclick=function(){ playHeroExample(); };
 document.getElementById("playBtn").onclick=function(){ if(currentAnswer) speak(currentAnswer.speak,1); };
 document.getElementById("repeatBtn").onclick=function(){ if(currentAnswer) speak(currentAnswer.speak,3); };
 document.getElementById("examplePlay").onclick=function(){ if(currentAnswer) speak(currentAnswer.ex,1); };
@@ -1250,13 +1538,18 @@ function randomCombo(){
   }
   renderLab();
 }
-document.getElementById("randomBtn").onclick=randomCombo;
+document.getElementById("randomBtn").onclick=function(){
+  this.classList.remove("spin-once");
+  void this.offsetWidth;
+  this.classList.add("spin-once");
+  randomCombo();
+};
 document.getElementById("todayBtn").onclick=function(){
   var list=document.getElementById("todayList"); list.innerHTML="";
   for(var i=0;i<5;i++){
-    (function(){
+    (function(idx){
       var modes=["noon","meem","laam","madd","qalqalah"];
-      var mode=modes[i%modes.length];
+      var mode=modes[idx%modes.length];
       var lefts=LEFT[mode];
       var left=lefts[Math.floor(Math.random()*lefts.length)];
       var right, label;
@@ -1271,12 +1564,13 @@ document.getElementById("todayBtn").onclick=function(){
       }
       var b=document.createElement("button");
       b.type="button"; b.className="chip";
+      b.style.setProperty("--i", idx);
       b.innerHTML='<span class="ar" lang="ar"></span><small></small>';
       b.querySelector(".ar").textContent=label;
       b.querySelector("small").textContent=MODES.filter(function(m){return m.id===mode;})[0].label;
       b.onclick=function(){ state.mode=mode; state.left=left.id; state.right=right; renderLab(); document.getElementById("lab").scrollIntoView({behavior:"smooth"}); };
       list.appendChild(b);
-    })();
+    })(i);
   }
 };
 
@@ -1382,10 +1676,15 @@ function newQuizQuestion(){
     "The laam of ال comes before "+letter.name+" ("+letter.ar+"). Shamsi or qamari?";
   var opts=shuffle(QUIZ_POOLS[fam]).slice(0,4);
   if(opts.indexOf(ans.rule)===-1){ opts[0]=ans.rule; opts=shuffle(opts); }
+  var qEl=document.querySelector(".quiz-q");
+  qEl.classList.remove("q-anim");
+  void qEl.offsetWidth;
+  qEl.classList.add("q-anim");
   var box=document.getElementById("quizOpts"); box.innerHTML="";
-  opts.forEach(function(opt){
+  opts.forEach(function(opt,idx){
     var b=document.createElement("button");
     b.type="button"; b.textContent=opt;
+    b.style.setProperty("--i", idx);
     b.onclick=function(){ answerQuiz(b,opt); };
     box.appendChild(b);
   });
@@ -1404,7 +1703,11 @@ function answerQuiz(btn,opt){
     else if(buttons[i]===btn) buttons[i].classList.add("wrong");
   }
   if(correct){ quiz.score++; quiz.streak++; } else { quiz.streak=0; }
-  document.getElementById("quizScore").textContent="Score "+quiz.score+" · Streak "+quiz.streak;
+  var pill=document.getElementById("quizScore");
+  pill.textContent="Score "+quiz.score+" · Streak "+quiz.streak;
+  pill.classList.remove("pop");
+  void pill.offsetWidth;
+  pill.classList.add("pop");
   var fb=document.getElementById("quizFeedback");
   fb.className="quiz-feedback show "+(correct?"good":"bad");
   fb.innerHTML="<strong></strong><p></p>";
@@ -1424,6 +1727,10 @@ document.getElementById("quizNext").onclick=function(){
       (quiz.score>=9?"Excellent — now try harder combinations in the Practice Lab.":quiz.score>=6?"Good progress — review the rules you missed in the library below.":"Keep going — start with the Noon Sakinah lab, then take the quiz again.");
     document.getElementById("quizOpts").innerHTML="";
     document.getElementById("quizFeedback").className="quiz-feedback";
+    var qEl=document.querySelector(".quiz-q");
+    qEl.classList.remove("q-anim");
+    void qEl.offsetWidth;
+    qEl.classList.add("q-anim");
     this.hidden=true;
     return;
   }
@@ -1473,11 +1780,11 @@ function renderRuleFilters(){
     var b=document.createElement("button");
     b.type="button"; b.textContent=c;
     b.setAttribute("aria-pressed", ruleFilter===c?"true":"false");
-    b.onclick=function(){ ruleFilter=c; renderRuleFilters(); renderRules(); };
+    b.onclick=function(){ ruleFilter=c; renderRuleFilters(); renderRules(true); };
     box.appendChild(b);
   });
 }
-function renderRules(){
+function renderRules(animate){
   var q=(document.getElementById("ruleSearch").value||"").toLowerCase().trim();
   var grid=document.getElementById("ruleGrid"); grid.innerHTML="";
   var shown=0;
@@ -1501,11 +1808,16 @@ function renderRules(){
     card.querySelector(".ex .ar").textContent=r.ex;
     card.querySelector(".ex small").textContent=r.exT;
     card.querySelector(".icon-btn").onclick=function(){ speak(r.ex,1); };
+    if(animate){
+      card.classList.add("reveal");
+      card.style.setProperty("--d", (Math.min(shown-1,11)*55)+"ms");
+    }
     grid.appendChild(card);
+    if(animate) observeReveal(card);
   });
   document.getElementById("ruleEmpty").hidden = shown>0;
 }
-document.getElementById("ruleSearch").addEventListener("input",renderRules);
+document.getElementById("ruleSearch").addEventListener("input",function(){ renderRules(false); });
 
 /* ============ letters explorer ============ */
 var selectedLetter="ب";
@@ -1526,18 +1838,25 @@ function letterTags(letter){
   if(letter.ar==="ن"||letter.ar==="م") tags.push("Ghunnah letter (khayshoom)");
   return tags;
 }
+var lettersRenderedOnce = false;
 function renderLetters(){
   var grid=document.getElementById("lettersGrid"); grid.innerHTML="";
-  LETTERS.forEach(function(letter){
+  LETTERS.forEach(function(letter,idx){
     var b=document.createElement("button");
     b.type="button";
+    if(!lettersRenderedOnce){
+      b.classList.add("reveal");
+      b.style.setProperty("--d", (Math.min(idx,20)*28)+"ms");
+    }
     b.setAttribute("aria-pressed", selectedLetter===letter.ar?"true":"false");
     b.innerHTML='<span class="ar" lang="ar"></span><small></small>';
     b.querySelector(".ar").textContent=letter.ar;
     b.querySelector("small").textContent=letter.name.replace(/ \(.*\)/,"");
     b.onclick=function(){ selectedLetter=letter.ar; renderLetters(); };
     grid.appendChild(b);
+    if(!lettersRenderedOnce) observeReveal(b);
   });
+  lettersRenderedOnce = true;
   var letter=L[selectedLetter];
   var detail=document.getElementById("letterDetail");
   detail.innerHTML='<div class="big ar" lang="ar"></div><div style="flex:1;min-width:240px"><h3></h3><p></p><div class="tags"></div></div>'+
@@ -1550,8 +1869,12 @@ function renderLetters(){
   letterTags(letter).forEach(function(t,i){
     var s=document.createElement("span");
     s.className="tag"+(i===0?" gold":""); s.textContent=t;
+    s.style.setProperty("--i", i);
     tagsBox.appendChild(s);
   });
+  detail.classList.remove("detail-anim");
+  void detail.offsetWidth;
+  detail.classList.add("detail-anim");
   detail.querySelector(".play-btn").onclick=function(){ speak(letter.word,1); };
   detail.querySelector("#letterPractice").onclick=function(){
     if(letter.ar==="ا"){ setMode("madd"); }
@@ -1584,11 +1907,16 @@ var ZONES=[
    ["Ghunnah","The humming sound of noon and meem, held 2 counts in ikhfa, iqlab, idgham and mushaddad نّ مّ."]]}
 ];
 var selectedZone="halq";
+var zonesRenderedOnce = false;
 function renderZones(){
   var grid=document.getElementById("zoneGrid"); grid.innerHTML="";
-  ZONES.forEach(function(z){
+  ZONES.forEach(function(z,idx){
     var b=document.createElement("button");
     b.type="button"; b.className="zone";
+    if(!zonesRenderedOnce){
+      b.classList.add("reveal");
+      b.style.setProperty("--d", (idx*90)+"ms");
+    }
     b.setAttribute("aria-pressed", selectedZone===z.id?"true":"false");
     b.innerHTML='<span class="pts"></span><h3></h3><span class="ar" lang="ar"></span><p></p>';
     b.querySelector(".pts").textContent=z.pts;
@@ -1597,14 +1925,17 @@ function renderZones(){
     b.querySelector("p").textContent=z.desc;
     b.onclick=function(){ selectedZone=z.id; renderZones(); };
     grid.appendChild(b);
+    if(!zonesRenderedOnce) observeReveal(b);
   });
+  zonesRenderedOnce = true;
   var z=ZONES.filter(function(x){return x.id===selectedZone;})[0];
   var detail=document.getElementById("zoneDetail");
   detail.innerHTML="<h3></h3><ul></ul>";
   detail.querySelector("h3").textContent=z.name+" — "+z.pts;
   var ul=detail.querySelector("ul");
-  z.points.forEach(function(p){
+  z.points.forEach(function(p,idx){
     var li=document.createElement("li");
+    li.style.setProperty("--i", idx);
     li.innerHTML="<b></b> — <span></span>";
     li.querySelector("b").textContent=p[0];
     li.querySelector("span").textContent=p[1];
@@ -1625,7 +1956,8 @@ function renderRoad(){
   var grid=document.getElementById("roadGrid"); grid.innerHTML="";
   ROAD.forEach(function(step,i){
     var card=document.createElement("div");
-    card.className="card step";
+    card.className="card step reveal";
+    card.style.setProperty("--d", (i*85)+"ms");
     card.innerHTML='<div class="num"></div><h3></h3><p></p><button type="button"></button>';
     card.querySelector(".num").textContent=i+1;
     card.querySelector("h3").textContent=step.t;
@@ -1640,15 +1972,187 @@ function renderRoad(){
   });
 }
 
+/* ============ motion engine ============ */
+var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* scroll reveal */
+var revealObserver = null;
+function observeReveal(el){
+  if(reducedMotion || !("IntersectionObserver" in window)){
+    el.classList.add("in");
+    return;
+  }
+  if(!revealObserver){
+    revealObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.05, rootMargin:"0px 0px 150px 0px"});
+  }
+  revealObserver.observe(el);
+}
+
+/* the button that started the current clip breathes while it plays */
+var lastClickedBtn = null, playingBtn = null;
+document.addEventListener("click", function(e){
+  lastClickedBtn = e.target && e.target.closest ? e.target.closest("button") : null;
+}, true);
+function markPlaying(){
+  clearPlaying();
+  if(lastClickedBtn && document.contains(lastClickedBtn)){
+    playingBtn = lastClickedBtn;
+    playingBtn.classList.add("playing");
+  }
+}
+function clearPlaying(){
+  if(playingBtn) playingBtn.classList.remove("playing");
+  playingBtn = null;
+}
+
+/* hero demo cycles through the four noon-sakinah rules; each speak form is
+   the exact recorded clip from the lab (idgham written merged, as it sounds) */
+var HERO_EXAMPLES = [
+  {box1:"مِنْ", box2:"بَعْدِ", rule:"Iqlab", ruleAr:"إِقْلَاب",
+   desc:"Noon turns into a hidden Meem with ghunnah: “mim-ba‘di”", speak:"مِمْ بَعْدِ"},
+  {box1:"مِنْ", box2:"قَبْلِ", rule:"Ikhfa Haqiqi", ruleAr:"إِخْفَاء حَقِيقِي",
+   desc:"Noon hides before Qaf — the ghunnah hums for 2 counts: “min(ghunnah) qabli”", speak:"مِنْ قَبْلِ"},
+  {box1:"مَنْ", box2:"يَقُولُ", rule:"Idgham with Ghunnah", ruleAr:"إِدْغَام بِغُنَّة",
+   desc:"Noon melts into Ya, keeping the ghunnah: “may-yaqūl”", speak:"\u0645\u064e\u064a\u0651\u064e\u0642\u064f\u0648\u0644\u064f"},
+  {box1:"عَنْ", box2:"عِلْمٍ", rule:"Izhar Halqi", ruleAr:"إِظْهَار حَلْقِي",
+   desc:"Noon stays fully clear before the throat letter ‘Ayn: “‘an ‘ilm”", speak:"عَنْ عِلْمٍ"}
+];
+var heroIdx = 0, heroTimer = null, heroPaused = false, heroResumeTimer = null;
+function playHeroExample(){ speak(HERO_EXAMPLES[heroIdx].speak, 2); }
+function setHeroExample(i){
+  heroIdx = i;
+  var ex = HERO_EXAMPLES[i];
+  document.getElementById("heroBox1").textContent = ex.box1;
+  document.getElementById("heroBox2").textContent = ex.box2;
+  document.getElementById("heroRuleName").textContent = ex.rule;
+  document.getElementById("heroRuleAr").textContent = ex.ruleAr;
+  document.getElementById("heroDesc").textContent = ex.desc;
+  var dots = document.getElementById("heroDots").children;
+  for(var k=0;k<dots.length;k++) dots[k].setAttribute("aria-current", k===i ? "true" : "false");
+}
+function swapHeroExample(i){
+  var demo = document.getElementById("heroDemo");
+  if(reducedMotion){ setHeroExample(i); return; }
+  demo.classList.add("swapping");
+  setTimeout(function(){
+    setHeroExample(i);
+    demo.classList.remove("swapping");
+  }, 340);
+}
+function startHeroCycle(){
+  if(reducedMotion) return;
+  clearInterval(heroTimer);
+  heroTimer = setInterval(function(){
+    if(heroPaused || document.hidden) return;
+    swapHeroExample((heroIdx+1) % HERO_EXAMPLES.length);
+  }, 4400);
+}
+function setupHero(){
+  var dotsBox = document.getElementById("heroDots");
+  HERO_EXAMPLES.forEach(function(ex,i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", "Show the "+ex.rule+" example");
+    b.setAttribute("aria-current", i===0 ? "true" : "false");
+    b.innerHTML = "<span></span>";
+    b.onclick = function(){
+      if(i !== heroIdx) swapHeroExample(i);
+      startHeroCycle();
+    };
+    dotsBox.appendChild(b);
+  });
+  var demo = document.getElementById("heroDemo");
+  demo.addEventListener("mouseenter", function(){ heroPaused = true; });
+  demo.addEventListener("mouseleave", function(){ heroPaused = false; });
+  demo.addEventListener("focusin", function(){ heroPaused = true; });
+  demo.addEventListener("focusout", function(){ heroPaused = false; });
+  demo.addEventListener("pointerdown", function(){
+    heroPaused = true;
+    clearTimeout(heroResumeTimer);
+    heroResumeTimer = setTimeout(function(){ heroPaused = false; }, 9000);
+  });
+  startHeroCycle();
+}
+
+/* hero numbers count up */
+function setupCountUp(){
+  if(reducedMotion) return;
+  var els = document.querySelectorAll("[data-count]");
+  setTimeout(function(){
+    els.forEach(function(el){
+      var target = parseInt(el.getAttribute("data-count"),10);
+      var suffix = el.getAttribute("data-suffix") || "";
+      var start = null, dur = 1500;
+      function frame(ts){
+        if(!start) start = ts;
+        var p = Math.min((ts-start)/dur, 1);
+        var eased = 1 - Math.pow(1-p, 4);
+        el.textContent = Math.round(target*eased) + suffix;
+        if(p<1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  }, 380);
+}
+
+/* scroll progress + nav shadow + scrollspy */
+function setupScroll(){
+  var bar = document.getElementById("scrollProgress");
+  var nav = document.querySelector("nav.top");
+  var links = nav.querySelectorAll("a[href^='#']");
+  var ids = ["lab","quiz","rules","letters","makharij","roadmap"];
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (max>0 ? Math.min(y/max,1) : 0) + ")";
+    nav.classList.toggle("scrolled", y>8);
+    var current = "";
+    ids.forEach(function(id){
+      var sec = document.getElementById(id);
+      if(sec && sec.getBoundingClientRect().top + y <= y+150) current = id;
+    });
+    links.forEach(function(a){
+      a.classList.toggle("active", a.getAttribute("href") === "#"+current);
+    });
+  }
+  window.addEventListener("scroll", function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(update); }
+  }, {passive:true});
+  update();
+}
+
+function setupMotion(){
+  var revealTargets = document.querySelectorAll(
+    ".sec-head,.mode-tabs,.lab,.duo .tool,.quiz,.search-row,.filter-chips,#letterDetail,#zoneDetail,footer"
+  );
+  revealTargets.forEach(function(el){ el.classList.add("reveal"); });
+  var tools = document.querySelectorAll(".duo .tool");
+  if(tools[1]) tools[1].style.setProperty("--d","140ms");
+  document.querySelectorAll(".reveal:not(.in)").forEach(observeReveal);
+  setupHero();
+  setupCountUp();
+  setupScroll();
+}
+
 /* ============ init ============ */
 renderLab();
 renderCounts();
 newQuizQuestion();
 renderRuleFilters();
-renderRules();
+renderRules(true);
 renderLetters();
 renderZones();
 renderRoad();
+setupMotion();
 </script>
 </body>
 </html>

@@ -12,6 +12,7 @@ Pick a word and the letter that comes after it — the site tells you which rule
 - 10-question quiz with score and streak
 - Searchable rules library (25+ rules) in plain English
 - 28-letter explorer and 17 makharij explorer
+- Surah Practice: Al-Fatihah, Al-Baqarah (all 286 ayahs, 10 per page with jump-to-ayah), Al-Ikhlas and Al-Falaq, with highlighted tajweed rules, transliteration and English meaning. Al-Baqarah loads once from AlQuran Cloud (Uthmani Arabic, English Transliteration, Saheeh International) and is then cached on the device for offline reading
 - Learning path
 
 ## Run

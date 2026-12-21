@@ -794,6 +794,14 @@
   .rule-explain p{margin:0;color:var(--muted)}
   .rule-explain p b{color:var(--ink)}
   .rule-explain.show{animation:feedbackIn .5s var(--ease-spring) backwards}
+  .surah-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+  .surah-tools .read-count{font-weight:800;color:var(--green)}
+  .surah-tools label{font-weight:700;color:var(--muted)}
+  .surah-tools input{width:96px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700}
+  .surah-pager{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:4px 0 16px}
+  .surah-pager .page-info{font-weight:800;color:var(--muted)}
+  .surah-pager button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  .surah-loading{padding:22px;margin-bottom:14px;color:var(--muted);font-weight:700}
 
   /* self-check score */
   .self-check{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
@@ -886,7 +894,7 @@
       <div class="stats rise" style="--d:330ms">
         <div><b data-count="6">6</b>topic pages</div>
         <div><b data-count="7">7</b>games to play</div>
-        <div><b data-count="3">3</b>surahs to read</div>
+        <div><b data-count="4">4</b>surahs to read</div>
         <div><b data-count="25" data-suffix="+">25+</b>rules explained</div>
       </div>
     </div>
@@ -956,7 +964,7 @@
   <section aria-labelledby="surahTeaserTitle">
     <div class="sec-head">
       <h2 id="surahTeaserTitle">Read a surah, spot the rules</h2>
-      <p>Al-Fatihah, Al-Ikhlas and Al-Falaq with the tajweed rules highlighted in color. Tap any highlighted word and see exactly why it sounds that way.</p>
+      <p>Al-Fatihah, Al-Baqarah (all 286 ayahs), Al-Ikhlas and Al-Falaq with the tajweed rules highlighted in color. Tap any highlighted word and see exactly why it sounds that way.</p>
     </div>
     <button class="btn primary" type="button" data-go="surah">Open Surah Practice</button>
     <button class="btn" type="button" data-go="path">See the learning path</button>
@@ -3728,6 +3736,7 @@ var SURAHS=[
   {segs:[seg("صِرَاطَ الَّذِينَ "),hl("أَنْعَمْتَ","noon","Izhar Halqi","Noon sakinah before ‘ayn, a throat letter — pronounce the noon fully clear: an‘amta."),seg(" عَلَيْهِمْ "),hl("غَيْرِ","noon","Izhar Shafawi","Meem sakinah of ‘alayhim before ghayn stays clear — no hiding at the lips."),seg(" الْمَغْضُوبِ عَلَيْهِمْ وَلَا "),hl("الضَّالِّينَ","madd","Madd Lazim — 6 counts","Madd before a shaddah in the same word: stretch aḍ-ḍāāāāāāllīn for a full 6 counts. Never less.")],
    tr:"Ṣirāṭa lladhīna an‘amta ‘alayhim, ghayri l-maghdūbi ‘alayhim wa la ḍ-ḍāllīn",mean:"The path of those You have blessed — not those who earned Your anger, nor those who went astray."}
  ]},
+ {id:"baqarah",name:"Al-Baqarah",ar:"الْبَقَرَة",note:"The Cow · 286 ayahs",ayahs:(function(){var a=[];for(var i=0;i<286;i++)a.push(null);return a;})()},
  {id:"ikhlas",name:"Al-Ikhlas",ar:"الْإِخْلَاص",note:"The Sincerity · 4 ayahs",ayahs:[
   {segs:[seg("قُلْ هُوَ "),hl("اللَّهُ","laam","Laam of Allah — heavy","After a damma (هُوَ) the laam in Allah is heavy, mouth full: huwa Allāh."),seg(" "),hl("أَحَدٌ","qalqalah","Qalqalah at a stop","Stopping on dal gives it a clear echo: aḥad(d). No extra vowel.")],
    tr:"Qul huwa Allāhu aḥad",mean:"Say: He is Allah, the One."},
@@ -3753,6 +3762,152 @@ var SURAHS=[
 ];
 var currentSurah="fatihah";
 var readAyahs={};
+
+/* ---------- Al-Baqarah (286 ayahs, loaded on first open, then cached) ---------- */
+var BAQARAH_PER_PAGE=10, baqarahPage=0, baqarahState="idle"; /* idle|loading|ready|error */
+var BAQARAH_CACHE_KEY="tajweed-baqarah-v1";
+function baqarahSurah(){ return SURAHS.filter(function(x){return x.id==="baqarah";})[0]; }
+function stripArabicMarks(t){ return t.replace(/[ً-ٰٟۖ-ۭ]/g,"").replace(/ٱ/g,"ا"); }
+function firstArabicLetter(word){
+  var clean=stripArabicMarks(word).replace(/^ٱ/,"ا");
+  return clean.charAt(0);
+}
+function baqarahWordRule(word,nextWord){
+  var next=nextWord?firstArabicLetter(nextWord):"";
+  /* Noon sakinah / tanween */
+  if(/نْ/.test(word)||/[ًٌٍ]/.test(word)){
+    var after=next;
+    var m=word.match(/نْ(.)/); if(m) after=stripArabicMarks(m[1]);
+    if(after){
+      if("ءهعحغخ".indexOf(after)>-1) return hl(word,"noon","Izhar Halqi","Noon sakinah or tanween before a throat letter ("+after+") — pronounce the noon fully clear, with no ghunnah hiding.");
+      if(after==="ب") return hl(word,"noon","Iqlab","Noon sakinah or tanween before ba — turn the noon into a hidden meem sound with ghunnah, lips lightly closed.");
+      if("يرملون".indexOf(after)>-1){
+        if(after==="ل"||after==="ر") return hl(word,"noon","Idgham without Ghunnah","Noon sakinah or tanween merges completely into "+after+" — no nasal hum.");
+        return hl(word,"noon","Idgham with Ghunnah","Noon sakinah or tanween merges into "+after+" while the ghunnah hums for 2 counts.");
+      }
+      return hl(word,"noon","Ikhfa Haqiqi","Noon sakinah or tanween before "+after+" — hide the noon, tongue hovering, with ghunnah for 2 counts.");
+    }
+  }
+  /* Meem sakinah */
+  if(/مْ/.test(word)&&next){
+    if(next==="ب") return hl(word,"noon","Ikhfa Shafawi","Meem sakinah before ba — hide the meem at the lips with ghunnah for 2 counts.");
+    if(next==="م") return hl(word,"noon","Idgham Shafawi","Meem sakinah merges into the next meem with ghunnah for 2 counts.");
+    return hl(word,"noon","Izhar Shafawi","Meem sakinah before "+next+" — pronounce the meem clearly at the lips, no hiding.");
+  }
+  /* Laam of ال */
+  var clean=stripArabicMarks(word);
+  if(/^(ٱ|ا)ل/.test(word)&&clean.length>2&&clean.indexOf("الله")!==0){
+    var afterLaam=clean.charAt(2);
+    if("تثدذرزسشصضطظنل".indexOf(afterLaam)>-1)
+      return hl(word,"laam","Laam Shamsiyyah","The laam of ال is silent before "+afterLaam+" — that letter doubles instead.");
+    return hl(word,"laam","Laam Qamariyyah","The laam of ال is pronounced clearly before "+afterLaam+".");
+  }
+  /* Qalqalah: qutb-jad letter with sukun */
+  if(/[قطبجد]ْ/.test(word))
+    return hl(word,"qalqalah","Qalqalah","A qalqalah letter (ق ط ب ج د) carries sukun here — give it a clear echo, with no extra vowel.");
+  /* Madd: dagger alif, alif maddah, or sakinah waw/yaa after its vowel */
+  if(/ٰ|آ|ُ[و]ْ|ِ[ي]ْ/.test(word))
+    return hl(word,"madd","Madd (stretch)","A madd letter stretches the vowel — at least 2 counts, longer when a hamzah or sukun follows it.");
+  return seg(word);
+}
+function baqarahSegs(text,ayahNumber){
+  if(ayahNumber===1&&stripArabicMarks(text).replace(/\s/g,"")==="الم")
+    return [hl(text,"madd","Madd Lazim Harfi — 6 counts","Alif, Laam, Meem: Laam and Meem are each stretched a full 6 counts. Alif is read by its name with no stretch.")];
+  var words=text.split(/\s+/).filter(Boolean), segs=[];
+  words.forEach(function(w,i){
+    if(i) segs.push(seg(" "));
+    segs.push(baqarahWordRule(w,words[i+1]||""));
+  });
+  return segs;
+}
+function stripBismillahArabic(text){
+  var words=text.split(/\s+/);
+  if(words.length>4&&words.slice(0,4).map(stripArabicMarks).join(" ")==="بسم الله الرحمن الرحيم")
+    return words.slice(4).join(" ");
+  return text;
+}
+function applyBaqarahData(rows){
+  if(!rows||rows.length!==286) return false;
+  var surah=baqarahSurah();
+  surah.ayahs=rows.map(function(r,i){
+    return {segs:baqarahSegs(r.ar,i+1),tr:r.tr||"",mean:r.mean||""};
+  });
+  baqarahState="ready";
+  return true;
+}
+function loadBaqarah(){
+  if(baqarahState==="loading"||baqarahState==="ready") return;
+  try{
+    var cached=JSON.parse(localStorage.getItem(BAQARAH_CACHE_KEY)||"null");
+    if(cached&&applyBaqarahData(cached)){ if(currentSurah==="baqarah") renderSurah(); return; }
+  }catch(e){}
+  baqarahState="loading";
+  fetch("https://api.alquran.cloud/v1/surah/2/editions/quran-uthmani,en.transliteration,en.sahih")
+    .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+    .then(function(json){
+      var editions=json&&json.data;
+      if(!editions||editions.length<3) throw new Error("Bad response");
+      var rows=editions[0].ayahs.map(function(a,i){
+        return {
+          ar:stripBismillahArabic(a.text||""),
+          tr:(editions[1].ayahs[i]&&editions[1].ayahs[i].text)||"",
+          mean:(editions[2].ayahs[i]&&editions[2].ayahs[i].text)||""
+        };
+      });
+      if(!applyBaqarahData(rows)) throw new Error("Incomplete surah");
+      try{ localStorage.setItem(BAQARAH_CACHE_KEY,JSON.stringify(rows)); }catch(e){}
+      if(currentSurah==="baqarah") renderSurah();
+    })
+    .catch(function(){
+      baqarahState="error";
+      if(currentSurah==="baqarah") renderSurah();
+    });
+}
+function baqarahPager(surah){
+  var pages=Math.ceil(surah.ayahs.length/BAQARAH_PER_PAGE);
+  var wrap=document.createElement("div"); wrap.className="surah-pager";
+  var prev=document.createElement("button");
+  prev.type="button"; prev.className="read-btn"; prev.textContent="← Previous 10";
+  prev.disabled=baqarahPage<=0;
+  prev.onclick=function(){ if(baqarahPage>0){ baqarahPage--; renderSurah(); scrollToSurah(); } };
+  var info=document.createElement("span"); info.className="page-info";
+  var from=baqarahPage*BAQARAH_PER_PAGE+1;
+  var to=Math.min(surah.ayahs.length,from+BAQARAH_PER_PAGE-1);
+  info.textContent="Ayahs "+from+"–"+to+" of "+surah.ayahs.length+" · Page "+(baqarahPage+1)+" of "+pages;
+  var next=document.createElement("button");
+  next.type="button"; next.className="read-btn"; next.textContent="Next 10 →";
+  next.disabled=baqarahPage>=pages-1;
+  next.onclick=function(){ if(baqarahPage<pages-1){ baqarahPage++; renderSurah(); scrollToSurah(); } };
+  wrap.appendChild(prev); wrap.appendChild(info); wrap.appendChild(next);
+  return wrap;
+}
+function scrollToSurah(){
+  var el=document.getElementById("surah");
+  if(el) el.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"start"});
+}
+function baqarahTools(surah){
+  var wrap=document.createElement("div"); wrap.className="surah-tools";
+  var read=surah.ayahs.filter(function(_,i){return readAyahs["baqarah-"+i];}).length;
+  var count=document.createElement("span"); count.className="read-count";
+  count.textContent=read+" / "+surah.ayahs.length+" ayahs read";
+  var label=document.createElement("label"); label.textContent="Jump to ayah";
+  label.setAttribute("for","baqarahJump");
+  var input=document.createElement("input");
+  input.id="baqarahJump"; input.type="number"; input.min="1"; input.max=String(surah.ayahs.length);
+  input.placeholder="1–286"; input.setAttribute("aria-label","Jump to ayah number");
+  var go=document.createElement("button");
+  go.type="button"; go.className="read-btn"; go.textContent="Go";
+  function jump(){
+    var n=parseInt(input.value,10);
+    if(!n||n<1||n>surah.ayahs.length) return;
+    baqarahPage=Math.floor((n-1)/BAQARAH_PER_PAGE);
+    renderSurah(); scrollToSurah();
+  }
+  go.onclick=jump;
+  input.addEventListener("keydown",function(e){ if(e.key==="Enter") jump(); });
+  wrap.appendChild(count); wrap.appendChild(label); wrap.appendChild(input); wrap.appendChild(go);
+  return wrap;
+}
 function buildSurah(){
   var tabs=document.getElementById("surahTabs");
   SURAHS.forEach(function(s){
@@ -3780,7 +3935,31 @@ function renderSurah(){
   head.className="sound-note"; head.style.marginBottom="14px";
   head.textContent=surah.name+" — "+surah.note+". Tap a highlighted word to see its rule.";
   body.appendChild(head);
-  surah.ayahs.forEach(function(ayah,idx){
+  var startIdx=0, endIdx=surah.ayahs.length;
+  if(surah.id==="baqarah"){
+    if(baqarahState!=="ready"){
+      var box=document.createElement("div");
+      box.className="card surah-loading";
+      if(baqarahState==="error"){
+        box.textContent="Al-Baqarah could not load. Check your internet connection, then try again. ";
+        var retry=document.createElement("button");
+        retry.type="button"; retry.className="read-btn"; retry.textContent="Try again";
+        retry.onclick=function(){ baqarahState="idle"; loadBaqarah(); renderSurah(); };
+        box.appendChild(retry);
+      }else{
+        box.textContent="Loading Al-Baqarah — all 286 ayahs with transliteration and English meaning…";
+        loadBaqarah();
+      }
+      body.appendChild(box);
+      return;
+    }
+    body.appendChild(baqarahTools(surah));
+    body.appendChild(baqarahPager(surah));
+    startIdx=baqarahPage*BAQARAH_PER_PAGE;
+    endIdx=Math.min(surah.ayahs.length,startIdx+BAQARAH_PER_PAGE);
+  }
+  surah.ayahs.slice(startIdx,endIdx).forEach(function(ayah,offset){
+    var idx=startIdx+offset;
     var key=surah.id+"-"+idx;
     var card=document.createElement("div");
     card.className="card ayah"+(readAyahs[key]?" done":"");
@@ -3831,6 +4010,13 @@ function renderSurah(){
     card.appendChild(tr); card.appendChild(mean);
     body.appendChild(card);
   });
+  if(surah.id==="baqarah"){
+    body.appendChild(baqarahPager(surah));
+    var credit=document.createElement("p");
+    credit.className="sound-note";
+    credit.textContent="Arabic: Uthmani text. Transliteration: English Transliteration. English meaning: Saheeh International. Source: AlQuran Cloud. Saved on this device after the first load, so it also opens offline.";
+    body.appendChild(credit);
+  }
 }
 
 /* ---------- recorder self-check score ---------- */

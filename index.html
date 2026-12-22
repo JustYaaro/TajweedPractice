@@ -914,13 +914,13 @@
   html[data-theme="dark"] .stop-num{color:#06231b}
   @media (prefers-color-scheme:dark){.stop-num{color:#06231b}}
   html[data-theme="light"] .stop-num{color:#fff}
-  .stop-ico{width:80px;height:80px;margin:4px auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  .map-stop .stop-ico{width:80px;height:80px;margin:4px auto 10px;border-radius:50%;display:grid;place-items:center;
     font-size:2.45rem;font-weight:800;line-height:1;background:var(--green-soft);border:2px solid var(--green2);color:var(--green)}
-  .map-stop .stop-ico .stop-glyph{display:block;margin:0;color:inherit;font-size:inherit;line-height:1;transform:translateY(.16em)}
+  .map-stop .stop-ico .stop-glyph{display:block;margin:0;padding:0;color:inherit;font-size:inherit;line-height:1;text-align:center;transform:translateY(-.06em)}
   .map-stop:nth-child(3n) .stop-ico{background:var(--gold-soft);border-color:var(--gold2);color:var(--gold)}
   .map-stop:nth-child(4n) .stop-ico{background:var(--red-soft);border-color:var(--red);color:var(--red)}
   .map-stop b{display:block;line-height:1.2}
-  .map-stop span{display:block;color:var(--muted);font-size:.83rem;margin-top:4px;line-height:1.35}
+  .map-stop>span:last-child{display:block;color:var(--muted);font-size:.83rem;margin-top:4px;line-height:1.35}
   .kid-more{margin-top:22px}
   .kid-more>summary{cursor:pointer;font-weight:800;font-size:1.15rem;padding:14px 18px;border:1px solid var(--line);
     border-radius:16px;background:var(--card);list-style:none}
@@ -986,19 +986,19 @@
     <div class="quest-card">
       <div class="quest-grid">
         <div class="buddy-wrap">
-          <div class="buddy" id="questBuddy" role="img" aria-label="Noori, your buddy"></div>
-          <div class="buddy-name">Noori</div>
+          <div class="buddy" id="questBuddy" role="img" aria-label="Juli, your buddy"></div>
+          <div class="buddy-name">Juli</div>
         </div>
         <div>
           <span class="quest-kicker" id="questDate">Today’s Quest</span>
           <h1 id="questTitle">Ready for today’s <em>quest</em>?</h1>
-          <p id="questText">Answer 5 questions with Noori. Listen carefully, think, then tap your answer. Finish to earn bonus XP and a badge.</p>
+          <p id="questText">Answer 5 questions with Juli. Listen carefully, think, then tap your answer. Finish to earn bonus XP and a badge.</p>
           <ul class="quest-steps">
             <li id="questStep1">1. Listen</li>
             <li id="questStep2">2. Think</li>
             <li id="questStep3">3. Earn your star</li>
           </ul>
-          <p class="buddy-speech" id="buddySpeech" style="margin-top:14px">Assalamu alaikum, explorer! I am Noori. Start the quest, or pick a place on the map.</p>
+          <p class="buddy-speech" id="buddySpeech" style="margin-top:14px">Assalamu alaikum, explorer! I am Juli. Start the quest, or pick a place on the map.</p>
         </div>
         <button class="btn primary quest-start" type="button" data-game="daily" id="questStart">Start Today’s Quest</button>
       </div>
@@ -1489,8 +1489,8 @@
 
 <div class="buddy-float" id="buddyFloat">
   <div class="buddy-bubble" id="buddyBubble" aria-live="polite">Tap me for a hint!</div>
-  <button class="buddy-btn" id="buddyBtn" type="button" aria-label="Ask Noori for a hint">
-    <div class="buddy" id="floatBuddy" role="img" aria-label="Noori, your buddy"></div>
+  <button class="buddy-btn" id="buddyBtn" type="button" aria-label="Ask Juli for a hint">
+    <div class="buddy" id="floatBuddy" role="img" aria-label="Juli, your buddy"></div>
   </button>
 </div>
 <div class="voice-toast" id="voiceToast" aria-live="polite"></div>
@@ -4250,7 +4250,7 @@ function buildSelfCheck(){
 }
 
 
-/* ---------- kid adventure: daily quest, map journey, Noori the hijabi girl buddy ---------- */
+/* ---------- kid adventure: daily quest, map journey, Juli the hijabi girl buddy ---------- */
 var BUDDY_TIPS=[
   "Listen first, then answer. Your ears can hear the rule!",
   "Ghunnah is the hum from your nose. Hold it for 2 counts.",
@@ -4298,7 +4298,7 @@ function renderKidHome(){
     start.textContent="Play Again for Fun";
   }else{
     title.innerHTML="Ready for today’s <em>quest</em>?";
-    text.textContent="Answer 5 questions with Noori. Listen carefully, think, then tap your answer. Finish to earn bonus XP and a badge.";
+    text.textContent="Answer 5 questions with Juli. Listen carefully, think, then tap your answer. Finish to earn bonus XP and a badge.";
     start.textContent="Start Today’s Quest";
   }
   [1,2,3].forEach(function(n){

@@ -864,6 +864,90 @@
     .hero-dots{margin-top:8px}
     button,a,input{scroll-margin-bottom:110px}
   }
+
+  /* ---------- kid adventure home: quest, map, buddy ---------- */
+  .kid-home{padding-top:26px;display:grid;gap:18px}
+  .quest-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:22px;
+    background:linear-gradient(135deg,var(--green-soft),var(--card) 55%,var(--gold-soft));box-shadow:var(--shadow)}
+  .quest-card::after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;
+    background:radial-gradient(circle,var(--gold-soft),transparent 68%);pointer-events:none}
+  .quest-grid{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+  .quest-kicker{display:inline-block;background:var(--gold-soft);border:1px solid var(--gold2);color:var(--ink);
+    border-radius:999px;padding:3px 12px;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  .quest-card h1{font-size:clamp(1.7rem,4.4vw,2.6rem);line-height:1.12;margin:10px 0 8px}
+  .quest-card h1 em{font-style:normal;color:var(--green)}
+  .quest-card p{margin:0;color:var(--muted);max-width:34rem}
+  .quest-steps{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0;padding:0;list-style:none}
+  .quest-steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-weight:700;font-size:.9rem}
+  .quest-steps li.done{border-color:var(--green2);background:var(--green-soft)}
+  .quest-start{font-size:1.08rem;padding:16px 24px;border-radius:999px;white-space:nowrap}
+  .buddy-wrap{display:grid;justify-items:center;gap:6px;text-align:center}
+  .buddy{width:118px;height:auto;animation:buddyBob 3.2s ease-in-out infinite;filter:drop-shadow(0 10px 16px rgba(11,60,48,.18))}
+  .buddy.cheer{animation:buddyCheer .7s var(--ease-spring)}
+  .buddy.oops{animation:buddyOops .7s ease}
+  @keyframes buddyBob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+  @keyframes buddyCheer{0%{transform:translateY(0)}35%{transform:translateY(-18px) scale(1.06)}70%{transform:translateY(2px)}100%{transform:translateY(0)}}
+  @keyframes buddyOops{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}65%{transform:rotate(6deg)}}
+  .buddy-name{font-weight:800;color:var(--green)}
+  .buddy-speech{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:10px 14px;max-width:300px;font-size:.95rem;box-shadow:var(--shadow)}
+  .map-card{border:1px solid var(--line);border-radius:24px;padding:20px;background:var(--card);box-shadow:var(--shadow)}
+  .map-head{display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap;margin-bottom:8px}
+  .map-head h2{margin:0;font-size:clamp(1.45rem,3.4vw,2rem)}
+  .map-head p{margin:4px 0 0;color:var(--muted)}
+  .journey{min-width:min(320px,100%)}
+  .journey .journey-line{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:.9rem}
+  .journey-bar{height:12px;border:1px solid var(--line);border-radius:999px;background:var(--card2);overflow:hidden;margin-top:6px}
+  .journey-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold2),var(--green2));transition:width .5s var(--ease-out)}
+  .adventure-map{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:16px}
+  .adventure-map::before{content:"";position:absolute;left:4%;right:4%;top:50%;border-top:3px dashed var(--gold2);opacity:.55}
+  .map-stop{position:relative;text-align:center;border:1.5px solid var(--line);border-radius:16px;padding:16px 10px 13px;
+    background:var(--card2);color:var(--ink);transition:transform .3s var(--ease-spring),border-color .25s,box-shadow .3s;min-height:148px}
+  .map-stop:nth-child(even){transform:translateY(14px)}
+  .map-stop:hover{transform:translateY(-4px) scale(1.02);border-color:var(--green2);box-shadow:0 16px 32px rgba(11,60,48,.14)}
+  .map-stop:nth-child(even):hover{transform:translateY(10px) scale(1.02)}
+  .map-stop:active{transform:scale(.96)}
+  .stop-num{position:absolute;top:9px;left:9px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+    background:var(--green);color:#fff;font-size:.78rem;font-weight:800}
+  html[data-theme="dark"] .stop-num{color:#06231b}
+  @media (prefers-color-scheme:dark){.stop-num{color:#06231b}}
+  html[data-theme="light"] .stop-num{color:#fff}
+  .stop-ico{width:58px;height:58px;margin:2px auto 8px;border-radius:50%;display:grid;place-items:center;
+    font-size:1.65rem;font-weight:800;background:var(--green-soft);border:2px solid var(--green2);color:var(--green)}
+  .map-stop:nth-child(3n) .stop-ico{background:var(--gold-soft);border-color:var(--gold2);color:var(--gold)}
+  .map-stop:nth-child(4n) .stop-ico{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+  .map-stop b{display:block;line-height:1.2}
+  .map-stop span{display:block;color:var(--muted);font-size:.83rem;margin-top:4px;line-height:1.35}
+  .kid-more{margin-top:22px}
+  .kid-more>summary{cursor:pointer;font-weight:800;font-size:1.15rem;padding:14px 18px;border:1px solid var(--line);
+    border-radius:16px;background:var(--card);list-style:none}
+  .kid-more>summary::-webkit-details-marker{display:none}
+  .kid-more>summary::after{content:" +";color:var(--green)}
+  .kid-more[open]>summary::after{content:" –"}
+  .buddy-float{position:fixed;right:14px;bottom:24px;z-index:94;display:grid;justify-items:end;gap:8px}
+  .buddy-bubble{max-width:250px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 13px;
+    box-shadow:var(--shadow);font-size:.92rem;opacity:0;transform:translateY(8px) scale(.96);pointer-events:none;transition:opacity .25s,transform .3s var(--ease-spring)}
+  .buddy-float.show .buddy-bubble{opacity:1;transform:none}
+  .buddy-btn{width:72px;height:72px;border-radius:50%;border:2px solid var(--gold2);background:var(--gold-soft);
+    display:grid;place-items:center;padding:6px;box-shadow:var(--shadow);transition:transform .3s var(--ease-spring)}
+  .buddy-btn:hover{transform:translateY(-3px) scale(1.04)}
+  .buddy-btn:active{transform:scale(.93)}
+  .buddy-btn .buddy{width:56px}
+  @media (max-width:820px){
+    .kid-home{padding-top:14px}
+    .quest-grid{grid-template-columns:1fr;text-align:center;justify-items:center}
+    .quest-card p{margin-inline:auto}
+    .quest-steps{justify-content:center}
+    .quest-start{width:100%}
+    .adventure-map{grid-template-columns:repeat(2,1fr)}
+    .adventure-map::before{display:none}
+    .map-stop:nth-child(even),.map-stop:nth-child(even):hover{transform:none}
+    .map-stop:hover{transform:translateY(-3px)}
+    .buddy-float{bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));right:10px}
+    .buddy-btn{width:62px;height:62px}
+    .buddy-btn .buddy{width:48px}
+  }
+  @media (prefers-reduced-motion:reduce){.buddy{animation:none}.map-stop{transition:none}}
 </style>
 <noscript><style>.page{display:block}.tabbar{display:none}</style></noscript>
 </head>
@@ -895,10 +979,71 @@
 <div class="wrap" id="top">
 
   <div class="page active" data-page="home">
+  <!-- KID ADVENTURE HOME -->
+  <section class="kid-home" aria-label="Your tajweed adventure">
+    <div class="quest-card">
+      <div class="quest-grid">
+        <div class="buddy-wrap">
+          <svg class="buddy" id="questBuddy" viewBox="0 0 120 140" role="img" aria-label="Noori, your lantern buddy">
+          <circle cx="60" cy="14" r="8" fill="none" stroke="#b8860b" stroke-width="5"/>
+          <path d="M38 34h44l-6-12H44z" fill="#0b5d4e"/>
+          <rect x="30" y="34" width="60" height="78" rx="26" fill="#f7d774" stroke="#b8860b" stroke-width="4"/>
+          <path d="M44 40v66M76 40v66" stroke="#e3b93e" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="49" cy="68" r="5" fill="#12241d"/><circle cx="71" cy="68" r="5" fill="#12241d"/>
+          <circle cx="50.8" cy="66.2" r="1.7" fill="#fff"/><circle cx="72.8" cy="66.2" r="1.7" fill="#fff"/>
+          <path d="M50 82q10 9 20 0" fill="none" stroke="#12241d" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="40" cy="80" r="5" fill="#f2a65a" opacity=".75"/><circle cx="80" cy="80" r="5" fill="#f2a65a" opacity=".75"/>
+          <path d="M30 78q-14 4-16-10M90 78q14 4 16-10" fill="none" stroke="#0b5d4e" stroke-width="6" stroke-linecap="round"/>
+          <path d="M42 112h36l-5 12H47z" fill="#0b5d4e"/>
+        </svg>
+          <div class="buddy-name">Noori</div>
+        </div>
+        <div>
+          <span class="quest-kicker" id="questDate">Today’s Quest</span>
+          <h1 id="questTitle">Ready for today’s <em>quest</em>?</h1>
+          <p id="questText">Answer 5 questions with Noori. Listen carefully, think, then tap your answer. Finish to earn bonus XP and a badge.</p>
+          <ul class="quest-steps">
+            <li id="questStep1">1. Listen</li>
+            <li id="questStep2">2. Think</li>
+            <li id="questStep3">3. Earn your star</li>
+          </ul>
+          <p class="buddy-speech" id="buddySpeech" style="margin-top:14px">Assalamu alaikum, explorer! I am Noori. Start the quest, or pick a place on the map.</p>
+        </div>
+        <button class="btn primary quest-start" type="button" data-game="daily" id="questStart">Start Today’s Quest</button>
+      </div>
+    </div>
+
+    <div class="map-card">
+      <div class="map-head">
+        <div>
+          <h2>Adventure Map</h2>
+          <p>Tap a place to explore it. One place at a time — no rush.</p>
+        </div>
+        <div class="journey" aria-label="Your journey progress">
+          <div class="journey-line"><span id="journeyLevel">Level 1</span><span id="journeyXp">0 XP</span></div>
+          <div class="journey-bar"><i id="journeyBar"></i></div>
+          <p id="journeyNote" style="margin-top:6px">Earn XP to light up your path.</p>
+        </div>
+      </div>
+      <div class="adventure-map">
+        <button class="map-stop" type="button" data-go="letters"><span class="stop-num">1</span><span class="stop-ico ar" lang="ar">ب</span><b>Letter Island</b><span>Meet every Arabic letter</span></button>
+        <button class="map-stop" type="button" data-topic="noon"><span class="stop-num">2</span><span class="stop-ico ar" lang="ar">نْ</span><b>Noon Forest</b><span>Noon Sakinah and Tanween</span></button>
+        <button class="map-stop" type="button" data-topic="meem"><span class="stop-num">3</span><span class="stop-ico ar" lang="ar">مْ</span><b>Meem Meadow</b><span>Three easy lip rules</span></button>
+        <button class="map-stop" type="button" data-topic="madd"><span class="stop-num">4</span><span class="stop-ico ar" lang="ar">ا</span><b>Madd Mountain</b><span>Stretch the long sounds</span></button>
+        <button class="map-stop" type="button" data-topic="qalqalah"><span class="stop-num">5</span><span class="stop-ico ar" lang="ar">ق</span><b>Qalqalah Cave</b><span>Hear the little echo</span></button>
+        <button class="map-stop" type="button" data-topic="laam"><span class="stop-num">6</span><span class="stop-ico ar" lang="ar">ال</span><b>Sun and Moon Bridge</b><span>Laam Shamsi and Qamari</span></button>
+        <button class="map-stop" type="button" data-topic="raa"><span class="stop-num">7</span><span class="stop-ico ar" lang="ar">ر</span><b>Raa River</b><span>Heavy raa, light raa</span></button>
+        <button class="map-stop" type="button" data-go="games"><span class="stop-num">8</span><span class="stop-ico ar" lang="ar">★</span><b>Game Cove</b><span>Seven games to play</span></button>
+        <button class="map-stop" type="button" data-go="surah"><span class="stop-num">9</span><span class="stop-ico ar" lang="ar">۝</span><b>Surah Garden</b><span>Read and spot the rules</span></button>
+        <button class="map-stop" type="button" data-go="path"><span class="stop-num">10</span><span class="stop-ico ar" lang="ar">⚑</span><b>Treasure Path</b><span>See your whole journey</span></button>
+      </div>
+    </div>
+  </section>
+
   <header class="hero">
     <div>
-      <h1 class="rise">What happens when <em>this letter</em> comes next?</h1>
-      <p class="lead rise" style="--d:110ms">Pick a word in the first box, pick the next letter in the second — and instantly see what happens. <b>The rule, how to pronounce it, and the sound — then games, quizzes and surahs to lock it in.</b></p>
+      <h1 class="rise">Try a <em>magic combo</em></h1>
+      <p class="lead rise" style="--d:110ms">Pick a word, pick the next letter, and see what happens. <b>The rule, how to say it, and the sound.</b></p>
       <div class="hero-cta rise" style="--d:220ms">
         <a class="btn primary" href="#/noon">Start learning</a>
         <a class="btn" href="#/games">Play the games</a>
@@ -933,7 +1078,7 @@
     <div class="dash-grid">
       <div class="level-ring" id="levelRing" style="--p:0" aria-hidden="true"><div><b id="levelNum">1</b><span>Level</span></div></div>
       <div>
-        <h2>Your progress <span class="lvl-title" id="levelTitle">— Noor Novice</span></h2>
+        <h2>Your treasure chest <span class="lvl-title" id="levelTitle">— Noor Novice</span></h2>
         <p id="xpLine">Earn XP by answering quizzes, winning games and reading surahs. Level up, keep your streak alive, unlock every badge.</p>
         <div class="xp-bar" role="progressbar" aria-label="XP progress to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="xpBarWrap"><i id="xpBar"></i></div>
         <p class="session-note" id="xpNext">0 XP — 60 XP to Level 2. Progress is saved on this device.</p>
@@ -949,29 +1094,24 @@
     <p class="session-note"><button class="reset-link" id="resetProgress" type="button">Reset saved progress on this device</button></p>
   </div>
 
-  <div class="card daily-banner">
-    <div>
-      <h2>Daily Challenge</h2>
-      <p id="dailyBannerText">Five questions, same for everyone today. Finish it to earn bonus XP and the Daily Champion badge.</p>
-    </div>
-    <button class="btn" type="button" data-game="daily">Play today’s challenge</button>
-  </div>
 
+  <details class="kid-more"><summary>See all learning places</summary>
   <section aria-labelledby="topicPagesTitle">
     <div class="sec-head">
-      <h2 id="topicPagesTitle">Pick your page</h2>
+      <h2 id="topicPagesTitle">All learning places</h2>
       <p>Every topic has its own page — cheat sheet first, then the practice lab where you build combinations and hear the recorded voice. <span class="accent">One topic at a time, no overwhelm.</span></p>
     </div>
     <div class="home-grid" id="topicCards"></div>
-  </section>
+  </section></details>
 
+  <details class="kid-more"><summary>See all games</summary>
   <section aria-labelledby="gameCenterTitle">
     <div class="sec-head">
-      <h2 id="gameCenterTitle">Game Center</h2>
+      <h2 id="gameCenterTitle">All games</h2>
       <p>Seven ways to train your ear and memory. Every correct answer earns XP. <span class="accent">Beat your own best scores, then challenge a friend.</span></p>
     </div>
     <div class="home-grid" id="gameCards"></div>
-  </section>
+  </section></details>
 
   <section aria-labelledby="surahTeaserTitle">
     <div class="sec-head">
@@ -1355,6 +1495,24 @@
   <button type="button" data-go="rules" data-nav="rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Rules</button>
 </nav>
 <canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="buddy-float" id="buddyFloat">
+  <div class="buddy-bubble" id="buddyBubble" aria-live="polite">Tap me for a hint!</div>
+  <button class="buddy-btn" id="buddyBtn" type="button" aria-label="Ask Noori for a hint">
+    <svg class="buddy" id="floatBuddy" viewBox="0 0 120 140" role="img" aria-label="Noori, your lantern buddy">
+          <circle cx="60" cy="14" r="8" fill="none" stroke="#b8860b" stroke-width="5"/>
+          <path d="M38 34h44l-6-12H44z" fill="#0b5d4e"/>
+          <rect x="30" y="34" width="60" height="78" rx="26" fill="#f7d774" stroke="#b8860b" stroke-width="4"/>
+          <path d="M44 40v66M76 40v66" stroke="#e3b93e" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="49" cy="68" r="5" fill="#12241d"/><circle cx="71" cy="68" r="5" fill="#12241d"/>
+          <circle cx="50.8" cy="66.2" r="1.7" fill="#fff"/><circle cx="72.8" cy="66.2" r="1.7" fill="#fff"/>
+          <path d="M50 82q10 9 20 0" fill="none" stroke="#12241d" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="40" cy="80" r="5" fill="#f2a65a" opacity=".75"/><circle cx="80" cy="80" r="5" fill="#f2a65a" opacity=".75"/>
+          <path d="M30 78q-14 4-16-10M90 78q14 4 16-10" fill="none" stroke="#0b5d4e" stroke-width="6" stroke-linecap="round"/>
+          <path d="M42 112h36l-5 12H47z" fill="#0b5d4e"/>
+        </svg>
+  </button>
+</div>
 <div class="voice-toast" id="voiceToast" aria-live="polite"></div>
 
 <script>
@@ -2844,6 +3002,7 @@ function renderProgress(justBadge){
     s.querySelector("span:last-child").textContent=b.name;
     row.appendChild(s);
   });
+  if(typeof renderKidHome==="function") renderKidHome();
   saveProgress();
 }
 function unlockBadge(id){
@@ -2865,6 +3024,7 @@ function noteAnswer(correct){
     if(xpState.curStreak>xpState.bestStreak) xpState.bestStreak=xpState.curStreak;
   } else xpState.curStreak=0;
   renderProgress(); checkBadges();
+  if(typeof buddyReact==="function") buddyReact(correct);
 }
 function awardXP(n){
   if(!n) return;
@@ -3319,6 +3479,7 @@ function syncDailyUi(){
   var start=document.getElementById("dailyStart");
   if(start&&document.getElementById("dailyPlay").hidden)
     start.textContent=xpState.dailyDone?"Replay today’s 5 (practice)":"Start today’s 5";
+  if(typeof renderKidHome==="function") renderKidHome();
 }
 function dailyHud(){
   document.getElementById("dailyScore").textContent=
@@ -4106,6 +4267,80 @@ function buildSelfCheck(){
     };
     row.appendChild(b);
   });
+}
+
+
+/* ---------- kid adventure: daily quest, map journey, Noori buddy ---------- */
+var BUDDY_TIPS=[
+  "Listen first, then answer. Your ears can hear the rule!",
+  "Ghunnah is the hum from your nose. Hold it for 2 counts.",
+  "Stuck? Visit the place on the map and read its cheat sheet.",
+  "Read one ayah out loud today. Small steps make strong readers.",
+  "Qalqalah letters bounce like a ball: qutbu jadd!",
+  "You do not need to finish everything today. One quest is enough."
+];
+var BUDDY_PRAISE=["Yes! You got it!","MashaAllah, great listening!","That is right, explorer!","Super! Keep going!"];
+var BUDDY_TRY=["Good try! Listen once more.","Almost! Think about the next letter.","No problem — mistakes help us learn."];
+var buddyTipI=0, buddyTimer=null, buddyReady=false;
+function buddySay(text,mood){
+  var speech=document.getElementById("buddySpeech");
+  if(speech) speech.textContent=text;
+  var bubble=document.getElementById("buddyBubble");
+  var wrap=document.getElementById("buddyFloat");
+  if(bubble) bubble.textContent=text;
+  if(wrap) wrap.classList.add("show");
+  ["questBuddy","floatBuddy"].forEach(function(id){
+    var b=document.getElementById(id); if(!b) return;
+    b.classList.remove("cheer","oops"); void b.getBoundingClientRect();
+    if(mood) b.classList.add(mood);
+  });
+  clearTimeout(buddyTimer);
+  buddyTimer=setTimeout(function(){
+    if(wrap) wrap.classList.remove("show");
+  },4200);
+}
+function buddyReact(correct){
+  var list=correct?BUDDY_PRAISE:BUDDY_TRY;
+  buddySay(list[Math.floor(Math.random()*list.length)],correct?"cheer":"oops");
+}
+function renderKidHome(){
+  var questDate=document.getElementById("questDate");
+  if(!questDate) return;
+  var d=new Date();
+  questDate.textContent="Today’s Quest · "+d.toLocaleDateString(undefined,{weekday:"long"});
+  var title=document.getElementById("questTitle");
+  var text=document.getElementById("questText");
+  var start=document.getElementById("questStart");
+  var done=!!xpState.dailyDone;
+  if(done){
+    title.innerHTML="Quest complete — <em>you did it!</em>";
+    text.textContent="Today’s 5 questions are finished"+(xpState.dailyScore===null?"":(" with a score of "+xpState.dailyScore+" out of 5"))+". Play again for fun, explore the map, or come back tomorrow for a new quest.";
+    start.textContent="Play Again for Fun";
+  }else{
+    title.innerHTML="Ready for today’s <em>quest</em>?";
+    text.textContent="Answer 5 questions with Noori. Listen carefully, think, then tap your answer. Finish to earn bonus XP and a badge.";
+    start.textContent="Start Today’s Quest";
+  }
+  [1,2,3].forEach(function(n){
+    var li=document.getElementById("questStep"+n);
+    if(li) li.classList.toggle("done",done);
+  });
+  var info=levelInfo();
+  document.getElementById("journeyLevel").textContent="Level "+info.level+" · "+info.title;
+  document.getElementById("journeyXp").textContent=xpState.xp+" XP";
+  document.getElementById("journeyBar").style.width=info.pct+"%";
+  var badges=Object.keys(xpState.badges).length;
+  document.getElementById("journeyNote").textContent=info.next
+    ? (info.next.xp-xpState.xp)+" XP to Level "+(info.level+1)+" · "+badges+" of "+BADGES.length+" badges earned."
+    : "Highest level reached · "+badges+" of "+BADGES.length+" badges earned.";
+  if(!buddyReady){
+    buddyReady=true;
+    var btn=document.getElementById("buddyBtn");
+    if(btn) btn.onclick=function(){
+      buddySay(BUDDY_TIPS[buddyTipI%BUDDY_TIPS.length],"cheer");
+      buddyTipI++;
+    };
+  }
 }
 
 /* ---------- upgrade init ---------- */

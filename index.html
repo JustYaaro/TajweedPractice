@@ -768,13 +768,24 @@
   .legend .lg-madd{background:var(--gold-soft);border-color:var(--gold2)}
   .legend .lg-qalqalah{background:var(--red-soft);border-color:var(--red)}
   .legend .lg-laam{background:var(--blue-soft);border-color:var(--blue)}
-  .ayah{padding:22px;margin-bottom:14px;transition:border-color .3s,box-shadow .35s}
+  .ayah{padding:16px 18px;margin-bottom:12px;transition:border-color .3s,box-shadow .35s}
   .ayah.done{border-color:var(--green2)}
-  .ayah-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .ayah-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
   .ayah-num{width:36px;height:36px;border-radius:50%;background:var(--green-soft);border:1.5px solid var(--green2);display:grid;place-items:center;font-weight:800;color:var(--green)}
-  .ayah .ar-line{font-size:clamp(1.8rem,5.4vw,2.6rem);line-height:2.1;text-align:right}
-  .ayah .translit{color:var(--ink);font-weight:600;margin:8px 0 2px}
+  .ayah .ar-line{font-size:clamp(1.8rem,5.4vw,2.6rem);line-height:1.95;text-align:right}
+  .ayah-details{margin-top:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card2);overflow:hidden}
+  .ayah-details-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;border:none;background:none;color:var(--ink);font:inherit;font-weight:800;text-align:left;padding:11px 14px;cursor:pointer}
+  .ayah-details-toggle .chev{color:var(--green);transition:transform .3s var(--ease-spring)}
+  .ayah-details-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .ayah-details-body{padding:0 14px 13px}
+  .ayah .translit{color:var(--ink);font-weight:600;margin:0 0 4px}
   .ayah .meaning{color:var(--muted);margin:0}
+  .ayah-explain{padding:14px 16px;margin:8px 0 10px;border:1.5px solid var(--gold2);border-radius:10px;background:linear-gradient(150deg,var(--gold-soft),var(--card))}
+  .ayah-explain h3{margin:0 0 4px;font-size:1.05rem}
+  .ayah-explain h3 .ar{color:var(--green);margin-left:6px;font-size:1.3rem}
+  .ayah-explain p{margin:0;color:var(--muted)}
+  .ayah-explain p b{color:var(--ink)}
+  .ayah-explain.show{animation:feedbackIn .5s var(--ease-spring) backwards}
   .hl-word{border:none;background:none;font:inherit;color:inherit;padding:0 .1em;border-radius:10px;cursor:pointer;min-height:0;transition:transform .25s var(--ease-spring),box-shadow .25s}
   .hl-word:hover{transform:translateY(-2px)}
   .hl-noon{background:var(--green-soft);box-shadow:inset 0 -3px 0 var(--green2)}
@@ -825,7 +836,8 @@
     .opts{grid-template-columns:1fr}
     .match-grid{grid-template-columns:repeat(3,1fr);gap:9px}
     .match-card .ar{font-size:1.8rem}
-    .game-box,.dash,.ayah{padding:18px}
+    .game-box,.dash{padding:18px}
+    .ayah{padding:14px 16px}
     nav.top .inner{flex-wrap:nowrap}
     nav.top a[data-nav]{display:none}
     nav.top .spacer{display:none}
@@ -1242,7 +1254,6 @@
       <span class="lg-qalqalah">Qalqalah (echo)</span>
       <span class="lg-laam">Laam rules</span>
     </div>
-    <div class="card rule-explain" id="ruleExplain" hidden aria-live="polite"></div>
     <div id="surahBody"></div>
   </section>
   </div>
@@ -3762,6 +3773,8 @@ var SURAHS=[
 ];
 var currentSurah="fatihah";
 var readAyahs={};
+var ayahDetailsOpen={};
+var ayahExplainOpen=null;
 
 /* ---------- Al-Baqarah (286 ayahs, loaded on first open, then cached) ---------- */
 var BAQARAH_PER_PAGE=10, baqarahPage=0, baqarahState="idle"; /* idle|loading|ready|error */
@@ -3982,32 +3995,68 @@ function renderSurah(){
     };
     top.appendChild(num); top.appendChild(readBtn);
     card.appendChild(top);
+    var explain=document.createElement("div");
+    explain.className="ayah-explain";
+    explain.hidden=true;
+    explain.setAttribute("aria-live","polite");
+    card.appendChild(explain);
     var line=document.createElement("div");
     line.className="ar ar-line"; line.setAttribute("lang","ar");
-    ayah.segs.forEach(function(s){
+    ayah.segs.forEach(function(s,segIdx){
       if(!s.type){ line.appendChild(document.createTextNode(s.t)); return; }
       var w=document.createElement("button");
       w.type="button"; w.className="hl-word hl-"+s.type;
       w.textContent=s.t;
       w.setAttribute("aria-label","Rule: "+s.rule);
-      w.onclick=function(){
-        document.querySelectorAll(".hl-word.selected").forEach(function(x){x.classList.remove("selected");});
+      w.setAttribute("aria-expanded","false");
+      function showExplain(){
+        explain.hidden=false;
+        explain.className="ayah-explain show";
+        explain.innerHTML='<h3><span class="t"></span><span class="ar" lang="ar"></span></h3><p></p>';
+        explain.querySelector(".t").textContent=s.rule;
+        explain.querySelector(".ar").textContent=s.t;
+        explain.querySelector("p").innerHTML=s.why;
         w.classList.add("selected");
-        var ex=document.getElementById("ruleExplain");
-        ex.hidden=false;
-        ex.className="card rule-explain show";
-        ex.innerHTML='<h3><span class="t"></span><span class="ar" lang="ar"></span></h3><p></p>';
-        ex.querySelector(".t").textContent=s.rule;
-        ex.querySelector(".ar").textContent=s.t;
-        ex.querySelector("p").innerHTML=s.why;
-        ex.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"nearest"});
+        w.setAttribute("aria-expanded","true");
+      }
+      if(ayahExplainOpen&&ayahExplainOpen.key===key&&ayahExplainOpen.seg===segIdx) showExplain();
+      w.onclick=function(){
+        var wasOpen=!explain.hidden&&w.classList.contains("selected");
+        document.querySelectorAll(".hl-word.selected").forEach(function(x){
+          x.classList.remove("selected");
+          x.setAttribute("aria-expanded","false");
+        });
+        document.querySelectorAll(".ayah-explain").forEach(function(x){ x.hidden=true; });
+        if(wasOpen){ ayahExplainOpen=null; return; }
+        ayahExplainOpen={key:key,seg:segIdx};
+        showExplain();
       };
       line.appendChild(w);
     });
     card.appendChild(line);
+    var details=document.createElement("div");
+    details.className="ayah-details";
+    var toggle=document.createElement("button");
+    toggle.type="button"; toggle.className="ayah-details-toggle";
+    var detailsId="ayah-details-"+key;
+    toggle.setAttribute("aria-controls",detailsId);
+    toggle.setAttribute("aria-expanded",ayahDetailsOpen[key]?"true":"false");
+    toggle.innerHTML='<span>Pronunciation &amp; meaning</span><span class="chev" aria-hidden="true">▾</span>';
+    var detailsBody=document.createElement("div");
+    detailsBody.className="ayah-details-body";
+    detailsBody.id=detailsId;
+    detailsBody.hidden=!ayahDetailsOpen[key];
     var tr=document.createElement("p"); tr.className="translit"; tr.textContent=ayah.tr;
     var mean=document.createElement("p"); mean.className="meaning"; mean.textContent=ayah.mean;
-    card.appendChild(tr); card.appendChild(mean);
+    detailsBody.appendChild(tr); detailsBody.appendChild(mean);
+    toggle.onclick=function(){
+      ayahDetailsOpen[key]=!ayahDetailsOpen[key];
+      detailsBody.hidden=!ayahDetailsOpen[key];
+      toggle.setAttribute("aria-expanded",ayahDetailsOpen[key]?"true":"false");
+    };
+    details.appendChild(toggle);
+    details.appendChild(detailsBody);
+    card.appendChild(details);
     body.appendChild(card);
   });
   if(surah.id==="baqarah"){

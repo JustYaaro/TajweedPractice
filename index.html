@@ -1051,31 +1051,119 @@
   }
 
   /* ============================================================
-     LIQUID GLASS v4 — one unified system (same rule as Zeron
-     dashboard and Mesh Messenger): glass only on floating chrome
-     that content scrolls under — top nav, bottom tab bar, buddy
-     bubble/button and the voice toast. Everything else is flat
-     solid: cards, ayah boxes, buttons, chips, inputs and game
-     tiles use plain surface tokens, one hairline, one shadow.
-     No WebGL scenes: the three animated aurora panels were the
-     lag on kids' phones, so Today's Quest, Adventure Map and
-     the hero demo are now solid deep-green identity panels with
-     flat inner surfaces and white text in both themes.
+     APPLE iOS 26 GLASS — glass only where Apple puts it: the
+     floating functional layer content scrolls under. Top nav,
+     bottom tab bar, buddy bubble/button and voice toast get
+     clear glass with a specular rim, lensing active pills and
+     spring press. Everything else stays flat solid: cards,
+     ayah boxes, buttons, chips, inputs, game tiles and the
+     deep-green identity panels below are untouched. No WebGL.
      ============================================================ */
-  :root{--nav-glass:rgba(238,244,239,.82);--glass-line:rgba(255,255,255,.7);--glass-hi:rgba(255,255,255,.85)}
-  @media (prefers-color-scheme:dark){:root{--nav-glass:rgba(8,19,16,.82);--glass-line:rgba(255,255,255,.14);--glass-hi:rgba(255,255,255,.16)}}
-  html[data-theme="light"]{--nav-glass:rgba(238,244,239,.82);--glass-line:rgba(255,255,255,.7);--glass-hi:rgba(255,255,255,.85)}
-  html[data-theme="dark"]{--nav-glass:rgba(8,19,16,.82);--glass-line:rgba(255,255,255,.14);--glass-hi:rgba(255,255,255,.16)}
+  :root{
+    --apple-glass:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,255,255,.22) 46%,rgba(223,240,230,.34)),rgba(238,244,239,.58);
+    --apple-glass-strong:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.34) 46%,rgba(223,240,230,.42)),rgba(238,244,239,.66);
+    --glass-rim:rgba(255,255,255,.78);--glass-rim-low:rgba(11,93,78,.16);
+    --glass-spec:rgba(255,255,255,.95);
+    --glass-shadow:0 18px 44px rgba(11,60,48,.18),0 2px 10px rgba(11,60,48,.10);
+    --ease-apple-spring:cubic-bezier(.34,1.45,.64,1);--control-sheen:rgba(255,255,255,.44);--control-sheen-low:rgba(255,255,255,.12);
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --apple-glass:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.05) 46%,rgba(47,191,154,.09)),rgba(8,19,16,.62);
+    --apple-glass-strong:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.08) 46%,rgba(47,191,154,.12)),rgba(8,19,16,.70);
+    --glass-rim:rgba(255,255,255,.30);--glass-rim-low:rgba(0,0,0,.38);
+    --glass-spec:rgba(255,255,255,.42);
+    --glass-shadow:0 18px 44px rgba(0,0,0,.45),0 2px 10px rgba(0,0,0,.32);
+    --control-sheen:rgba(255,255,255,.16);--control-sheen-low:rgba(255,255,255,.05);
+  }}
+  html[data-theme="light"]{
+    --apple-glass:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,255,255,.22) 46%,rgba(223,240,230,.34)),rgba(238,244,239,.58);
+    --apple-glass-strong:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.34) 46%,rgba(223,240,230,.42)),rgba(238,244,239,.66);
+    --glass-rim:rgba(255,255,255,.78);--glass-rim-low:rgba(11,93,78,.16);
+    --glass-spec:rgba(255,255,255,.95);
+    --glass-shadow:0 18px 44px rgba(11,60,48,.18),0 2px 10px rgba(11,60,48,.10);
+  }
+  html[data-theme="dark"]{
+    --apple-glass:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.05) 46%,rgba(47,191,154,.09)),rgba(8,19,16,.62);
+    --apple-glass-strong:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.08) 46%,rgba(47,191,154,.12)),rgba(8,19,16,.70);
+    --glass-rim:rgba(255,255,255,.30);--glass-rim-low:rgba(0,0,0,.38);
+    --glass-spec:rgba(255,255,255,.42);
+    --glass-shadow:0 18px 44px rgba(0,0,0,.45),0 2px 10px rgba(0,0,0,.32);
+    --control-sheen:rgba(255,255,255,.16);--control-sheen-low:rgba(255,255,255,.05);
+  }
 
-  /* floating chrome: the only glass, the only backdrop blur */
-  nav.top{background:var(--nav-glass);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
-    border-bottom:1px solid var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi)}
-  .tabbar{background:var(--nav-glass);-webkit-backdrop-filter:blur(16px) saturate(165%);backdrop-filter:blur(16px) saturate(165%);
-    border-top:1px solid var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi)}
-  .buddy-bubble{background:var(--nav-glass);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
-    border-color:var(--glass-line);box-shadow:var(--shadow),inset 0 1px 0 var(--glass-hi)}
-  .buddy-btn{box-shadow:var(--shadow)}
-  .voice-toast{-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%)}
+  /* floating top nav: inset capsule, specular rim, scroll edge */
+  nav.top{top:10px;width:min(1280px,calc(100% - 24px));margin:10px auto 0;border-radius:28px;
+    background:var(--apple-glass);
+    -webkit-backdrop-filter:blur(20px) saturate(185%) brightness(1.04);
+    backdrop-filter:blur(20px) saturate(185%) brightness(1.04);
+    border:1px solid var(--glass-rim);
+    box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-spec),inset 0 -1px 0 var(--glass-rim-low),
+      inset 1px 0 0 rgba(255,255,255,.20),inset -1px 0 0 rgba(255,255,255,.20)}
+  nav.top .inner{padding:8px 14px}
+  section{scroll-margin-top:88px}
+  nav.top a{transition:background .25s,color .25s,transform .35s var(--ease-apple-spring),box-shadow .25s}
+  nav.top a:hover{background:color-mix(in srgb,var(--green-soft) 72%,transparent);
+    box-shadow:inset 0 1px 0 var(--glass-spec),inset 0 -1px 0 var(--glass-rim-low)}
+  nav.top a.active{background:linear-gradient(180deg,rgba(255,255,255,.36),rgba(255,255,255,.08)),
+      color-mix(in srgb,var(--green) 88%,transparent);
+    box-shadow:0 6px 16px rgba(11,93,78,.28),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(0,0,0,.18)}
+  nav.top a:active{transform:scale(.95)}
+
+  /* controls riding on the nav glass: clear specular capsules,
+     no second blur layer stacked on the first */
+  .xp-pill{background:linear-gradient(180deg,var(--control-sheen),var(--control-sheen-low)),
+      color-mix(in srgb,var(--gold-soft) 70%,transparent);
+    border-color:var(--glass-rim);
+    box-shadow:0 4px 14px rgba(11,60,48,.14),inset 0 1px 0 var(--glass-spec),inset 0 -1px 0 var(--glass-rim-low);
+    transition:transform .35s var(--ease-apple-spring),box-shadow .25s}
+  .theme-btn{background:linear-gradient(180deg,var(--control-sheen),var(--control-sheen-low)),
+      color-mix(in srgb,var(--card) 58%,transparent);
+    border-color:var(--glass-rim);
+    box-shadow:0 4px 14px rgba(11,60,48,.14),inset 0 1px 0 var(--glass-spec),inset 0 -1px 0 var(--glass-rim-low);
+    transition:transform .35s var(--ease-apple-spring),border-color .25s,box-shadow .25s}
+  .xp-pill:active,.theme-btn:active{transform:scale(.94)}
+
+  /* bottom tab bar: floating iOS 26 capsule with lens active pill */
+  .tabbar{background:var(--apple-glass-strong);
+    -webkit-backdrop-filter:blur(22px) saturate(190%) brightness(1.04);
+    backdrop-filter:blur(22px) saturate(190%) brightness(1.04);
+    border:1px solid var(--glass-rim);
+    box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-spec),inset 0 -1px 0 var(--glass-rim-low),
+      inset 1px 0 0 rgba(255,255,255,.20),inset -1px 0 0 rgba(255,255,255,.20)}
+  .tabbar button{border-radius:20px;
+    transition:background .25s,color .25s,transform .35s var(--ease-apple-spring),box-shadow .25s}
+  .tabbar button.active{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.10)),
+      color-mix(in srgb,var(--green-soft) 82%,transparent);color:var(--green);
+    box-shadow:0 6px 16px rgba(11,93,78,.20),inset 0 1px 0 var(--glass-spec),inset 0 -1px 0 var(--glass-rim-low)}
+  .tabbar button:active{transform:scale(.92)}
+  @media (max-width:820px){
+    .tabbar{left:12px;right:12px;
+      bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      border-radius:28px;padding:6px}
+    body{padding-bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .voice-toast{bottom:calc(114px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .buddy-float{bottom:calc(110px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));right:14px}
+  }
+
+  /* buddy bubble + button: glass sheet growing from a glass ring */
+  .buddy-bubble{border-radius:22px;background:var(--apple-glass-strong);
+    -webkit-backdrop-filter:blur(18px) saturate(185%) brightness(1.04);
+    backdrop-filter:blur(18px) saturate(185%) brightness(1.04);
+    border-color:var(--glass-rim);
+    box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-spec),inset 0 -1px 0 var(--glass-rim-low)}
+  .buddy-btn{background:var(--apple-glass);border-color:color-mix(in srgb,var(--gold2) 55%,rgba(255,255,255,.45));
+    box-shadow:var(--glass-shadow),inset 0 0 0 1px rgba(255,255,255,.55),
+      inset 0 2px 6px rgba(255,255,255,.45),inset 0 -2px 6px var(--glass-rim-low);
+    transition:transform .35s var(--ease-apple-spring),box-shadow .25s}
+  .buddy-btn:active{transform:scale(.92)}
+
+  /* voice toast: tinted green glass capsule */
+  .voice-toast{background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.06)),
+      color-mix(in srgb,var(--green) 86%,transparent);
+    border:1px solid rgba(255,255,255,.48);
+    -webkit-backdrop-filter:blur(16px) saturate(180%);
+    backdrop-filter:blur(16px) saturate(180%);
+    box-shadow:var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.70),inset 0 -1px 0 rgba(0,0,0,.18)}
 
   /* identity panels: solid deep green, flat inner surfaces */
   .quest-card,.map-card,.hero-demo{color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:var(--shadow)}
@@ -1111,10 +1199,21 @@
   .hero-demo .hero-dots button[aria-current="true"] span{background:#ffd968}
   .stats>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 15px}
 
-  /* honour reduced transparency: solid chrome, no blur */
+  /* honour reduced transparency: solid chrome, no blur, no gradient */
   @media (prefers-reduced-transparency:reduce){
     nav.top,.tabbar{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
-    .buddy-bubble{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}
+    .buddy-bubble,.theme-btn{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}
+    .xp-pill{background:var(--gold-soft)}
+    .buddy-btn{background:var(--card)}
+    .voice-toast{background:var(--green);-webkit-backdrop-filter:none;backdrop-filter:none}
+    .tabbar button.active,nav.top a.active{background:var(--green-soft)}
+    nav.top a.active{background:var(--green)}
+  }
+  @media (prefers-contrast:more){
+    nav.top,.tabbar,.buddy-bubble{border-color:color-mix(in srgb,var(--ink) 48%,transparent)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    nav.top a,.tabbar button,.buddy-btn,.xp-pill,.theme-btn{transition:none}
   }
 </style>
 <noscript><style>.page{display:block}.tabbar{display:none}</style></noscript>
